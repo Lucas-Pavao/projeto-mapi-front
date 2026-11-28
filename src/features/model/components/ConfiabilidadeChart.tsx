@@ -4,6 +4,8 @@ import type { Confiabilidade, ConfiabilidadeEvento } from '../schemas/explicacao
 
 const S = 220;
 const PAD = 30;
+/** Faixa com menos instantes que isto fica vazada e fora da linha: frequência medida com poucos casos não diz nada. */
+export const MIN_INSTANTES = 30;
 const pct = (v: number) => `${(100 * v).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`;
 
 const Diagrama: React.FC<{ ev: ConfiabilidadeEvento; titulo: string; testId: string }> = ({ ev, titulo, testId }) => {
@@ -19,9 +21,11 @@ const Diagrama: React.FC<{ ev: ConfiabilidadeEvento; titulo: string; testId: str
         <line x1={x(0)} y1={y(0)} x2={x(lim)} y2={y(lim)} className="stroke-muted-foreground" strokeDasharray="4 3" strokeWidth={1} />
         <line x1={PAD} x2={S - 6} y1={S - PAD} y2={S - PAD} className="stroke-border" />
         <line x1={PAD} x2={PAD} y1={6} y2={S - PAD} className="stroke-border" />
-        <polyline fill="none" className="stroke-primary" strokeWidth={1.5} points={ev.points.map((p) => `${x(p.meanP).toFixed(1)},${y(p.observed).toFixed(1)}`).join(' ')} />
+        <polyline fill="none" className="stroke-primary" strokeWidth={1.5}
+          points={ev.points.filter((p) => p.n >= MIN_INSTANTES).map((p) => `${x(p.meanP).toFixed(1)},${y(p.observed).toFixed(1)}`).join(' ')} />
         {ev.points.map((p) => (
-          <circle key={p.meanP} cx={x(p.meanP)} cy={y(p.observed)} r={2 + 4 * Math.sqrt(p.n / nmax)} className="fill-primary/70">
+          <circle key={p.meanP} data-poucos={p.n < MIN_INSTANTES || undefined} cx={x(p.meanP)} cy={y(p.observed)} r={2 + 4 * Math.sqrt(p.n / nmax)}
+            className={p.n < MIN_INSTANTES ? 'fill-none stroke-muted-foreground' : 'fill-primary/70'} strokeWidth={1.2}>
             <title>{`previsto ${pct(p.meanP)} · aconteceu ${pct(p.observed)} · ${p.n.toLocaleString('pt-BR')} instantes`}</title>
           </circle>
         ))}
@@ -58,7 +62,7 @@ export const ConfiabilidadeChart: React.FC<{ data: Confiabilidade }> = ({ data }
         <Diagrama ev={H.events.FORTE} titulo={`Chuva forte em ${h.replace('h', ' h')} (${H.model})`} testId="confiabilidade-forte" />
       </div>
       <p className="m-0 text-xs leading-4 text-muted-foreground">
-        Cada bolinha é uma faixa de probabilidade (tamanho = quantos instantes). Na diagonal tracejada, "30%" quer dizer que choveu em 3 de cada
+        Cada bolinha é uma faixa de probabilidade (tamanho = quantos instantes; vazada e fora da linha quando tem menos de {MIN_INSTANTES}). Na diagonal tracejada, "30%" quer dizer que choveu em 3 de cada
         10 vezes. Abaixo da diagonal o modelo exagera; acima, subestima. Fonte: {data.source}.
       </p>
     </div>

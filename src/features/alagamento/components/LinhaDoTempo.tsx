@@ -61,12 +61,13 @@ export const LinhaDoTempo: React.FC<{ steps: readonly Step[]; sillNrM?: number |
         <text x={PAD.l - 4} y={ySheet(HCRIT_CM) + 3} textAnchor="end" className="fill-destructive text-[9px]">15</text>
         {hasTide && (
           <>
-            <text x={W - 2} y={ySheetTop + 8} textAnchor="end" className="fill-muted-foreground text-[9px]">m NR</text>
+            <text x={W - 2} y={ySheetTop + 8} textAnchor="end" className="fill-muted-foreground text-[9px]">maré, m NR</text>
             <path data-testid="linha-mare" d={tide} fill="none" className="stroke-chart-3" strokeWidth={1.8} strokeDasharray="5 3" />
             {sillNrM != null && (
               <>
                 <line data-testid="linha-soleira" x1={PAD.l} x2={W - PAD.r} y1={yTide(sillNrM)} y2={yTide(sillNrM)} className="stroke-chart-3/60" strokeWidth={1} strokeDasharray="2 3" />
-                <text x={W - PAD.r + 3} y={yTide(sillNrM) + 3} className="fill-muted-foreground text-[9px]">soleira</text>
+                <text x={W - PAD.r + 3} y={yTide(sillNrM) - 2} className="fill-muted-foreground text-[9px]">soleira</text>
+                <text x={W - PAD.r + 3} y={yTide(sillNrM) + 8} className="fill-muted-foreground font-mono text-[8px]">{fmtM(sillNrM)} m</text>
               </>
             )}
           </>

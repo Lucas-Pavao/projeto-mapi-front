@@ -11,7 +11,7 @@ const Curva: React.FC<{ nome: string; c: IndiceCard['ebmCurves'][string] }> = ({
   const x = (v: number) => P + (W - P - 4) * ((v - xmin) / Math.max(1e-9, xmax - xmin));
   const y = (v: number) => 6 + (H - P - 6) * (1 - (v - ymin) / Math.max(1e-9, ymax - ymin));
   return (
-    <figure className="m-0 min-w-[180px] flex-1">
+    <figure className="m-0 w-[240px] max-w-full">
       <figcaption className="text-xs font-bold">{ENTRADA_LABEL[nome] ?? nome}</figcaption>
       <svg data-testid={`ebm-${nome}`} viewBox={`0 0 ${W} ${H}`} className="w-full" role="img"
         aria-label={`Curva do EBM para ${ENTRADA_LABEL[nome] ?? nome}; importância ${n2(c.importance)}`}>

@@ -6,7 +6,9 @@ type Tornado = NonNullable<NonNullable<AlagamentoPonto['explanation']>['tornado'
 
 const W = 444;
 const ROW = 26;
-const PAD = { l: 150, r: 40, t: 18, b: 6 };
+const PAD = { l: 132, r: 58, t: 18, b: 6 };
+/** Rótulo curto por parâmetro (o da IA vai no <title>); parâmetro desconhecido usa o rótulo da IA. */
+const CURTO: Record<string, string> = { capacidade: 'capacidade da galeria', C: 'coeficiente C', area: 'área contribuinte', curva: 'volume da depressão' };
 
 /**
  * Tornado do balde (onda 16, Fase 8.5): quanto a lâmina em 1 h muda com cada parâmetro a −20% (barra clara) e +20% (barra
@@ -30,7 +32,7 @@ export const TornadoChart: React.FC<{ tornado: Tornado | null | undefined }> = (
           const m = b.minus20Cm ?? c, p = b.plus20Cm ?? c;
           return (
             <g key={b.parameter} data-testid={`tornado-${b.parameter}`}>
-              <text x={PAD.l - 6} y={y + 11} textAnchor="end" className="fill-foreground text-[10px]">{b.label}</text>
+              <text x={PAD.l - 6} y={y + 11} textAnchor="end" className="fill-foreground text-[10px]"><title>{b.label}</title>{CURTO[b.parameter] ?? b.label}</text>
               <rect x={Math.min(x(c), x(m))} width={Math.abs(x(m) - x(c))} y={y} height={16} className="fill-primary/35" />
               <rect x={Math.min(x(c), x(p))} width={Math.abs(x(p) - x(c))} y={y} height={16} className="fill-primary" />
               <text x={Math.max(x(m), x(p), x(c)) + 4} y={y + 11} className="fill-muted-foreground text-[9px]">{fmt1(Math.abs(p - m))} cm</text>
