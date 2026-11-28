@@ -463,8 +463,8 @@
    "deltaPct": 20,
    "rain1hMm": 106.11,
    "centralCm": 15.1,
-   "heaviest": "capacidade",
-   "text": "com 106,1 mm em 1 h a lâmina fica em 15,1 cm; o que mais mexe nela é a capacidade da galeria (de 0,0 a 190,0 cm com ±20%)",
+   "heaviest": null,
+   "text": "com 106,1 mm em 1 h a lâmina fica em 15,1 cm; capacidade da galeria, coeficiente de escoamento C e área contribuinte mexem quase igual nela (de 0,0 a 190,0 cm com ±20%)",
    "bars": [
     {
      "parameter": "capacidade",
