@@ -102,6 +102,18 @@ export const floodExplanationSchema = z.object({
   }).nullable().optional(),
   servedCapacity: z.enum(['q_min', 'q_max']).nullable().optional(),
   profileMethod: z.string().nullable().optional(),
+  /** Waterfall do SHAP (onda 16, Fase 8.6): outros = previsão − base − 3 maiores (mm). */
+  shapBaseMm: num,
+  shapPredictionMm: num,
+  /** Tornado do balde (Fase 8.5): lâmina em 1 h com cada parâmetro a −20% e +20%, na chuva que levaria a 15 cm. */
+  tornado: z.object({
+    deltaPct: z.number().nullable().optional(),
+    rain1hMm: num,
+    centralCm: num,
+    heaviest: z.string().nullable().optional(),
+    text: z.string().nullable().optional(),
+    bars: z.array(z.object({ parameter: z.string(), label: z.string(), minus20Cm: num, plus20Cm: num, swingCm: num })).default([]),
+  }).nullable().optional(),
 });
 
 export const alagamentoPontoSchema = z.object({

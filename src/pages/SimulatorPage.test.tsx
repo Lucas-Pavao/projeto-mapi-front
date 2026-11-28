@@ -22,6 +22,7 @@ describe('SimulatorPage', () => {
   it('tem o aviso "não é previsão" e o estado inicial', async () => {
     renderPage(<SimulatorPage />);
     expect(screen.getByRole('note')).toHaveTextContent('Simulação — não é previsão');
+    expect(screen.getByTestId('simulador-outro-balde')).toHaveTextContent(/balde por hora ilustrativo \(ADR 0014\)/);
     expect(screen.getByText('Nenhuma simulação ainda.')).toBeInTheDocument();
     expect(screen.getByTestId('tide-datum-notice')).toBeInTheDocument();
   });

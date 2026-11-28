@@ -1,0 +1,362 @@
+{
+ "source": "projeto-mapi-ai/reports/v4/rain (teste do rain_v1, 2025-07-31 a 2026-10-31)",
+ "bins": [
+  0.0,
+  0.01,
+  0.02,
+  0.05,
+  0.1,
+  0.2,
+  0.3,
+  0.5,
+  0.7,
+  1.0
+ ],
+ "horizons": {
+  "1h": {
+   "model": "gb_rede",
+   "events": {
+    "MEDIA": {
+     "n": 329028,
+     "prevalence": 0.01664,
+     "brier": 0.01255,
+     "points": [
+      {
+       "meanP": 0.0031,
+       "observed": 0.0017,
+       "n": 253843,
+       "events": 431
+      },
+      {
+       "meanP": 0.0143,
+       "observed": 0.0097,
+       "n": 22953,
+       "events": 223
+      },
+      {
+       "meanP": 0.0321,
+       "observed": 0.024,
+       "n": 25288,
+       "events": 607
+      },
+      {
+       "meanP": 0.0701,
+       "observed": 0.0534,
+       "n": 12011,
+       "events": 641
+      },
+      {
+       "meanP": 0.14,
+       "observed": 0.1251,
+       "n": 7195,
+       "events": 900
+      },
+      {
+       "meanP": 0.2447,
+       "observed": 0.1817,
+       "n": 2895,
+       "events": 526
+      },
+      {
+       "meanP": 0.3847,
+       "observed": 0.2952,
+       "n": 2581,
+       "events": 762
+      },
+      {
+       "meanP": 0.5953,
+       "observed": 0.5112,
+       "n": 1336,
+       "events": 683
+      },
+      {
+       "meanP": 0.8005,
+       "observed": 0.757,
+       "n": 926,
+       "events": 701
+      }
+     ]
+    },
+    "FORTE": {
+     "n": 329028,
+     "prevalence": 0.0005,
+     "brier": 0.00046,
+     "points": [
+      {
+       "meanP": 0.0004,
+       "observed": 0.0001,
+       "n": 325033,
+       "events": 38
+      },
+      {
+       "meanP": 0.014,
+       "observed": 0.008,
+       "n": 1880,
+       "events": 15
+      },
+      {
+       "meanP": 0.0308,
+       "observed": 0.0258,
+       "n": 1316,
+       "events": 34
+      },
+      {
+       "meanP": 0.07,
+       "observed": 0.0531,
+       "n": 433,
+       "events": 23
+      },
+      {
+       "meanP": 0.1432,
+       "observed": 0.0924,
+       "n": 238,
+       "events": 22
+      },
+      {
+       "meanP": 0.2448,
+       "observed": 0.2051,
+       "n": 78,
+       "events": 16
+      },
+      {
+       "meanP": 0.3665,
+       "observed": 0.3125,
+       "n": 48,
+       "events": 15
+      },
+      {
+       "meanP": 0.5728,
+       "observed": 0.0,
+       "n": 2,
+       "events": 0
+      }
+     ]
+    }
+   }
+  },
+  "3h": {
+   "model": "gb_rede_om",
+   "events": {
+    "MEDIA": {
+     "n": 329040,
+     "prevalence": 0.04119,
+     "brier": 0.03113,
+     "points": [
+      {
+       "meanP": 0.0078,
+       "observed": 0.0017,
+       "n": 60153,
+       "events": 101
+      },
+      {
+       "meanP": 0.0143,
+       "observed": 0.0062,
+       "n": 105104,
+       "events": 655
+      },
+      {
+       "meanP": 0.0321,
+       "observed": 0.0164,
+       "n": 83328,
+       "events": 1366
+      },
+      {
+       "meanP": 0.0704,
+       "observed": 0.0454,
+       "n": 35210,
+       "events": 1600
+      },
+      {
+       "meanP": 0.1399,
+       "observed": 0.1103,
+       "n": 24189,
+       "events": 2667
+      },
+      {
+       "meanP": 0.2444,
+       "observed": 0.2129,
+       "n": 8909,
+       "events": 1897
+      },
+      {
+       "meanP": 0.3838,
+       "observed": 0.3404,
+       "n": 7796,
+       "events": 2654
+      },
+      {
+       "meanP": 0.5837,
+       "observed": 0.5055,
+       "n": 2920,
+       "events": 1476
+      },
+      {
+       "meanP": 0.7935,
+       "observed": 0.7952,
+       "n": 1431,
+       "events": 1138
+      }
+     ]
+    },
+    "FORTE": {
+     "n": 329040,
+     "prevalence": 0.00161,
+     "brier": 0.00147,
+     "points": [
+      {
+       "meanP": 0.0025,
+       "observed": 0.0003,
+       "n": 306956,
+       "events": 98
+      },
+      {
+       "meanP": 0.0133,
+       "observed": 0.0065,
+       "n": 14207,
+       "events": 93
+      },
+      {
+       "meanP": 0.0304,
+       "observed": 0.0134,
+       "n": 5432,
+       "events": 73
+      },
+      {
+       "meanP": 0.0676,
+       "observed": 0.0408,
+       "n": 1471,
+       "events": 60
+      },
+      {
+       "meanP": 0.1383,
+       "observed": 0.1562,
+       "n": 698,
+       "events": 109
+      },
+      {
+       "meanP": 0.2463,
+       "observed": 0.3515,
+       "n": 239,
+       "events": 84
+      },
+      {
+       "meanP": 0.3217,
+       "observed": 0.3243,
+       "n": 37,
+       "events": 12
+      }
+     ]
+    }
+   }
+  },
+  "6h": {
+   "model": "gb_rede_om",
+   "events": {
+    "MEDIA": {
+     "n": 329040,
+     "prevalence": 0.07048,
+     "brier": 0.05214,
+     "points": [
+      {
+       "meanP": 0.0158,
+       "observed": 0.0049,
+       "n": 30935,
+       "events": 152
+      },
+      {
+       "meanP": 0.034,
+       "observed": 0.0143,
+       "n": 138007,
+       "events": 1970
+      },
+      {
+       "meanP": 0.0697,
+       "observed": 0.0385,
+       "n": 77692,
+       "events": 2993
+      },
+      {
+       "meanP": 0.1397,
+       "observed": 0.0963,
+       "n": 39028,
+       "events": 3760
+      },
+      {
+       "meanP": 0.2459,
+       "observed": 0.1948,
+       "n": 17858,
+       "events": 3478
+      },
+      {
+       "meanP": 0.3833,
+       "observed": 0.3394,
+       "n": 16521,
+       "events": 5607
+      },
+      {
+       "meanP": 0.5855,
+       "observed": 0.5117,
+       "n": 6400,
+       "events": 3275
+      },
+      {
+       "meanP": 0.7914,
+       "observed": 0.753,
+       "n": 2599,
+       "events": 1957
+      }
+     ]
+    },
+    "FORTE": {
+     "n": 329040,
+     "prevalence": 0.00314,
+     "brier": 0.00291,
+     "points": [
+      {
+       "meanP": 0.0041,
+       "observed": 0.0004,
+       "n": 267056,
+       "events": 106
+      },
+      {
+       "meanP": 0.0137,
+       "observed": 0.0046,
+       "n": 39922,
+       "events": 185
+      },
+      {
+       "meanP": 0.0301,
+       "observed": 0.0142,
+       "n": 16844,
+       "events": 239
+      },
+      {
+       "meanP": 0.0665,
+       "observed": 0.0463,
+       "n": 3755,
+       "events": 174
+      },
+      {
+       "meanP": 0.1386,
+       "observed": 0.1927,
+       "n": 1152,
+       "events": 222
+      },
+      {
+       "meanP": 0.2374,
+       "observed": 0.3773,
+       "n": 273,
+       "events": 103
+      },
+      {
+       "meanP": 0.341,
+       "observed": 0.1053,
+       "n": 38,
+       "events": 4
+      }
+     ]
+    }
+   }
+  }
+ }
+}

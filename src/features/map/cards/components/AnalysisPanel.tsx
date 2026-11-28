@@ -15,6 +15,13 @@ import { FatoresBlock } from '@/features/alagamento/components/FatoresBlock';
 import { VisitorChip } from '@/features/alagamento/components/PointRegressaoBlock';
 import { EDGE_CLASS, floodChipOf, splitShap } from '@/features/alagamento/utils/alagamentoText';
 import { HorizonBoxes } from '@/features/alagamento/components/HorizonBoxes';
+import { MotivosBlock } from '@/features/alagamento/components/MotivosBlock';
+import { FaltaBar } from '@/features/alagamento/components/FaltaBar';
+import { LequeChart } from '@/features/alagamento/components/LequeChart';
+import { LinhaDoTempo } from '@/features/alagamento/components/LinhaDoTempo';
+import { TornadoChart } from '@/features/alagamento/components/TornadoChart';
+import { ShapWaterfall } from '@/features/alagamento/components/ShapWaterfall';
+import { loadRainCard } from '@/features/model/schemas/rainForecast.schema';
 import { titleCasePlace } from '../../utils/overview';
 import type { FloodPointResponseDTO } from '../../types';
 import { ANALYSIS_INFO, ANALYSIS_TABS, TAB_LABEL, type AnalysisTab } from '../utils/analysis';
@@ -49,6 +56,10 @@ const LIMITS = [
   'O aviso de 1 h só chega com a chuva já caindo: nenhum aviso antes do início da chuva no teste do rain_v1.',
   'Experimental até a validação externa (item 2.3) ser aprovada pelo orientador.',
 ];
+
+/** Cobertura do q95 no teste do rain_v1: a menor dos três prazos (frase do leque, Fase 8.3). */
+const RAIN_CARD = loadRainCard();
+const COBERTURA_Q95 = RAIN_CARD ? Math.min(...RAIN_CARD.horizons.map((h) => h.coverageQ95)) : null;
 
 const n1 = (v: number | null | undefined) => (v == null ? '—' : v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }));
 const n2 = (v: number | null | undefined) => (v == null ? '—' : v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
@@ -109,11 +120,28 @@ export const AnalysisPanel: React.FC<Props> = ({ point, rain, alagamento: a, ala
       </header>
 
       <div id="analysis-body" role="tabpanel" aria-labelledby={`analysis-tab-${tab}`} className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain scroll px-[18px] py-3.5">
-        {tab === 'why' && (semDado || !a ? empty : (
+        {tab === 'why' && (semDado || !a ? (
           <>
+            {empty}
+            {a && a.level === 'SEM_DADO' && <MotivosBlock ponto={a} />}
+          </>
+        ) : (
+          <>
+            <section className="flex flex-col gap-2" data-testid="analysis-motivos">
+              <H3 title="Por que este nível" info={ANALYSIS_INFO.motivos} />
+              <MotivosBlock ponto={a} />
+            </section>
+            <section className="flex flex-col gap-2">
+              <H3 title="Quanto falta para alagar" info={ANALYSIS_INFO.falta} />
+              <FaltaBar ponto={a} />
+            </section>
             <section className="flex flex-col gap-2">
               <H3 title="Nível por prazo" info={ANALYSIS_INFO.level} />
               <HorizonBoxes horizons={a.horizons} />
+            </section>
+            <section className="flex flex-col gap-2">
+              <H3 title="Faixa da previsão" info={ANALYSIS_INFO.leque} />
+              <LequeChart ponto={a} coberturaQ95={COBERTURA_Q95} />
             </section>
             <section className="flex flex-col gap-2">
               <H3 title="O que mais pesou" info={ANALYSIS_INFO.shap} />
@@ -133,6 +161,14 @@ export const AnalysisPanel: React.FC<Props> = ({ point, rain, alagamento: a, ala
                   })}
                 </ul>
               ) : <p className="m-0 text-xs text-muted-foreground">sem explicação neste ciclo</p>}
+              {e && (
+                <OnlyInDetail>
+                  <div className="flex flex-col gap-1">
+                    <span className="flex items-center gap-1 text-[11px] text-muted-foreground">Da base à chuva prevista<InfoTip text={ANALYSIS_INFO.waterfall} /></span>
+                    <ShapWaterfall e={e} />
+                  </div>
+                </OnlyInDetail>
+              )}
             </section>
             <section className="flex flex-col gap-1.5">
               <H3 title="Maré e limpeza" info={ANALYSIS_INFO.fatores} />
@@ -148,6 +184,10 @@ export const AnalysisPanel: React.FC<Props> = ({ point, rain, alagamento: a, ala
         {tab === 'balde' && (semDado || !a ? empty : (
           <>
             <section className="flex flex-col gap-2">
+              <H3 title="Chuva, maré e lâmina" info={ANALYSIS_INFO.linha} />
+              <LinhaDoTempo steps={e?.decomposition ?? []} sillNrM={e?.factors?.refluxo?.status === 'OK' ? e.factors.refluxo.sillNrM : null} />
+            </section>
+            <section className="flex flex-col gap-2">
               <H3 title="Balde a cada 10 min" info={ANALYSIS_INFO.balde} />
               <BaldeChart steps={e?.decomposition ?? []} capacityM3H={e?.capacityM3H} />
             </section>
@@ -162,6 +202,10 @@ export const AnalysisPanel: React.FC<Props> = ({ point, rain, alagamento: a, ala
             <section className="flex flex-col gap-1.5">
               <H3 title="Maré e limpeza no balde" info={ANALYSIS_INFO.fatores} />
               <FatoresBlock factors={e?.factors} />
+            </section>
+            <section className="flex flex-col gap-1.5">
+              <H3 title="O que mais pesa na lâmina" info={ANALYSIS_INFO.tornado} />
+              <TornadoChart tornado={e?.tornado} />
             </section>
             <section className="flex flex-col gap-1.5">
               <H3 title="Sensibilidade" info={ANALYSIS_INFO.sens} />

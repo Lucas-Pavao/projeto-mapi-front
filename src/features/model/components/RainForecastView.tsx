@@ -2,6 +2,10 @@ import React from 'react';
 import { QueryState } from '@/components/ui/query-state';
 import { useRainForecastAccuracy } from '../hooks/useRainForecastAccuracy';
 import type { RainCard, RainForecastAccuracy } from '../schemas/rainForecast.schema';
+import { loadConfiabilidade } from '../schemas/explicacao.schema';
+import { ConfiabilidadeChart } from './ConfiabilidadeChart';
+
+const CONFIABILIDADE = loadConfiabilidade();
 
 const num = (v: number | null | undefined, digits = 2) =>
   v == null ? '—' : v.toLocaleString('pt-BR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -84,6 +88,11 @@ export const RainForecastView: React.FC<{ card: RainCard }> = ({ card }) => {
           O modelo prevê a continuação de uma chuva que já começou. O início de uma chuva vinda do mar a rede de pluviômetros não vê:
           quase nenhum aviso sai antes de chover no ponto.
         </p>
+      </Card>
+      <Card title="As probabilidades são honestas?" testId="rain-card-confiabilidade"
+        note="Diagrama de confiabilidade no período de teste: para cada faixa de probabilidade prevista, quanto de fato choveu acima do limiar.">
+        {CONFIABILIDADE ? <ConfiabilidadeChart data={CONFIABILIDADE} />
+          : <p className="m-0 text-xs text-muted-foreground">Cartão de confiabilidade inválido: o arquivo rain_v1_confiabilidade.json não bate com o contrato.</p>}
       </Card>
       <p className="m-0 text-[11px] text-muted-foreground">{card.attribution}</p>
     </>

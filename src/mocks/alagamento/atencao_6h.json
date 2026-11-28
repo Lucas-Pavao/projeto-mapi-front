@@ -54,16 +54,16 @@
   "servedHorizonHours": 6,
   "shapTop3": [
    {
-    "text": "chuva média nas estações a 5–15 km na última hora: 45,0 mm (+14,7 mm na previsão)",
-    "contributionMm": 14.699
+    "text": "chuva média nas estações a 5–15 km na última hora: 45,0 mm (+15,8 mm na previsão)",
+    "contributionMm": 15.769
    },
    {
-    "text": "chuva no ponto (até 5 km) nos últimos 180 min: 135,0 mm (+8,7 mm na previsão)",
-    "contributionMm": 8.732
+    "text": "hora do dia: 14h (−11,3 mm na previsão)",
+    "contributionMm": -11.336
    },
    {
-    "text": "mês: 11 (−8,7 mm na previsão)",
-    "contributionMm": -8.658
+    "text": "chuva no ponto (até 5 km) nos últimos 180 min: 135,0 mm (+9,6 mm na previsão)",
+    "contributionMm": 9.588
    }
   ],
   "counterfactualMm": 157.0,
@@ -816,7 +816,46 @@
    "kappa": null
   },
   "servedCapacity": "q_min",
-  "profileMethod": "acumulado espalhado por igual nos passos de 10 min"
+  "profileMethod": "acumulado espalhado por igual nos passos de 10 min",
+  "shapBaseMm": 9.0127,
+  "shapPredictionMm": 44.6029,
+  "tornado": {
+   "deltaPct": 20,
+   "rain1hMm": 169.0,
+   "centralCm": 15.0,
+   "heaviest": "capacidade",
+   "text": "com 169,0 mm em 1 h a lâmina fica em 15,0 cm; o que mais mexe nela é a capacidade da galeria (de 0,6 a 29,4 cm com ±20%)",
+   "bars": [
+    {
+     "parameter": "capacidade",
+     "label": "capacidade da galeria",
+     "minus20Cm": 29.4,
+     "plus20Cm": 0.6,
+     "swingCm": 28.8
+    },
+    {
+     "parameter": "curva",
+     "label": "volume da depressão (curva cota-volume)",
+     "minus20Cm": 21.2,
+     "plus20Cm": 10.8,
+     "swingCm": 10.4
+    },
+    {
+     "parameter": "area",
+     "label": "área contribuinte",
+     "minus20Cm": 10.0,
+     "plus20Cm": 20.0,
+     "swingCm": 10.0
+    },
+    {
+     "parameter": "C",
+     "label": "coeficiente de escoamento C",
+     "minus20Cm": 10.0,
+     "plus20Cm": 19.1,
+     "swingCm": 9.1
+    }
+   ]
+  }
  },
  "rainStation": "261160609A",
  "rainStationName": "Imbiribeira",
@@ -836,6 +875,9 @@
   "L_max_60",
   "L_min_since_onset",
   "N_min_since_onset",
+  "O_frac_wet_60",
+  "O_max_30",
+  "O_max_60",
   "O_min_since_onset",
   "S_frac_wet_60",
   "S_max_30",
@@ -843,10 +885,7 @@
   "S_min_since_onset",
   "om_1h",
   "om_3h",
-  "om_6h",
-  "r15_40_frac_wet_60",
-  "r15_40_max_60",
-  "r15_40_mean_60"
+  "om_6h"
  ],
  "codeVersion": "0000000000000000000000000000000000000000",
  "issuedAt": "2026-11-20T17:00:00Z",
