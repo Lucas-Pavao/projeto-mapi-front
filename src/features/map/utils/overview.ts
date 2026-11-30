@@ -21,6 +21,11 @@ export function meanRainSeries(rain: Timeline['rain']): TimePt[] {
 }
 
 /** Último valor de chuva até `nowMs` (a hora fechada mais recente). */
+/** Reprodução (ADR 0034): a chuva depois do agora simulado vira nula, para o cartão não mostrar o futuro do dia. */
+export function ocultaDepois(series: readonly TimePt[], nowMs: number): TimePt[] {
+  return series.map((p) => (p.t > nowMs ? { ...p, v: null } : p));
+}
+
 export function rainNow(series: readonly TimePt[], nowMs: number): number | null {
   for (let i = series.length - 1; i >= 0; i--) {
     const p = series[i];

@@ -1,10 +1,15 @@
 import { describe, it, expect } from 'vitest';
-import { meanRainSeries, rainNow, riverState, sortPoints, tideNow, fmtNum } from './overview';
+import { meanRainSeries, ocultaDepois, rainNow, riverState, sortPoints, tideNow, fmtNum } from './overview';
 import type { FloodPointResponseDTO } from '../types';
 
 const T = (min: number) => new Date(Date.UTC(2026, 9, 21, 12, min)).toISOString();
 
 describe('overview', () => {
+  it('na reprodução, a chuva depois do agora simulado some (não mostra o futuro)', () => {
+    const s = [{ t: Date.parse(T(0)), v: 1 }, { t: Date.parse(T(10)), v: 2 }, { t: Date.parse(T(20)), v: 3 }];
+    expect(ocultaDepois(s, Date.parse(T(10))).map((p) => p.v)).toEqual([1, 2, null]);
+  });
+
   it('chuva média por instante ignora nulos; sem nenhum fica nulo', () => {
     const s = meanRainSeries([
       { stationId: 'a', points: [{ t: T(0), v: 1 }, { t: T(60), v: null }] },

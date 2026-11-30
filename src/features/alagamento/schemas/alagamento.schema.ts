@@ -46,7 +46,7 @@ const gridSchema = z.record(z.string(), z.record(z.string(), z.number().nullable
 const factorStatusSchema = z.enum(['OK', 'DESLIGADO', 'NAO_SE_APLICA', 'SEM_DADO']);
 const factorModeSchema = z.enum(['OFF', 'INFO', 'NIVEL']);
 
-/** Fatores por ponto do alerta único (ADR 0030): maré (refluxo) e limpeza da Central 156, com a contribuição de cada um. */
+/** Fatores por ponto do alerta único (ADR 0030): maré (refluxo), limpeza da Central 156, canal e captação (ADR 0035), com a contribuição de cada um. */
 export const floodFactorsSchema = z.object({
   refluxo: z.object({
     mode: factorModeSchema.nullable().optional(),
@@ -79,6 +79,38 @@ export const floodFactorsSchema = z.object({
     mixtureLevel: floodLevelSchema.nullable().optional(),
     sheetCloggedCm: gridSchema.default({}),
     probHcrit: gridSchema.default({}),
+  }).nullable().optional(),
+  /** Canal ao lado do ponto como segundo balde (Fase 13, regra D; ADR 0035 do projeto-mapi-api). Níveis no MDT. */
+  canal: z.object({
+    mode: factorModeSchema.nullable().optional(),
+    status: factorStatusSchema,
+    appliedToLevel: z.boolean(),
+    reason: z.string().nullable().optional(),
+    text: z.string().nullable().optional(),
+    canal: z.string().nullable().optional(),
+    comporta: z.string().nullable().optional(),
+    capacityCentralM3s: num,
+    capacityPessimistM3s: num,
+    levelNowMdtM: num,
+    bankMdtM: num,
+    streetMdtM: num,
+    overflowNowCm: num,
+    overflowCm: gridSchema.default({}),
+    bombaM3s: num,
+    bombaPessimistM3s: num,
+    nBombas: z.number().int().nullable().optional(),
+    bombaFonte: z.string().nullable().optional(),
+  }).nullable().optional(),
+  /** Área que chega ao ponto por qualquer via, menos a captação das bocas de lobo a montante (Fase 13, regra A). */
+  captacao: z.object({
+    areaRegra: z.string().nullable().optional(),
+    status: factorStatusSchema,
+    appliedToLevel: z.boolean(),
+    reason: z.string().nullable().optional(),
+    text: z.string().nullable().optional(),
+    areaM2: num,
+    areaViaCitadaM2: num,
+    upstreamInlets: z.number().int().nullable().optional(),
   }).nullable().optional(),
 });
 export type FloodFactors = z.infer<typeof floodFactorsSchema>;

@@ -12,6 +12,20 @@ import { circleCoordinates, coordParam, lineStyleOf, parseCoordParam } from '../
 afterEach(cleanup);
 const show = (k: keyof typeof L, h: { onOpenPoint?: (s: string) => void; onOpenStation?: (s: string) => void; onReport?: () => void } = {}, detail = true) => render(<D detail={detail}><LocationCard analysis={L[k]} onClose={() => {}} {...h} /></D>);
 
+describe('LocationCard: reprodução de evento (ADR 0034)', () => {
+  it('avisa que chuva e maré são do instante simulado e que o clima é o de agora', () => {
+    render(<D><LocationCard analysis={L.measured} onClose={() => {}} simulatedAt="2023-02-06T09:20:00Z" /></D>);
+    const aviso = screen.getByTestId('location-simulacao');
+    expect(aviso).toHaveTextContent('Reprodução');
+    expect(aviso).toHaveTextContent('chuva e maré do instante simulado');
+    expect(aviso).toHaveTextContent('tempo é o de agora');
+  });
+  it('ao vivo não mostra o aviso', () => {
+    show('measured');
+    expect(screen.queryByTestId('location-simulacao')).toBeNull();
+  });
+});
+
 describe('LocationCard: os 5 estados', () => {
   it('1 chuva medida: etiqueta Cemaden, valores, candidatas com papel e ponto mais próximo', () => {
     const onStation = vi.fn(); const onPoint = vi.fn();
