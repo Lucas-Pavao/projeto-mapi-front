@@ -86,6 +86,7 @@ describe('PointCard (visitante)', () => {
     const t = screen.getAllByTestId('tile')[1];
     expect(t).toHaveTextContent('6,0 mm');
     expect(t).toHaveTextContent('medida · 6 h 7,5 · 24 h —');
+    expect(t).toHaveTextContent('estação A a 3,5 km');   // ADR 0037: estação mais próxima e distância visíveis
     expect(t).not.toHaveTextContent(/Open-Meteo/);
     cleanup();
     render(<MemoryRouter><PointCard point={P.high} rain={pointRain()} measured={{ ...measured, rain3hMm: null }} /></MemoryRouter>);

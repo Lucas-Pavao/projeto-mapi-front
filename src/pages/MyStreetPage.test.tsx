@@ -99,6 +99,14 @@ describe('MyStreetPage', () => {
     if (level === 'SEM_DADO') expect(sec.textContent).toMatch(/Isto não quer dizer que está seguro/);
   });
 
+  it('com pluviômetro: mostra a estação e a distância (ADR 0037)', async () => {
+    here();
+    server.use(risk(pt({}), { rainStationDistanceM: 100 }));
+    renderPage(<MyStreetPage />);
+    go();
+    expect((await screen.findAllByText('pluviômetro P1 a 100 m')).length).toBeGreaterThan(0);
+  });
+
   it('sem pluviômetro perto: diz que não há leitura (não zero)', async () => {
     here();
     server.use(risk(pt({}), { rainLastHourMm: null, rainStationId: null }));

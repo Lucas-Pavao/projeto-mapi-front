@@ -22,6 +22,8 @@ export const publicRiskSchema = z.object({
     .nullable(),
   rainLastHourMm: z.number().nullable().optional(),
   rainStationId: z.string().nullable().optional(),
+  /** Distância do pluviômetro, arredondada a 50 m (ADR 0037: estação mais próxima a até 3 km). */
+  rainStationDistanceM: z.number().nullable().optional(),
   experimental: z.boolean(),
   inTest: z.boolean(),
   /** Manchete da tela, a mesma da API (RiskMeaning). */

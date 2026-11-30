@@ -1,6 +1,7 @@
 import React from 'react';
 import type { AlagamentoPonto } from '../schemas/alagamento.schema';
 import { HCRIT_CM, fmt1 } from '../utils/alagamentoText';
+import { TEXTO_QUEBRA_CHUVA, indiceDaQuebra } from '@/lib/quebraChuva';
 
 type Step = NonNullable<AlagamentoPonto['explanation']>['decomposition'][number];
 
@@ -22,6 +23,8 @@ export const LinhaDoTempo: React.FC<{ steps: readonly Step[]; sillNrM?: number |
   const bw = Math.max(1, iw / n - 1.5);
   const now = steps.findIndex((s) => s.kind === 'previsto');
   const nowX = now < 0 ? null : PAD.l + now * (iw / n);
+  const iq = indiceDaQuebra(steps.map((s) => s.t));
+  const quebraX = iq == null ? null : PAD.l + iq * (iw / n);
   const base = H - PAD.b;
   // faixa de cima (40%): chuva; faixa de baixo: lâmina e maré
   const yRainTop = PAD.t, yRainBot = PAD.t + (base - PAD.t) * 0.38;
@@ -73,6 +76,12 @@ export const LinhaDoTempo: React.FC<{ steps: readonly Step[]; sillNrM?: number |
           </>
         )}
         <path data-testid="linha-lamina" d={sheet} fill="none" className="stroke-primary" strokeWidth={2.5} />
+        {quebraX != null && (
+          <g data-testid="quebra-chuva">
+            <line x1={quebraX} x2={quebraX} y1={PAD.t} y2={base} className="stroke-warning" strokeWidth={1} strokeDasharray="3 2" />
+            <text x={quebraX + 2} y={PAD.t + 8} className="fill-warning text-[8px]">{TEXTO_QUEBRA_CHUVA}</text>
+          </g>
+        )}
         {nowX != null && <line x1={nowX} x2={nowX} y1={PAD.t} y2={base} className="stroke-foreground" strokeWidth={1} />}
         {ticks.map((i) => <text key={i} x={x(i)} y={H - 4} textAnchor="middle" className="fill-muted-foreground text-[9px]">{i === now ? 'agora' : tick(i)}</text>)}
       </svg>
