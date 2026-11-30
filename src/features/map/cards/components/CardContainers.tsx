@@ -19,6 +19,7 @@ import { useAlagamentoPontos } from '@/features/alagamento/hooks/useAlagamentoPo
 import { RiverCard } from './RiverCard';
 import { StationCard } from './StationCard';
 import { PointHoje } from '@/features/horizontes/components/PointHoje';
+import { useSimulacaoAtiva } from '@/features/simulacao/hooks/SimulacaoProvider';
 
 const Shell: React.FC<{ label: string; onClose?: () => void; children: React.ReactNode; className?: string }> = ({ label, onClose, children, className }) => (
   <div role="dialog" aria-label={label} className={`flex w-[20rem] max-w-full flex-col gap-2 rounded-[14px] border border-border bg-popover p-3.5 text-[13px] text-foreground shadow-elevation-overlay ${className ?? ''}`}>
@@ -73,8 +74,9 @@ export const LocationCardContainer: React.FC<LocationProps> = ({ lat, lon, onClo
   const isAdmin = hasRole(parseRole(user?.role), 'ADMIN');
   const al = useAlagamentoPontos(isAdmin);
   const slug = q.data?.nearestPoint?.slug;
+  const sim = useSimulacaoAtiva();
   if (q.data) return <LocationCard analysis={q.data} onClose={onClose} onOpenPoint={onOpenPoint} onOpenStation={onOpenStation} onReport={onReport}
-    nearestAlagamento={isAdmin && slug ? al.data?.find((a) => a.slug === slug) ?? null : null} />;
+    nearestAlagamento={isAdmin && slug ? al.data?.find((a) => a.slug === slug) ?? null : null} simulatedAt={sim ? q.data.at ?? null : null} />;
   return <Shell label="Análise do local" onClose={onClose} className="w-[25rem]">{q.isError ? 'Não foi possível analisar este local. Tente de novo em instantes.' : 'Analisando o local…'}</Shell>;
 };
 

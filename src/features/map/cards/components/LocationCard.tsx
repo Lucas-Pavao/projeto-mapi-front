@@ -21,6 +21,8 @@ interface Props {
   onReport?: () => void;
   /** Nível do alerta por regressão do ponto mais próximo (só ADMIN). Visitante: sem nível, ícone neutro. */
   nearestAlagamento?: AlagamentoPonto | null;
+  /** Instante simulado quando a reprodução de um evento está ligada (ADR 0034); null ao vivo. */
+  simulatedAt?: string | null;
 }
 
 const CEMADEN = 'DADOS DA REDE OBSERVACIONAL DO CEMADEN/MCTIC';
@@ -40,7 +42,7 @@ const Tile: React.FC<{ label: string; children: React.ReactNode; sub?: React.Rea
 const Unit: React.FC<{ children: React.ReactNode }> = ({ children }) => <span className="ml-0.5 font-sans text-[11px] font-normal text-muted-foreground">{children}</span>;
 
 /** Card da análise de local (B7), como no protótipo (CardLocal): do lado oposto ao clique; medido e estimado nunca se misturam. */
-export const LocationCard: React.FC<Props> = ({ analysis: a, onClose, onOpenPoint, onOpenStation, onReport, nearestAlagamento }) => {
+export const LocationCard: React.FC<Props> = ({ analysis: a, onClose, onOpenPoint, onOpenStation, onReport, nearestAlagamento, simulatedAt }) => {
   const state = locationState(a);
   const banner = bannerOf(state);
   const tag = rainSourceTag(a.rain.mode);
@@ -74,6 +76,11 @@ export const LocationCard: React.FC<Props> = ({ analysis: a, onClose, onOpenPoin
       </header>
 
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain scroll px-4 py-3.5">
+        {simulatedAt && (
+          <p data-testid="location-simulacao" role="status" className="m-0 rounded-lg border border-dashed border-primary px-2.5 py-1.5 text-xs leading-4 text-primary">
+            Reprodução de {new Date(simulatedAt).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'America/Recife' })}: chuva e maré do instante simulado; o tempo é o de agora.
+          </p>
+        )}
         {banner && (
           <OnlyInLean>
             <p data-testid="location-banner-short" className={cn('m-0 flex items-center gap-1.5 text-xs font-bold', TONE_TEXT[banner.tone])}>
