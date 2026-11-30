@@ -3,6 +3,10 @@ import { InfoTip } from '@/components/InfoTip';
 import { OnlyInDetail } from '@/lib/detailMode';
 import { cn } from '@/lib/utils';
 import type { RegressaoCard } from '../schemas/regressaoCard.schema';
+import { loadIndiceCard } from '../schemas/explicacao.schema';
+import { IndiceCardView } from './IndiceCardView';
+
+const INDICE = loadIndiceCard();
 
 const pct = (x: number) => `${Math.round(100 * x)}%`;
 const SLUG_NAME: Record<string, string> = {
@@ -95,6 +99,10 @@ export const RegressaoView: React.FC<{ card: RegressaoCard }> = ({ card }) => (
         <p className="m-0 text-[13px]">O balde quase não dispara com os parâmetros atuais.</p>
       </Section>
     </div>
+    <Section title="Índice caixa branca (comparação)" className="mt-4"
+      info="Regressão logística e EBM com os ponto-dias reais da Defesa Civil, ao lado da regra de 25 mm em 6 h (onda 16, Fase 5; ADR 0031). Servem para explicar e comparar; não decidem o nível do mapa.">
+      {INDICE ? <IndiceCardView card={INDICE} /> : <p className="m-0 text-xs text-muted-foreground">Cartão do índice inválido: o arquivo indice_card.json não bate com o contrato.</p>}
+    </Section>
     <OnlyInDetail>
       <p className="m-0 text-xs text-muted-foreground">Fontes: {card.sources.join(' · ')} · {card.version} · {card.attribution}</p>
     </OnlyInDetail>

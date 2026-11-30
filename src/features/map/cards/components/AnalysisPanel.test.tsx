@@ -25,10 +25,10 @@ const Harness = ({ id, initial = 'why', onStation, isAdmin = true, detail = fals
 };
 
 /** Sem palavra de risco nem probabilidade de alagamento; a redução da saída pela maré e a chance de entupida (fatores do
- * ADR 0030, com fonte) podem trazer %. */
+ * ADR 0030, com fonte, também nos motivos) e a variação de ±20% do tornado (Fase 8.5) podem trazer %. */
 const noRiskWords = () => {
   const body = document.body.cloneNode(true) as HTMLElement;
-  body.querySelectorAll('[data-testid^="fator-"]').forEach((n) => n.remove());
+  body.querySelectorAll('[data-testid^="fator-"], [data-testid="motivo-mare"], [data-testid="motivo-limpeza"], [data-testid^="tornado"]').forEach((n) => n.remove());
   expect(body.textContent).not.toMatch(/risco baixo|seguro|logreg|%/i);
   expect(document.body.textContent).not.toMatch(/risco baixo|seguro|logreg/i);
 };

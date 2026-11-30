@@ -54,16 +54,16 @@
   "servedHorizonHours": 1,
   "shapTop3": [
    {
-    "text": "chuva no ponto (até 5 km) nos últimos 10 min: 30,0 mm (+4,8 mm na previsão)",
-    "contributionMm": 4.843
+    "text": "chuva no ponto (até 5 km) nos últimos 10 min: 30,0 mm (+5,3 mm na previsão)",
+    "contributionMm": 5.255
    },
    {
-    "text": "chuva no ponto (até 5 km) nos últimos 180 min: 540,0 mm (+2,8 mm na previsão)",
-    "contributionMm": 2.757
+    "text": "chuva no ponto (até 5 km) nos últimos 180 min: 540,0 mm (+2,9 mm na previsão)",
+    "contributionMm": 2.876
    },
    {
-    "text": "chuva no ponto (até 5 km) nos últimos 60 min: 180,0 mm (+2,5 mm na previsão)",
-    "contributionMm": 2.486
+    "text": "chuva no ponto (até 5 km) nos últimos 60 min: 180,0 mm (+2,7 mm na previsão)",
+    "contributionMm": 2.733
    }
   ],
   "counterfactualMm": 0.0,
@@ -456,7 +456,46 @@
    "kappa": null
   },
   "servedCapacity": "q_max",
-  "profileMethod": "acumulado espalhado por igual nos passos de 10 min"
+  "profileMethod": "acumulado espalhado por igual nos passos de 10 min",
+  "shapBaseMm": 0.2168,
+  "shapPredictionMm": 16.1538,
+  "tornado": {
+   "deltaPct": 20,
+   "rain1hMm": 130.1,
+   "centralCm": 24.0,
+   "heaviest": "capacidade",
+   "text": "com 130,1 mm em 1 h a lâmina fica em 24,0 cm; o que mais mexe nela é a capacidade da galeria (de 6,9 a 52,8 cm com ±20%)",
+   "bars": [
+    {
+     "parameter": "capacidade",
+     "label": "capacidade da galeria",
+     "minus20Cm": 52.8,
+     "plus20Cm": 6.9,
+     "swingCm": 45.8
+    },
+    {
+     "parameter": "curva",
+     "label": "volume da depressão (curva cota-volume)",
+     "minus20Cm": 32.5,
+     "plus20Cm": 18.3,
+     "swingCm": 14.2
+    },
+    {
+     "parameter": "area",
+     "label": "área contribuinte",
+     "minus20Cm": 17.2,
+     "plus20Cm": 30.8,
+     "swingCm": 13.6
+    },
+    {
+     "parameter": "C",
+     "label": "coeficiente de escoamento C",
+     "minus20Cm": 17.2,
+     "plus20Cm": 29.5,
+     "swingCm": 12.3
+    }
+   ]
+  }
  },
  "rainStation": "261160609A",
  "rainStationName": "Imbiribeira",
@@ -476,6 +515,9 @@
   "L_max_60",
   "L_min_since_onset",
   "N_min_since_onset",
+  "O_frac_wet_60",
+  "O_max_30",
+  "O_max_60",
   "O_min_since_onset",
   "S_frac_wet_60",
   "S_max_30",
@@ -483,10 +525,7 @@
   "S_min_since_onset",
   "om_1h",
   "om_3h",
-  "om_6h",
-  "r15_40_frac_wet_60",
-  "r15_40_max_60",
-  "r15_40_mean_60"
+  "om_6h"
  ],
  "codeVersion": "0000000000000000000000000000000000000000",
  "issuedAt": "2026-11-20T17:00:00Z",
