@@ -1,3 +1,4 @@
+import { monthRainFixture } from './monthRain';
 import { http, HttpResponse } from 'msw';
 import { locationFixture, stationCardFor } from './cards';
 import type { RainCandidates } from '@/features/points/schemas/rain-candidates.schema';
@@ -75,4 +76,6 @@ export const cenariosHandlers = [
     stationDistanceM: 3483, ruleVersion: 'chuva-ponto-v4', rule: 'maior valor da hora entre as estações válidas a até 5 km (ADR 0022)',
     attribution: ATTRIBUTION,
   })),
+  // DADOS SINTÉTICOS de GET /api/pontos/{slug}/chuva-do-mes (apresentação de 08/12, bloco A)
+  http.get<{ slug: string }>('/api/pontos/:slug/chuva-do-mes', ({ params }) => HttpResponse.json(monthRainFixture(String(params.slug)))),
 ];

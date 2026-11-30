@@ -12,7 +12,7 @@ export const HOJE_INFO = 'Três leituras separadas, que não se somam: a do INME
 const HEX = /^#[0-9a-fA-F]{6}$/;
 
 /** Selo de origem neutro: o INMET nunca leva as cores de risco do MAPi. */
-const OriginTag: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+export const OriginTag: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <span className="inline-flex h-5 shrink-0 items-center rounded-md border border-border px-1.5 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
     {children}
   </span>
@@ -135,15 +135,18 @@ interface BlockProps {
   official: React.ReactNode;
   dayRisk?: React.ReactNode;
   nextHour: React.ReactNode;
+  /** Chuva do mês e normal da APAC (apresentação de 08/12): contexto, depois das leituras de hoje. */
+  month?: React.ReactNode;
   className?: string;
 }
 
 /** Bloco "Hoje": INMET, dia de risco (se existir) e próxima hora, nessa ordem e sem combinar. */
-export const HojeBlock: React.FC<BlockProps> = ({ official, dayRisk, nextHour, className }) => (
+export const HojeBlock: React.FC<BlockProps> = ({ official, dayRisk, nextHour, month, className }) => (
   <section data-testid="hoje" aria-label="Hoje" className={cn('flex flex-col gap-2 rounded-[10px] bg-muted px-2.5 py-2', className)}>
     <h3 className="m-0 flex items-center gap-1 text-xs font-bold leading-4">Hoje<InfoTip text={HOJE_INFO} /></h3>
     {official}
     {dayRisk}
     {nextHour}
+    {month}
   </section>
 );
