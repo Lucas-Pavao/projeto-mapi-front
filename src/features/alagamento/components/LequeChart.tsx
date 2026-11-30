@@ -29,6 +29,7 @@ const Painel: React.FC<{ titulo: string; unidade: string; serie: Serie; limite?:
       <svg data-testid={testId} viewBox={`0 0 ${W} ${H}`} className="w-full" role="img"
         aria-label={`${titulo}: em 6 h, provável ${fmt1(serie.q50[ult]) ?? 'sem dado'} ${unidade}, pessimista ${fmt1(serie.q95[ult]) ?? 'sem dado'} ${unidade}`}>
         <text x={2} y={PAD.t + 8} className="fill-muted-foreground text-[9px]">{unidade}</text>
+        <text data-testid={`${testId}-topo`} x={PAD.l - 3} y={PAD.t + 18} textAnchor="end" className="fill-muted-foreground font-mono text-[8px]">{fmt1(ymax / 1.05)}</text>
         <path d={banda} className="fill-primary/20" />
         <path d={linha} fill="none" className="stroke-primary" strokeWidth={2} />
         {limite != null && (
