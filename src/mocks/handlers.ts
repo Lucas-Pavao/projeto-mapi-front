@@ -7,6 +7,7 @@ import { gestaoHandlers } from './handlers-gestao';
 import { cenariosHandlers } from './handlers-cenarios';
 import { alertaHandlers } from './alerta';
 import { alagamentoHandlers } from './alagamento';
+import { simulacaoHandlers } from './simulacao';
 import { avisoFixture, forecastFixture, horizonsFixture } from './horizontes';
 
 const page = <T,>(content: T[]) => ({ page: 0, size: 20, totalElements: content.length, content });
@@ -57,6 +58,7 @@ export const handlers = [
   ...cenariosHandlers,
   ...alertaHandlers,
   ...alagamentoHandlers,
+  ...simulacaoHandlers,
   liveStreamHandler(),
   http.get('/api/pontos', () => HttpResponse.json(d.points)),
 

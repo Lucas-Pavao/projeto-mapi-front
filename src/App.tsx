@@ -3,6 +3,8 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider, useAuth } from '@/hooks/useAuth';
 import { DetailModeProvider } from '@/lib/detailMode';
+import { SimulacaoProvider } from '@/features/simulacao/hooks/SimulacaoProvider';
+import { SimulacaoBanner } from '@/features/simulacao/components/SimulacaoBanner';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { RequireRole } from '@/components/layout/RequireRole';
@@ -51,7 +53,9 @@ function App() {
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
+        <SimulacaoProvider>
         <DetailModeProvider>
+          <SimulacaoBanner />
           <Router>
             <Suspense fallback={<RouteFallback />}>
               <Routes>
@@ -98,6 +102,7 @@ function App() {
             </Suspense>
           </Router>
         </DetailModeProvider>
+        </SimulacaoProvider>
         </AuthProvider>
       </QueryClientProvider>
     </ErrorBoundary>

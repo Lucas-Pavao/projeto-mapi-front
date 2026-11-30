@@ -47,6 +47,7 @@ import { DEFAULT_ACTIVE_LAYERS, MEASURED_RAIN_LAYER, filterFloodPointsForMap, fi
 import { withoutCanonicalDuplicates } from '../utils/measuredRain';
 import { useMeasuredRainLayer } from '../hooks/useMeasuredRainLayer';
 import { MeasuredRainLayer } from './MeasuredRainLayer';
+import { SimulacaoPanel } from '@/features/simulacao/components/SimulacaoPanel';
 import { collectNearbySensorIds } from '../utils/nearbySensors';
 import { useOfficialWarnings } from '@/features/warnings/hooks/useOfficialWarnings';
 import { PanelHoje } from '@/features/horizontes/components/PanelHoje';
@@ -94,7 +95,7 @@ export const MapView: React.FC = () => {
   const [showTerrain, setShowTerrain] = useState(false);
   const [terrainStatus, setTerrainStatus] = useState<TerrainStatus>('off');
   // Ferramentas do mapa (desktop): um painel aberto por vez (camadas, terreno ou legenda da chuva).
-  type MapTool = 'layers' | 'terrain' | 'rain';
+  type MapTool = 'layers' | 'terrain' | 'rain' | 'simulacao';
   const [openTool, setOpenTool] = useState<MapTool | null>(null);
   const toolProps = (tool: MapTool) => ({
     open: openTool === tool,
@@ -259,6 +260,10 @@ export const MapView: React.FC = () => {
             <div className="pointer-events-auto flex shrink-0 flex-col items-end gap-3">
               <MapLayerPanel activeLayers={activeLayers} onToggle={toggleLayer} {...toolProps('layers')} />
               <TerrainControl enabled={showTerrain} onChange={setShowTerrain} status={terrainStatus} {...toolProps('terrain')} />
+              {isAdmin && (
+                <SimulacaoPanel {...toolProps('simulacao')}
+                  onIniciou={() => { if (!activeLayers.includes(MEASURED_RAIN_LAYER)) toggleLayer(MEASURED_RAIN_LAYER); }} />
+              )}
               {measuredOn && (
                 <MeasuredRainLegendControl
                   data={measured.query.data}
