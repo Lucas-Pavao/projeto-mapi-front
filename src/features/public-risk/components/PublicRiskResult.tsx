@@ -23,7 +23,7 @@ const hhmm = (iso: string | null | undefined) => (iso ? (formatRecife(iso) ?? '�
 export const PublicRiskResult: React.FC<{ risk: PublicRisk }> = ({ risk }) => {
   const p = risk.nearestPoint;
   const rain = risk.rainLastHourMm != null ? `${risk.rainLastHourMm.toLocaleString('pt-BR')} mm` : '—';
-  const rainSub = risk.rainLastHourMm != null ? (risk.rainStationId ? `pluviômetro ${risk.rainStationId}` : null) : 'Sem leitura de chuva da última hora num pluviômetro próximo.';
+  const rainSub = risk.rainLastHourMm != null ? (risk.rainStationId ? `pluviômetro ${risk.rainStationId}${risk.rainStationDistanceM != null ? ` a ${risk.rainStationDistanceM.toLocaleString('pt-BR')} m` : ''}` : null) : 'Sem leitura de chuva da última hora num pluviômetro próximo.';
   const tone = p ? toneOf(p.level) : 'muted';
   const headline = !p ? NO_POINT_TEXT : risk.inTest ? 'O alerta de alagamento ainda está em teste.' : HEADLINE[p.level];
   return (

@@ -91,7 +91,8 @@ export const PointCard: React.FC<Props> = ({ point, rain, measured, onClose, onO
     { l: 'Chuva agora', v: rain?.valueMm != null && used ? `${num(rain.valueMm, 1)} mm/h` : 'sem dado', s: used && rain?.valueMm != null ? `${used.name} · ${distanceText(used.distanceM)}` : 'nenhuma estação', warn: rain?.valueMm == null },
     measured
       ? { l: 'Chuva 3 h', v: measured.rain3hMm != null ? `${num(measured.rain3hMm, 1)} mm` : 'lacuna',
-        s: `medida · 6 h ${measured.rain6hMm != null ? `${num(measured.rain6hMm, 1)}` : '—'} · 24 h ${measured.rain24hMm != null ? `${num(measured.rain24hMm, 1)} mm` : '—'}`,
+        s: `medida · 6 h ${measured.rain6hMm != null ? `${num(measured.rain6hMm, 1)}` : '—'} · 24 h ${measured.rain24hMm != null ? `${num(measured.rain24hMm, 1)} mm` : '—'}`
+          + (measured.stationId ? ` · estação ${measured.stationId}${measured.stationDistanceM != null ? ` a ${distanceText(measured.stationDistanceM)}` : ''}` : ''),
         warn: measured.rain3hMm == null }
       : { l: 'Chuva 3 h', v: agg?.rain3h != null ? `${num(agg.rain3h, 1)} mm` : missingAccText(used != null), s: agg?.rainSource ? 'estimada · Open-Meteo' : 'sem leitura', warn: agg?.rain3h == null },
     { l: 'Maré', v: tide != null ? `${num(tide, 2)} m` : '—', s: point.tideSource === 'HARMONIC' ? 'maré · reserva harmônica' : point.tideUnit ?? 'DHN (NR)', warn: false },

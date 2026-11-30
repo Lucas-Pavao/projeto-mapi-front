@@ -2,8 +2,9 @@ import { z } from 'zod';
 import { isoSchema } from '@/lib/apiSchemas';
 
 /**
- * GET /api/pontos/{slug}/chuva-medida (onda 16, Fase 7.3): chuva MEDIDA acumulada no ponto na última hora fechada. Hora do
- * ponto = maior valor entre as estações válidas a até 5 km (ADR 0022). Acumulado com hora sem valor é nulo, nunca zero.
+ * GET /api/pontos/{slug}/chuva-medida (onda 16, Fase 7.3): chuva MEDIDA acumulada no ponto na última hora fechada. Desde
+ * 30/11/2026, hora do ponto = estação válida mais próxima a até 5 km (ADR 0037; antes, o maior valor, ADR 0022). Acumulado
+ * com hora sem valor é nulo, nunca zero.
  */
 const num = z.number().nullable().optional();
 export const measuredRainSchema = z.object({
