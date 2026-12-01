@@ -58,9 +58,10 @@ export const PointCard: React.FC<Props> = ({ point, rain, measured, onClose, onO
     </>
   );
   const actions = (
-    <div className="flex gap-2">
-      <button type="button" onClick={onOpenAnalysis} className="mapi-press h-10 flex-1 rounded-[10px] border-0 bg-primary text-[13px] font-bold text-primary-foreground shadow-elevation-raised hover:bg-primary/90">Análise completa</button>
-      <Link to={`/pontos/${point.slug}`} aria-label="Abrir a página do ponto" className="mapi-press flex size-10 items-center justify-center rounded-[10px] border border-border text-foreground hover:bg-muted"><ExternalLink className="size-4" aria-hidden="true" /></Link>
+    <div className="flex gap-1.5">
+      {/* canvas v55: pílula escura do item ativo e botão redondo em --muted */}
+      <button type="button" onClick={onOpenAnalysis} className="mapi-press h-[42px] flex-1 rounded-full border-0 bg-shell-active text-[13px] font-semibold text-on-shell-active shadow-[0_10px_20px_-10px_var(--shell-active)]">Análise completa</button>
+      <Link to={`/pontos/${point.slug}`} aria-label="Abrir a página do ponto" className="mapi-press flex size-[42px] items-center justify-center rounded-full bg-muted text-foreground hover:bg-secondary"><ExternalLink className="size-4" aria-hidden="true" /></Link>
     </div>
   );
 

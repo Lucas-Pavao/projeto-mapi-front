@@ -20,7 +20,7 @@ describe('Faixa "Hoje" do card do ponto (prompt de 01/12, seção 3.1)', () => {
     const l = screen.getByTestId('hoje-inmet');
     expect(l).toHaveTextContent('INMET');
     expect(l).toHaveTextContent(/(Manhã|Tarde|Noite|Dia|Amanhã) · /);
-    expect(l).toHaveTextContent(/°C/);
+    expect(l).toHaveTextContent(/\d°/);
     expect(within(l).getByTestId('info-tip')).toHaveAttribute('aria-label', expect.stringMatching(/Visto às \d{2}h\d{2}/));
     expect(l.innerHTML).not.toMatch(/destructive|risk-high|text-warning/);
   });
@@ -33,7 +33,8 @@ describe('Faixa "Hoje" do card do ponto (prompt de 01/12, seção 3.1)', () => {
   it('chuva no mês e normal, com a barra da parte do mês e o ⓘ da microrregião (fora do alerta)', async () => {
     const { container } = render(<MonthRainFaixa data={mes()} />);
     const l = screen.getByTestId('hoje-mes');
-    expect(l).toHaveTextContent('Chuva no mês 6,6 mm · normal 29,1 mm');
+    expect(l).toHaveTextContent('Chuva no mês 6,6 mm');
+    expect(l).toHaveTextContent('normal 29,1 mm');
     expect(within(l).getByRole('img')).toHaveAttribute('aria-label', 'O mês está em 23% da normal');
     const tip = within(l).getByTestId('info-tip').getAttribute('aria-label') ?? '';
     expect(tip).toMatch(/microrregião Recife/);

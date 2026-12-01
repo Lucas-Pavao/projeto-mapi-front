@@ -202,7 +202,7 @@ describe('Tela Modelo (01/12)', () => {
     const masc = screen.getByTestId('rec-MASCARENHAS_IMBIRIBEIRA');
     expect(masc).toHaveTextContent('21,7 × 11,3');
     expect(masc).toHaveTextContent('não passa');
-    expect(masc).toHaveTextContent('alerta ou atenção: 217,7 →');
+    expect(masc).toHaveTextContent('alerta ou atenção: 218 →'); // sem decimal, como na prancha
     const linhas = within(screen.getByTestId('reconstrucao')).getAllByRole('listitem').map((l) => l.getAttribute('data-testid'));
     expect(linhas[0]).toBe('rec-MASCARENHAS_IMBIRIBEIRA');
     expect(within(screen.getByTestId('pipeline')).getAllByRole('listitem')).toHaveLength(5);

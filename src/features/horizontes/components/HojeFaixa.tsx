@@ -6,7 +6,6 @@ import type { OfficialWarning } from '@/features/warnings/schemas/officialWarnin
 import type { OfficialForecast } from '../schemas/horizontes.schema';
 import { currentAndNext, entryLabel, seenAtText, tempText } from '../utils/turnos';
 import { WEATHER_ICON, weatherKind } from '../utils/weatherIcon';
-import { OriginTag } from './HojeBlock';
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 
@@ -42,8 +41,8 @@ export const InmetFaixa: React.FC<InmetProps> = ({ forecast, warnings = [], load
           <span className="truncate">Aviso: {w.severity}{w.description ? ` · ${w.description}` : ''}</span>
         </p>
       )}
-      <div className="flex min-w-0 items-start gap-2">
-        <OriginTag>INMET</OriginTag>
+      <div className="flex min-w-0 items-center gap-2">
+        <span className="inline-flex h-[22px] flex-none items-center rounded-full bg-card px-2 text-[10px] leading-3 font-semibold text-muted-foreground">INMET</span>
         {loading && <span className="text-xs text-muted-foreground">Lendo a previsão do INMET…</span>}
         {!loading && !current && (
           <span data-testid="hoje-inmet-sem-dado" className="text-xs text-muted-foreground">
@@ -52,12 +51,12 @@ export const InmetFaixa: React.FC<InmetProps> = ({ forecast, warnings = [], load
         )}
         {current && (
           <>
-            <Icon aria-hidden="true" className="size-[18px] flex-none text-primary" />
-            <span className="min-w-0 flex-1 text-xs leading-4">
+            <Icon aria-hidden="true" className="size-4 flex-none text-muted-foreground" />
+            <span className="min-w-0 flex-1 truncate text-xs leading-4">
               <span className="font-semibold">{entryLabel(current)}</span>
               {current.summary ? ` · ${current.summary.charAt(0).toLowerCase()}${current.summary.slice(1)}` : ' · sem texto'}
             </span>
-            {temp && <span className="flex-none text-xs tabular-nums text-muted-foreground">{temp}</span>}
+            {temp && <span className="flex-none text-[13px] font-medium tabular-nums">{current.tempMax != null ? `${current.tempMax}°` : tempText(current)}</span>}
             <InfoTip text={info} side="top" align="end" />
           </>
         )}
@@ -85,17 +84,13 @@ export const MonthRainFaixa: React.FC<{ data?: MonthRain; loading?: boolean; err
   ].filter(Boolean).join(' ');
   return (
     <div data-testid="hoje-mes" className="flex flex-col gap-1">
-      <p className="m-0 flex items-center gap-1 text-xs leading-4">
-        <span>
-          Chuva no mês <strong className="font-semibold tabular-nums">{total != null ? `${num(total, 1)} mm` : 'sem dado'}</strong>
-          <span className="text-muted-foreground"> · </span>
-          normal <strong className="font-semibold tabular-nums">{normal != null ? `${num(normal, 1)} mm` : 'sem dado'}</strong>
-        </span>
-        <InfoTip text={info} side="top" align="end" className="ml-auto" />
-      </p>
+      <div className="flex items-center justify-between gap-2 text-[11px] leading-[14px] text-muted-foreground">
+        <span className="whitespace-nowrap">Chuva no mês <b className="font-semibold text-foreground tabular-nums">{total != null ? `${num(total, 1)} mm` : 'sem dado'}</b></span>
+        <span className="inline-flex items-center whitespace-nowrap">normal <b className="ml-[3px] font-semibold text-foreground tabular-nums">{normal != null ? `${num(normal, 1)} mm` : 'sem dado'}</b><InfoTip text={info} side="top" align="end" className="ml-1" /></span>
+      </div>
       {frac != null && (
-        <div className="h-1.5 w-full rounded-full bg-card" role="img" aria-label={`O mês está em ${Math.round(100 * frac)}% da normal`}>
-          <div className="m-barx h-full rounded-full bg-linear-to-r from-grad-a to-grad-b" style={{ width: `${100 * frac}%` }} />
+        <div className="relative h-1.5 w-full rounded-full bg-card" role="img" aria-label={`O mês está em ${Math.round(100 * frac)}% da normal`}>
+          <div className="m-barx absolute inset-y-0 left-0 rounded-full bg-water" style={{ width: `${100 * frac}%` }} />
         </div>
       )}
     </div>
