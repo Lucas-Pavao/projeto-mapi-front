@@ -153,8 +153,7 @@
    "B": "INFO",
    "C": "NIVEL",
    "D": "INFO",
-   "mare": "INFO",
-   "limpeza": "NIVEL"
+   "mare": "INFO"
   },
   {
    "slug": "CIN_UFPE",
@@ -163,8 +162,7 @@
    "B": "NAO_SE_APLICA",
    "C": "NIVEL",
    "D": "NAO_SE_APLICA",
-   "mare": "NAO_SE_APLICA",
-   "limpeza": "NIVEL"
+   "mare": "NAO_SE_APLICA"
   },
   {
    "slug": "AGAMENON_DERBY",
@@ -173,8 +171,7 @@
    "B": "NIVEL",
    "C": "NIVEL",
    "D": "NIVEL",
-   "mare": "NIVEL",
-   "limpeza": "NIVEL"
+   "mare": "NIVEL"
   },
   {
    "slug": "JABOATAO_CENTRO",
@@ -183,8 +180,7 @@
    "B": "NAO_SE_APLICA",
    "C": "NIVEL",
    "D": "NAO_SE_APLICA",
-   "mare": "NAO_SE_APLICA",
-   "limpeza": "NIVEL"
+   "mare": "NAO_SE_APLICA"
   },
   {
    "slug": "MASCARENHAS_IMBIRIBEIRA",
@@ -193,8 +189,7 @@
    "B": "NIVEL",
    "C": "INFO",
    "D": "NAO_SE_APLICA",
-   "mare": "NIVEL",
-   "limpeza": "INFO"
+   "mare": "NIVEL"
   }
  ],
  "fisicaFonte": "projeto-mapi-api application.yml (mapi.alerta.fisica.pontos) e padrões de AlertaProperties/LimpezaProperties",
