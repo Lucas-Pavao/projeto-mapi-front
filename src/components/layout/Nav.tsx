@@ -219,8 +219,9 @@ export const Nav: React.FC = () => {
   const items = NAV_ITEMS.filter((i) => hasRole(role, i.minRole));
   const initials = (user?.username ?? 'U').slice(0, 2).toUpperCase();
   const { counts, apiDown } = useNavStatus(role);
+  // z-[60]: os menus (z-50) vivem dentro da barra; ela precisa ficar acima dos cards do mapa (z-40) e do carregamento (z-50).
   return (
-    <nav aria-label="Principal" className="relative z-10 flex h-[60px] shrink-0 items-center gap-2 bg-shell px-3 text-foreground shadow-elevation-raised sm:gap-3 sm:px-4">
+    <nav aria-label="Principal" className="relative z-[60] flex h-[60px] shrink-0 items-center gap-2 bg-shell px-3 text-foreground shadow-elevation-raised sm:gap-3 sm:px-4">
       <Link to="/map" aria-label="MAPi — mapa ao vivo" className="mapi-press flex h-11 shrink-0 items-center rounded-lg pr-2">
         <img src={theme === 'light' ? logoLight : logoDark} alt="MAPi" className="h-[26px] w-auto" />
       </Link>
