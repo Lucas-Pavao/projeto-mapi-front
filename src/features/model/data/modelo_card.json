@@ -1,5 +1,10 @@
 {
  "geradoPor": "projeto-mapi-ai/scripts/modelo_card.py",
+ "geradoEm": "2026-12-01",
+ "versoes": {
+  "ia": "7202b30",
+  "api": "4724059"
+ },
  "version": "flood_reg_v3",
  "rule": {
   "texto": "ALERTA se a lâmina do cenário q50 chega a 15 cm com a capacidade máxima da faixa; ATENÇÃO se só a do q95 chega com a capacidade mínima; SEM DADO quando falta dado.",
@@ -51,7 +56,15 @@
   "pontosNoModelo": {
    "n": 5,
    "de": 5,
-   "emRevisao": []
+   "emRevisao": [],
+   "sairamDaRevisao": [
+    {
+     "slug": "AGAMENON_DERBY",
+     "nome": "Derby",
+     "data": "2026-11-29",
+     "fonte": "reports/fase13/RELATORIO.md (segunda rodada); ADR 0035"
+    }
+   ]
   },
   "avisoChuvaForte": {
    "antecedenciaMin": 20.0,

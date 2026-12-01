@@ -91,3 +91,19 @@
     transform: translateY(-1px);
   }
 }
+
+/* Visual "Referências" (DESIGN.md, 01/12/2026). Só transform e opacity; com reduced-motion, um fade de 150 ms. */
+@media (hover: hover) {
+  .lift { transition: transform var(--duration-ui) var(--ease-out), box-shadow var(--duration-ui) var(--ease-out); }
+  .lift:hover { transform: translateY(-2px); }
+}
+@keyframes m-barx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes m-bar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+/* Barra horizontal cresce da esquerda (800 ms); vertical cresce de baixo. */
+.m-barx { transform-origin: left center; animation: m-barx 800ms var(--ease-out) both; }
+.m-bar { transform-origin: center bottom; animation: m-bar 800ms var(--ease-out) both; }
+@keyframes m-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .lift:hover { transform: none; }
+  .m-barx, .m-bar { animation: m-fade 150ms linear both; transform: none; }
+}
