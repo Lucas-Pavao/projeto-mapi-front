@@ -37,7 +37,7 @@ export const RunsPanel: React.FC<RunsPanelProps> = ({ sources, source, onSource,
   return (
     <section id="execucoes" aria-label="Execuções de ingestão" className="flex min-h-96 min-w-0 flex-col overflow-hidden rounded-2xl bg-card shadow-elevation-card lg:col-span-8 lg:min-h-0">
       <div className="flex flex-col gap-2.5 border-b border-border px-[18px] py-3.5">
-        <h2 className="m-0 text-xs leading-4 font-bold tracking-[0.06em] text-muted-foreground">EXECUÇÕES DE INGESTÃO (INGESTION_RUN)</h2>
+        <h2 className="m-0 text-xs leading-4 font-bold text-muted-foreground">Execuções de ingestão (ingestion_run)</h2>
         <div className="flex flex-wrap items-center gap-2">
           <label className="sr-only" htmlFor="runs-fonte">Fonte</label>
           <Select id="runs-fonte" aria-label="Fonte" value={source} onChange={(e) => { onSource(e.target.value); setPage(0); }} className="h-11 w-44 md:h-[34px]">

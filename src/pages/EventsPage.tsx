@@ -78,7 +78,7 @@ const TimelineView: React.FC<{ t: Timeline; t0: number; t1: number; hours: numbe
     <>
       <Panel aria-label="Linha do tempo" className="gap-2.5 px-5 py-[18px] lg:col-start-1">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-2">
-          <h1 className="m-0 flex-1 text-[24px] font-extrabold leading-[30px]">Linha do tempo do evento</h1>
+          <h1 className="m-0 flex-1 text-[24px] font-semibold leading-[30px]">Linha do tempo do evento</h1>
           <span className="text-[13px] text-muted-foreground">clique em qualquer coluna para ir àquele momento</span>
         </div>
         <div role="group" aria-label="Janela de tempo" className="flex flex-wrap gap-1.5">
@@ -107,7 +107,7 @@ const TimelineView: React.FC<{ t: Timeline; t0: number; t1: number; hours: numbe
         <div className="grid grid-cols-2 gap-2">
           {kpis.map((k) => (
             <div key={k.label} className="rounded-xl bg-muted p-2.5">
-              <div className={cn('font-mono text-[18px] font-bold leading-6', k.tone)}>{k.value}</div>
+              <div className={cn('font-mono text-[18px] font-semibold leading-6', k.tone)}>{k.value}</div>
               <div className="text-[11px] leading-[14px] text-muted-foreground">{k.label}</div>
             </div>
           ))}

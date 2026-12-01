@@ -28,7 +28,10 @@ interface Props {
   hoje?: React.ReactNode;
 }
 
-const SHELL = 'mapi-enter-modal flex w-[20rem] max-w-full min-h-0 shrink overflow-y-auto overscroll-contain flex-col gap-2.5 rounded-[14px] border border-t-4 border-border bg-popover p-3.5 text-foreground shadow-[var(--elevation-overlay),var(--surface-highlight)]';
+const SHELL = 'mapi-enter-modal flex w-[20rem] max-w-full min-h-0 shrink overflow-y-auto overscroll-contain flex-col gap-3.5 rounded-2xl bg-popover p-[18px] text-foreground shadow-elevation-overlay';
+/** Selo do estado sem nível (`.chip` SEM_DADO/NAO_OFICIAL da prancha): cinza tracejado, ponto vazado. */
+const NEUTRAL_CHIP = 'inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border-[1.5px] border-dashed border-risk-unknown-edge bg-muted px-3 text-xs leading-4 font-semibold text-risk-unknown-text';
+const HollowDot = () => <span aria-hidden="true" className="box-border size-[7px] rounded-full border-[1.5px] border-current" />;
 
 export const VISITOR_INFO = 'O alerta de alagamento por regressão é experimental: enquanto a validação não for aprovada, só o administrador vê. Aqui ficam a chuva medida e a maré.';
 
@@ -41,19 +44,19 @@ export const PointCard: React.FC<Props> = ({ point, rain, measured, onClose, onO
   if (isAdmin && alagamento && !alagamentoLoading) {
     return (
       <RegressaoCard ponto={alagamento} name={point.name} place={place} onClose={onClose} onAnalysis={onOpenAnalysis} pageTo={`/pontos/${point.slug}`} extra={hoje}
-        className="w-[20rem] max-w-full overflow-y-auto bg-popover p-3.5 shadow-elevation-overlay" />
+        className="w-[20rem] overflow-y-auto" />
     );
   }
 
   const header = (chip: React.ReactNode) => (
     <>
-      <div className="flex items-center justify-between gap-2">
+      <div className="relative flex min-h-7 items-center pr-7">
         {chip}
-        {onClose && <button type="button" onClick={onClose} aria-label="Fechar resumo do ponto" className="mapi-press flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"><X className="size-4" aria-hidden="true" /></button>}
+        {onClose && <button type="button" onClick={onClose} aria-label="Fechar resumo do ponto" className="mapi-press absolute -right-1.5 -top-0.5 flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"><X className="size-4" aria-hidden="true" /></button>}
       </div>
       <div>
-        <p className="m-0 text-base font-extrabold leading-[22px]">{point.name}</p>
-        <p className="m-0 text-xs leading-4 text-muted-foreground">{place}</p>
+        <p className="m-0 text-[17px] font-semibold leading-[22px] tracking-[-0.01em] text-balance">{point.name}</p>
+        <p className="m-0 mt-0.5 text-xs leading-4 text-muted-foreground">{place}</p>
       </div>
     </>
   );
@@ -72,14 +75,14 @@ export const PointCard: React.FC<Props> = ({ point, rain, measured, onClose, onO
     const info = alagamentoLoading ? 'Buscando o último ciclo do alerta.' : 'Sem leitura não é sem alerta: o nível deste ponto é desconhecido até o próximo ciclo.';
     return (
       <section role="dialog" aria-label={`Resumo do ponto ${point.name}`} data-state={alagamentoLoading ? 'loading' : alagamentoError ? 'error' : 'absent'}
-        className={cn(SHELL, 'border-t-muted-foreground [border-top-style:dashed]')}>
+        className={SHELL}>
         {header(
-          <span data-testid="flood-chip" data-level="SEM_DADO" className="inline-flex min-h-7 items-center gap-1.5 rounded-full border border-dashed border-muted-foreground/50 bg-muted px-2.5 text-sm font-bold text-muted-foreground">
-            {alagamentoLoading ? 'Lendo…' : 'Alerta sem leitura'}<InfoTip text={info} side="bottom" />
+          <span data-testid="flood-chip" data-level="SEM_DADO" className={NEUTRAL_CHIP}>
+            <HollowDot />{alagamentoLoading ? 'Lendo…' : 'Alerta sem leitura'}<InfoTip text={info} side="bottom" />
           </span>,
         )}
-        <p data-testid="alagamento-estado" className="m-0 text-sm text-muted-foreground">{text}</p>
         {hoje}
+        <p data-testid="alagamento-estado" className="m-0 text-sm text-muted-foreground">{text}</p>
         {actions}
       </section>
     );
@@ -99,22 +102,22 @@ export const PointCard: React.FC<Props> = ({ point, rain, measured, onClose, onO
     { l: 'Maré', v: tide != null ? `${num(tide, 2)} m` : '—', s: point.tideSource === 'HARMONIC' ? 'maré · reserva harmônica' : point.tideUnit ?? 'DHN (NR)', warn: false },
   ];
   return (
-    <section role="dialog" aria-label={`Resumo do ponto ${point.name}`} data-state="visitor" className={cn(SHELL, 'border-t-warning')}>
+    <section role="dialog" aria-label={`Resumo do ponto ${point.name}`} data-state="visitor" className={SHELL}>
       {header(
-        <span data-testid="flood-chip" data-level="VISITOR" className="inline-flex min-h-7 items-center gap-1.5 rounded-full border border-warning/60 bg-warning/10 px-2.5 text-sm font-bold text-warning">
-          Alerta experimental<InfoTip text={VISITOR_INFO} side="bottom" />
+        <span data-testid="flood-chip" data-level="VISITOR" className={NEUTRAL_CHIP}>
+          <HollowDot />Alerta experimental<InfoTip text={VISITOR_INFO} side="bottom" />
         </span>,
       )}
-      <div className="grid grid-cols-3 gap-1.5">
+      {hoje}
+      <div className="grid grid-cols-3 gap-[3px]">
         {tiles.map((t) => (
-          <div key={t.l} data-testid="tile" className="rounded-lg bg-secondary px-2 py-[7px]">
-            <div className="text-[10px] leading-[13px] text-muted-foreground">{t.l}</div>
-            <div className={cn('font-mono text-[13px] font-bold leading-[18px]', t.warn && 'text-warning')}>{t.v}</div>
+          <div key={t.l} data-testid="tile" className="rounded-[10px] bg-muted p-2">
+            <div className="text-[11px] leading-[14px] font-medium text-muted-foreground">{t.l}</div>
+            <div className={cn('font-mono text-[13px] font-semibold leading-[18px] tracking-[-0.02em] whitespace-nowrap', t.warn && 'text-warning')}>{t.v}</div>
             <div className="truncate text-[10px] leading-[13px] text-muted-foreground">{t.s}</div>
           </div>
         ))}
       </div>
-      {hoje}
       {actions}
     </section>
   );

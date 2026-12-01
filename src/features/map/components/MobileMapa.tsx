@@ -1,12 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { MapPin, Moon, Sun } from 'lucide-react';
-import { FloodCountTiles } from '@/features/alagamento/components/FloodCountTiles';
-import { ExperimentalTag } from '@/features/alagamento/components/RegressaoCard';
+import { Peca } from './Peca';
+import { LEVEL_TILES, horizonCells, panelAnswer } from '../utils/panelSummary';
 import type { AlagamentoPonto } from '@/features/alagamento/schemas/alagamento.schema';
-import { TEXT_CLASS, countByLevel, fmt1, listLineOf } from '@/features/alagamento/utils/alagamentoText';
-import { FloodLevelBadge } from '@/features/alagamento/components/FloodLevelBadge';
-
-const SHEET_CLASS = { ALERTA: 'text-risk-high-text', ATENCAO: 'text-risk-moderate-text', SEM_ALERTA: 'text-risk-low-text', SEM_DADO: 'text-risk-unknown-text' } as const;
+import { TEXT_CLASS, countByLevel, listLineOf } from '@/features/alagamento/utils/alagamentoText';
 import { MobileMenu } from '@/components/layout/MobileMenu';
 import { useTheme } from '@/hooks/useTheme';
 import { ACCENT_LABEL } from '@/lib/theme';
@@ -52,6 +49,7 @@ export const MobileMapa: React.FC<Props> = ({ points, alagamentoBySlug, alagamen
   const rows = q ? sorted.filter((p) => `${p.name} ${p.municipality ?? ''} ${p.slug}`.toLowerCase().includes(q)) : sorted;
   const time = formatRecife(lastSuccessAt)?.slice(-5).replace(':', 'h');
   const counts = alagamentoBySlug && !alagamentoFailed ? countByLevel(points.map((p) => p.slug), alagamentoBySlug) : null;
+  const answer = panelAnswer(counts, [...(alagamentoBySlug?.values() ?? [])], alagamentoBySlug != null, alagamentoFailed);
   const themeLabel = theme === 'dark' ? 'Usar tema claro' : 'Usar tema escuro';
 
   return (
@@ -100,7 +98,7 @@ export const MobileMapa: React.FC<Props> = ({ points, alagamentoBySlug, alagamen
               bottom: MOBILE_SHEET_COLLAPSED + 12,
               transform: `translateY(${expanded ? -(MOBILE_SHEET_EXPANDED - MOBILE_SHEET_COLLAPSED) : 0}px)`,
             }}
-            className="mapi-press absolute right-3 z-30 flex h-[52px] items-center gap-2 rounded-full bg-primary px-[18px] text-[15px] font-extrabold text-primary-foreground shadow-[var(--elevation-overlay),var(--surface-highlight)] transition-transform duration-[var(--duration-sheet)] ease-[var(--ease-drawer)]"
+            className="mapi-press absolute right-3 z-30 flex h-[52px] items-center gap-2 rounded-full bg-primary px-[18px] text-[15px] font-semibold text-primary-foreground shadow-[var(--elevation-overlay),var(--surface-highlight)] transition-transform duration-[var(--duration-sheet)] ease-[var(--ease-drawer)]"
           >
             <MapPin className="size-[18px]" aria-hidden="true" />
             Reportar alagamento
@@ -112,17 +110,32 @@ export const MobileMapa: React.FC<Props> = ({ points, alagamentoBySlug, alagamen
               transform: `translateY(${expanded ? 0 : MOBILE_SHEET_EXPANDED - MOBILE_SHEET_COLLAPSED}px)`,
               paddingBottom: expanded ? 16 : MOBILE_SHEET_EXPANDED - MOBILE_SHEET_COLLAPSED + 16,
             }}
-            className="mapi-enter-sheet absolute inset-x-0 bottom-0 z-30 box-border flex flex-col gap-3 rounded-t-[18px] border-t border-border bg-card px-4 pt-1.5 shadow-[var(--elevation-overlay),var(--surface-highlight)] transition-transform duration-[var(--duration-sheet)] ease-[var(--ease-drawer)]"
+            className="mapi-enter-sheet absolute inset-x-0 bottom-0 z-30 box-border flex flex-col gap-3 rounded-t-[20px] border-t border-border bg-card px-4 pt-1.5 shadow-[var(--elevation-overlay),var(--surface-highlight)] transition-transform duration-[var(--duration-sheet)] ease-[var(--ease-drawer)]"
           >
             <button type="button" onClick={() => setExpanded((e) => !e)} aria-label={expanded ? 'Recolher lista' : 'Expandir lista'} aria-expanded={expanded} className="mapi-press -my-2.5 flex h-11 w-20 shrink-0 items-center justify-center self-center">
               <span className="h-[5px] w-11 rounded-full bg-input" />
             </button>
-            <div className="flex items-baseline justify-between">
-              <h2 className="m-0 text-lg leading-6 font-extrabold">Agora na RMR</h2>
-              <span className="text-xs text-muted-foreground">alerta em 1, 3 e 6 h</span>
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="m-0 text-[13px] leading-4 font-bold text-muted-foreground">Agora na RMR</h2>
+                <span data-testid="selo-experimental" className="inline-flex h-5 items-center rounded-full bg-[color-mix(in_oklab,var(--risk-moderate)_22%,var(--card))] px-2 text-[11px] font-bold text-risk-moderate-text">Experimental</span>
+              </div>
+              <p data-testid="panel-answer" className={cn('m-0 mt-1 text-2xl leading-[30px] font-semibold', answer.tone === 'danger' ? 'text-risk-high-text' : answer.tone === 'warn' ? 'text-risk-moderate-text' : answer.tone === 'muted' ? 'text-risk-unknown-text' : 'text-foreground')}>
+                {answer.n !== '' && answer.n !== '0' ? `${answer.n} ${answer.word}` : answer.n === '0' ? 'Nenhum ponto em alerta' : answer.word}
+              </p>
+              <p className="m-0 mt-0.5 text-[13px] leading-[18px] text-muted-foreground">{answer.sub}</p>
             </div>
-            {alagamentoBySlug && <FloodCountTiles counts={counts} size="sm" />}
-            <ExperimentalTag className="self-start" />
+            {alagamentoBySlug && (
+              <div role="list" aria-label="Pontos por nível" data-testid="flood-counts" className="grid grid-cols-2 gap-1.5">
+                {LEVEL_TILES.map(({ level, label, dot }) => (
+                  <span key={level} role="listitem" data-level={level} className="flex items-center gap-2 rounded-xl bg-muted px-3 py-2 text-xs text-muted-foreground">
+                    <span aria-hidden="true" className={cn('size-2 rounded-full', level === 'SEM_DADO' ? 'border border-dashed border-risk-unknown-edge' : dot)} />
+                    <span className="flex-1">{label.toLowerCase()}</span>
+                    <b className="font-semibold tabular-nums text-foreground">{counts ? counts[level] : '—'}</b>
+                  </span>
+                ))}
+              </div>
+            )}
             <ul className="scroll m-0 flex min-h-0 flex-1 list-none flex-col gap-1.5 p-0">
               {rows.length === 0 && <li className="py-4 text-center text-xs text-muted-foreground">{q ? 'Nenhum ponto com esse nome.' : 'Nenhum ponto crítico retornado pela API.'}</li>}
               {rows.map((p) => {
@@ -130,17 +143,20 @@ export const MobileMapa: React.FC<Props> = ({ points, alagamentoBySlug, alagamen
                 const line = alagamentoBySlug ? listLineOf(a) : null;
                 return (
                   <li key={p.id}>
-                    <button type="button" onClick={() => onSelect(p)} className="mapi-press-row flex min-h-14 w-full items-center gap-3 rounded-xl bg-muted p-2.5 text-left text-foreground hover:bg-secondary">
-                      <FloodLevelBadge level={alagamentoBySlug ? (a?.level ?? 'SEM_DADO') : null} />
+                    <button type="button" onClick={() => onSelect(p)} className="mapi-press-row flex min-h-14 w-full items-center gap-2.5 border-b border-rejunte px-1 py-2.5 text-left text-foreground">
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[15px] leading-5 font-extrabold">{p.name}</span>
+                        <span className="block truncate text-[15px] leading-5 font-semibold">{p.name}</span>
                         {line ? (
-                          <span data-testid="point-alert-line" className="block truncate text-xs text-muted-foreground"><span className={cn('font-bold', TEXT_CLASS[line.tone])}>{line.label}</span></span>
+                          <span data-testid="point-alert-line" className={cn('block truncate text-xs font-semibold', TEXT_CLASS[line.tone])}>{line.label}</span>
                         ) : (
                           <span className="block truncate text-xs text-muted-foreground">{p.municipality ?? 'Recife'}</span>
                         )}
                       </span>
-                      {alagamentoBySlug && <span className={cn('flex-none font-mono text-sm font-bold', SHEET_CLASS[a?.level ?? 'SEM_DADO'])}>{a?.hNowCm == null ? '—' : `${fmt1(a.hNowCm)} cm`}</span>}
+                      {alagamentoBySlug && (
+                        <span data-testid="point-pecas" className="grid flex-none grid-cols-[repeat(4,30px)] gap-0.5">
+                          {horizonCells(a).map((c) => <Peca key={c.h} level={c.level} className="h-7" title={`${c.h}: ${c.v === '—' ? 'sem dado' : `${c.v} cm`}`}>{c.v}</Peca>)}
+                        </span>
+                      )}
                     </button>
                   </li>
                 );

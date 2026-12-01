@@ -13,7 +13,7 @@ import { ExperimentalTag } from '@/features/alagamento/components/RegressaoCard'
 import { BaldeChart } from '@/features/alagamento/components/BaldeChart';
 import { FatoresBlock } from '@/features/alagamento/components/FatoresBlock';
 import { VisitorChip } from '@/features/alagamento/components/PointRegressaoBlock';
-import { EDGE_CLASS, floodChipOf, splitShap } from '@/features/alagamento/utils/alagamentoText';
+import { splitShap } from '@/features/alagamento/utils/alagamentoText';
 import { HorizonBoxes } from '@/features/alagamento/components/HorizonBoxes';
 import { MotivosBlock } from '@/features/alagamento/components/MotivosBlock';
 import { FaltaBar } from '@/features/alagamento/components/FaltaBar';
@@ -43,7 +43,7 @@ interface Props {
 
 /** Título curto com ⓘ (5.11 item 9). */
 const H3: React.FC<{ title: string; info: string }> = ({ title, info }) => (
-  <h3 className="m-0 flex items-center gap-1.5 text-[11px] font-extrabold leading-[14px] text-muted-foreground">
+  <h3 className="m-0 flex items-center gap-1.5 text-sm font-semibold leading-5 text-muted-foreground">
     {title}<InfoTip text={info} />
   </h3>
 );
@@ -72,14 +72,13 @@ const capacidadeTexto = (c: NonNullable<NonNullable<AlagamentoPonto['explanation
 /** Painel lateral de 480 px com a análise completa do ponto pelo alerta por regressão (5.4): Por quê · Balde · Origem. */
 export const AnalysisPanel: React.FC<Props> = ({ point, rain, alagamento: a, alagamentoLoading = false, alagamentoError = false, isAdmin = false, tab, onTab, onClose, onOpenStation }) => {
   const semDado = !a || a.level === 'SEM_DADO';
-  const chip = a ? floodChipOf(a) : null;
   const e = a?.explanation;
   const emptyText = !isAdmin ? 'O alerta de alagamento por regressão é experimental: só o administrador vê enquanto a validação não for aprovada.'
     : alagamentoLoading ? 'Lendo o alerta de alagamento…'
       : alagamentoError ? 'Não foi possível ler o alerta de alagamento agora.'
         : !a ? 'Alerta de alagamento ainda não calculado para este ponto.'
           : `Sem dado: ${a.reasonText ?? 'motivo não informado'}. Sem dado não é sem alerta.`;
-  const empty = <p data-testid="analysis-empty" className="m-0 rounded-lg border border-dashed border-border bg-muted px-3 py-2.5 text-sm text-muted-foreground">{emptyText}</p>;
+  const empty = <p data-testid="analysis-empty" className="m-0 rounded-2xl border border-dashed border-risk-unknown-edge bg-muted px-3 py-2.5 text-sm text-muted-foreground">{emptyText}</p>;
   const stations = (
     <section className="flex flex-col gap-1.5">
       <H3 title="Estações até 5 km" info={ANALYSIS_INFO.stations} />
@@ -97,10 +96,10 @@ export const AnalysisPanel: React.FC<Props> = ({ point, rain, alagamento: a, ala
   );
   return (
     <section role="dialog" aria-label={`Análise completa de ${point.name}`} data-testid="analysis-panel" data-level={a?.level ?? (isAdmin ? 'SEM_DADO' : 'VISITOR')}
-      className={cn('mapi-enter-popover flex h-full w-[30rem] max-w-full origin-right flex-col border-l border-t-4 border-border bg-card text-foreground shadow-[var(--elevation-overlay),var(--surface-highlight)]', chip ? EDGE_CLASS[chip.tone] : 'border-t-muted-foreground [border-top-style:dashed]')}>
-      <header className="flex flex-col gap-2 border-b border-border px-[18px] pb-3 pt-4">
+      className="mapi-enter-popover flex h-full w-[30rem] max-w-full origin-right flex-col bg-popover text-foreground shadow-elevation-overlay">
+      <header className="flex flex-col gap-2.5 border-b border-rejunte px-[18px] pb-3 pt-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-medium text-muted-foreground">ANÁLISE COMPLETA{a?.evaluatedAt ? <> · <span className="font-mono">{formatHoraCurta(a.evaluatedAt)}</span></> : null}</span>
+          <span className="text-[15px] font-semibold text-muted-foreground">Análise completa{a?.evaluatedAt ? <> · <span className="font-mono">{formatHoraCurta(a.evaluatedAt)}</span></> : null}</span>
           {onClose && <button type="button" onClick={onClose} aria-label="Fechar análise" className="mapi-press flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"><X className="size-4" aria-hidden="true" /></button>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -108,13 +107,13 @@ export const AnalysisPanel: React.FC<Props> = ({ point, rain, alagamento: a, ala
           <ExperimentalTag />
         </div>
         <div>
-          <p className="m-0 text-xl font-extrabold leading-[26px]">{point.name}</p>
-          <p className="m-0 text-xs leading-4 text-muted-foreground">{titleCasePlace(point.municipality ?? 'Recife')}{a?.issuedAt ? ` · ${formatHoraCurta(a.issuedAt)}` : ''}</p>
+          <p className="m-0 text-[22px] font-semibold leading-[28px] tracking-[-0.01em] text-balance">{point.name}</p>
+          <p className="m-0 mt-0.5 text-xs leading-4 text-muted-foreground">{titleCasePlace(point.municipality ?? 'Recife')}{a?.issuedAt ? ` · ${formatHoraCurta(a.issuedAt)}` : ''}</p>
         </div>
-        <div role="tablist" aria-label="Seções da análise" className="flex gap-0.5 rounded-[10px] bg-muted p-[3px]">
+        <div role="tablist" aria-label="Seções da análise" className="flex gap-0.5 rounded-full bg-muted p-1">
           {ANALYSIS_TABS.map((t) => (
             <button key={t} id={`analysis-tab-${t}`} type="button" role="tab" aria-selected={tab === t} aria-controls="analysis-body" onClick={() => onTab(t)}
-              className={cn('mapi-press h-[30px] flex-1 rounded-lg border-0 text-xs font-bold', tab === t ? 'bg-card text-foreground shadow-elevation-raised' : 'bg-transparent text-muted-foreground hover:text-foreground')}>{TAB_LABEL[t]}</button>
+              className={cn('mapi-press h-8 flex-1 rounded-full border-0 text-xs font-semibold', tab === t ? 'bg-shell-active text-on-shell-active' : 'bg-transparent text-muted-foreground hover:text-foreground')}>{TAB_LABEL[t]}</button>
           ))}
         </div>
       </header>
@@ -176,7 +175,7 @@ export const AnalysisPanel: React.FC<Props> = ({ point, rain, alagamento: a, ala
             </section>
             <section className="flex flex-col gap-1.5">
               <H3 title="Para chegar a 15 cm" info={ANALYSIS_INFO.cf} />
-              <p data-testid="analysis-cf" className="m-0 rounded-lg bg-muted px-2.5 py-2 text-[13px] leading-[18px]">{e?.counterfactualText ?? 'sem cálculo neste ciclo'}</p>
+              <p data-testid="analysis-cf" className="m-0 rounded-2xl bg-muted px-3 py-2.5 text-[13px] leading-[18px]">{e?.counterfactualText ?? 'sem cálculo neste ciclo'}</p>
             </section>
           </>
         ))}
@@ -245,10 +244,10 @@ export const AnalysisPanel: React.FC<Props> = ({ point, rain, alagamento: a, ala
           </>
         )}
       </div>
-      <footer className="flex gap-2 border-t border-border px-[18px] py-3">
-        <Link to={`/pontos/${point.slug}`} className="mapi-press flex h-[42px] flex-1 items-center justify-center rounded-[10px] bg-primary text-[13px] font-bold text-primary-foreground no-underline shadow-elevation-raised hover:bg-primary/90 hover:text-primary-foreground">Abrir página do ponto</Link>
-        <Link to="/relatos" className="mapi-press flex h-[42px] items-center rounded-[10px] border border-border px-3.5 text-[13px] font-bold text-foreground no-underline hover:bg-muted">Relatos</Link>
-        <Link to="/modelo" className="mapi-press flex h-[42px] items-center rounded-[10px] border border-border px-3.5 text-[13px] font-bold text-foreground no-underline hover:bg-muted">Validação</Link>
+      <footer className="flex gap-2 border-t border-rejunte px-[18px] py-3">
+        <Link to={`/pontos/${point.slug}`} className="mapi-press flex h-[42px] flex-1 items-center justify-center rounded-full bg-primary text-[13px] font-semibold text-primary-foreground no-underline shadow-elevation-raised hover:bg-primary/90 hover:text-primary-foreground">Abrir página do ponto</Link>
+        <Link to="/relatos" className="mapi-press flex h-[42px] items-center rounded-full border border-border px-4 text-[13px] font-semibold text-foreground no-underline hover:bg-muted">Relatos</Link>
+        <Link to="/modelo" className="mapi-press flex h-[42px] items-center rounded-full border border-border px-4 text-[13px] font-semibold text-foreground no-underline hover:bg-muted">Validação</Link>
       </footer>
     </section>
   );

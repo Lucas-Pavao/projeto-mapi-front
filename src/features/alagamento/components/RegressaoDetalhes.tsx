@@ -12,7 +12,7 @@ export const RegressaoDetalhes: React.FC<{ ponto: AlagamentoPonto }> = ({ ponto 
   const top = e?.shapTop3[0];
   const versions = Object.entries(ponto.modelVersions).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join(' · ');
   return (
-    <div data-testid="regressao-detalhes" className="space-y-2 rounded-lg border border-border bg-muted/50 p-3 text-xs leading-4">
+    <div data-testid="regressao-detalhes" className="space-y-1 border-t border-rejunte pt-2.5 text-xs leading-4">
       {top && <p className="m-0"><span className="text-muted-foreground">O que mais pesou: </span>{top.text}</p>}
       {e?.counterfactualText && <p className="m-0"><span className="text-muted-foreground">Para chegar a 15 cm: </span>{e.counterfactualText}</p>}
       {ponto.horizons.length > 0 && (

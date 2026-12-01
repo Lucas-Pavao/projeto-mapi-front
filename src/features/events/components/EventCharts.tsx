@@ -1,5 +1,6 @@
 import React from 'react';
 import type { TimePt } from '@/components/charts/chartMath';
+import { FORTE_MM_H } from '@/features/alagamento/utils/motivos';
 
 export const CW = 864;
 
@@ -34,7 +35,7 @@ export interface ChartsProps extends Win {
 
 /** Faixas de chuva (média dos pluviômetros), maré e rio na mesma escala de tempo, com marca no momento escolhido. */
 export const EventCharts: React.FC<ChartsProps> = ({ rain, tide, river, harbor, riverName, riverFlood, riverAlert, ...w }) => {
-  const rainMax = Math.max(10, Math.ceil(Math.max(0, ...rain.map((p) => p.v ?? 0)) / 10) * 10);
+  const rainMax = Math.max(30, Math.ceil(Math.max(0, ...rain.map((p) => p.v ?? 0)) / 10) * 10);
   const tideMax = Math.max(2.6, Math.ceil(Math.max(0, ...tide.map((p) => p.v ?? 0)) * 2) / 2);
   const rv = river.map((p) => p.v).filter((v): v is number => v != null);
   const rLo = Math.min(...rv, riverAlert ?? Infinity, riverFlood ?? Infinity);
@@ -48,6 +49,7 @@ export const EventCharts: React.FC<ChartsProps> = ({ rain, tide, river, harbor, 
     <>
       <Label title="CHUVA" sub="mm/h · média" />
       <svg viewBox={`0 0 ${CW} 90`} preserveAspectRatio="none" role="img" aria-label="Chuva média ao longo do evento" className={`${svg} h-[90px]`}>
+        <line x1="0" x2={CW} y1={yf(FORTE_MM_H, 90, 0, rainMax)} y2={yf(FORTE_MM_H, 90, 0, rainMax)} stroke="var(--risk-moderate)" strokeDasharray="4 4" strokeWidth="1"><title>Chuva forte: {FORTE_MM_H} mm/h</title></line>
         <polygon points={areaPts(rain, w, 90, 0, rainMax)} fill="var(--chart-3)" opacity="0.15" />
         <polygon points={areaPts(rain, w, 90, 0, rainMax, w.sel)} fill="var(--chart-3)" opacity="0.55" />
         {now(90)}

@@ -48,10 +48,10 @@ export const StationDetail: React.FC<{ station: CanonicalStation; hourly: UseQue
           <h2 className="m-0 text-[24px] font-extrabold leading-[30px]">Pluviômetro {st.name || st.canonicalId}</h2>
           <p className="m-0 mt-0.5 text-[14px] leading-5 text-muted-foreground">Estação canônica <span className="font-mono">{st.canonicalId}</span> · Cemaden{st.municipality ? ` · ${st.municipality}` : ''}</p>
           <div className="mt-1.5 flex flex-wrap gap-1.5" data-testid="station-badges">
-            {kinds.map((k) => <SourceTag key={k} kind={k} className="h-6 px-2.5 text-[11px]" />)}
+            {kinds.map((k) => <SourceTag key={k} kind={k} className="h-[26px] rounded-full border-[1.5px] px-3 text-[12px] normal-case tracking-normal" />)}
             {kinds.includes('PED_ONLY') && <span className="inline-flex h-6 items-center text-[12px] text-muted-foreground">sem apelido ao vivo próximo</span>}
             {month && (
-              <span className={cn('inline-flex h-6 items-center rounded-full border-[1.5px] px-2.5 text-[12px] font-bold', MONTH_TONE[month.status])}>
+              <span className={cn('inline-flex h-[26px] items-center rounded-full border-[1.5px] px-3 text-[12px] font-bold', MONTH_TONE[month.status])}>
                 {MONTH_STATUS_TEXT[month.status]}{month.reasons.length > 0 ? ` · ${month.reasons.join(', ')}` : ''}
               </span>
             )}
