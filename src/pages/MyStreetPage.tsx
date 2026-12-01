@@ -122,11 +122,11 @@ export const MyStreetPage: React.FC = () => {
             <p role="note" className="m-0 rounded-lg border border-warning/40 bg-warning/10 px-3 py-2 text-[13px] leading-[18px] text-warning">{PUBLIC_WARNING}</p>
           </>
         ) : query.isPending ? (
-          <div role="status" className="flex min-h-40 items-center justify-center gap-2 rounded-2xl border border-border bg-card text-body text-muted-foreground">
+          <div role="status" className="flex min-h-40 items-center justify-center gap-2 rounded-2xl bg-card shadow-elevation-card text-body text-muted-foreground">
             <Loader2 className="size-4 animate-spin" aria-hidden="true" /> Consultando o risco perto de você…
           </div>
         ) : query.isError ? (
-          <div role="alert" className="flex flex-col items-start gap-2 rounded-2xl border border-border bg-card p-4">
+          <div role="alert" className="flex flex-col items-start gap-2 rounded-2xl bg-card shadow-elevation-card p-4">
             <p className="m-0 text-body-strong text-foreground">{errorText(query.error)}</p>
             {![422, 429].includes(httpStatus(query.error) ?? 0) && <Button type="button" variant="outline" className="h-11 px-4" onClick={() => void query.refetch()}>Tentar de novo</Button>}
           </div>

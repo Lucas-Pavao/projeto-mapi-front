@@ -102,7 +102,7 @@ const TimelineView: React.FC<{ t: Timeline; t0: number; t1: number; hours: numbe
         </label>
         <Legend />
       </Panel>
-      <aside aria-label="Resumo do evento" className="flex min-w-0 flex-1 flex-col gap-3.5 rounded-2xl border border-border bg-card p-[18px] shadow-[var(--elevation-raised),var(--surface-highlight)]">
+      <aside aria-label="Resumo do evento" className="flex min-w-0 flex-1 flex-col gap-3.5 rounded-2xl bg-card shadow-elevation-card p-[18px]">
         <PanelTitle>Até {formatHoraCurta(new Date(sel).toISOString(), t1)?.replace(/^\d\d\/\d\d /, '') ?? 'agora'}{picked == null ? ' (agora)' : ''}</PanelTitle>
         <div className="grid grid-cols-2 gap-2">
           {kpis.map((k) => (

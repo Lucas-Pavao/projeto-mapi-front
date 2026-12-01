@@ -18,7 +18,7 @@ export const RequireRole: React.FC<{ min: Role }> = ({ min }) => {
   if (roleChanged) return <Navigate to="/map" replace state={{ notice: 'Seu perfil mudou.' }} />;
   return (
     <PageShell title="Sem permissão">
-      <div role="alert" className="flex min-h-40 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-card p-6 text-center">
+      <div role="alert" className="flex min-h-40 flex-col items-center justify-center gap-2 rounded-2xl bg-card shadow-elevation-card p-6 text-center">
         <ShieldOff className="size-5 text-muted-foreground" aria-hidden="true" />
         <p className="text-body-strong text-foreground">Seu perfil não acessa esta tela.</p>
         <p className="text-caption text-muted-foreground">Peça a um administrador o perfil necessário ({min === 'ADMIN' ? 'Administrador' : 'Operador'}).</p>

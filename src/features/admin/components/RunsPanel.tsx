@@ -35,7 +35,7 @@ export const RunsPanel: React.FC<RunsPanelProps> = ({ sources, source, onSource,
   const [page, setPage] = useState(0);
   const query = useIngestionRuns({ source, status, page, size: PAGE_SIZE });
   return (
-    <section id="execucoes" aria-label="Execuções de ingestão" className="flex min-h-96 min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card lg:col-span-8 lg:min-h-0">
+    <section id="execucoes" aria-label="Execuções de ingestão" className="flex min-h-96 min-w-0 flex-col overflow-hidden rounded-2xl bg-card shadow-elevation-card lg:col-span-8 lg:min-h-0">
       <div className="flex flex-col gap-2.5 border-b border-border px-[18px] py-3.5">
         <h2 className="m-0 text-xs leading-4 font-bold tracking-[0.06em] text-muted-foreground">EXECUÇÕES DE INGESTÃO (INGESTION_RUN)</h2>
         <div className="flex flex-wrap items-center gap-2">

@@ -107,7 +107,7 @@ export const PointEditor: React.FC<PointEditorProps> = ({ mode, saving, error, s
   };
 
   return (
-    <form onSubmit={submit} noValidate aria-label="Editar ponto" className="custom-scrollbar flex min-h-0 min-w-0 flex-1 flex-col gap-3.5 overflow-y-auto rounded-2xl border border-border bg-card p-[18px]">
+    <form onSubmit={submit} noValidate aria-label="Editar ponto" className="custom-scrollbar flex min-h-0 min-w-0 flex-1 flex-col gap-3.5 overflow-y-auto rounded-2xl bg-card shadow-elevation-card p-[18px]">
       <div className="flex items-center gap-3">
         <h2 className="m-0 flex-1 text-lg leading-6 font-extrabold">{edit ? `Editar · ${s.name || s.slug}` : 'Novo ponto crítico'}</h2>
         <OnlyInDetail><span className="font-mono text-xs text-muted-foreground">{edit ? `PATCH /api/pontos/${s.slug}` : 'POST /api/pontos'}</span></OnlyInDetail>

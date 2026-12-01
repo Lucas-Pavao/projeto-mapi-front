@@ -50,7 +50,7 @@ export const TidePage: React.FC = () => {
 
   return (
     <div className="flex w-full flex-col gap-4 p-4 lg:h-full">
-      <section className="flex flex-wrap items-center gap-6 rounded-2xl border border-border bg-card px-5 py-4">
+      <section className="flex flex-wrap items-center gap-6 rounded-2xl bg-card shadow-elevation-card px-5 py-4">
         <div className="min-w-0 flex-1">
           <h1 className="m-0 flex items-center gap-2 text-[22px] leading-7 font-extrabold text-foreground">Tábua de maré · Porto do Recife<LeanTip text="Tábua da Marinha (DHN) via TabuaMare. Altura sobre o nível de redução: não comparar com a altitude do terreno. Sincronizada uma vez por dia." /></h1>
           <OnlyInDetail><p className="m-0 text-[13px] leading-[18px] text-muted-foreground">Porto {HARBOR} · DHN via TabuaMare · altura sobre o nível de redução · sincronizada 1× por dia</p></OnlyInDetail>
@@ -69,14 +69,14 @@ export const TidePage: React.FC = () => {
       </section>
 
       {table.isPending ? (
-        <div role="status" className="flex min-h-40 flex-1 items-center justify-center rounded-2xl border border-border bg-card text-body text-muted-foreground">Carregando a tábua…</div>
+        <div role="status" className="flex min-h-40 flex-1 items-center justify-center rounded-2xl bg-card shadow-elevation-card text-body text-muted-foreground">Carregando a tábua…</div>
       ) : table.isError || !table.data ? (
-        <div role="alert" className="flex min-h-40 flex-1 flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-card p-6 text-center">
+        <div role="alert" className="flex min-h-40 flex-1 flex-col items-center justify-center gap-2 rounded-2xl bg-card shadow-elevation-card p-6 text-center">
           <p className="m-0 text-body-strong text-foreground">Não foi possível carregar a tábua de maré.</p>
           <Button type="button" variant="outline" className="h-11 md:h-8" onClick={() => void table.refetch()}>Tentar de novo</Button>
         </div>
       ) : !month || month.days.length === 0 ? (
-        <div className="flex min-h-40 flex-1 flex-col items-center justify-center gap-1 rounded-2xl border border-border bg-card p-6 text-center">
+        <div className="flex min-h-40 flex-1 flex-col items-center justify-center gap-1 rounded-2xl bg-card shadow-elevation-card p-6 text-center">
           <p className="m-0 text-body-strong text-foreground">Sem dados de maré neste mês.</p>
           <p className="m-0 text-caption text-muted-foreground">A tábua do porto pode não estar carregada para este período.</p>
         </div>

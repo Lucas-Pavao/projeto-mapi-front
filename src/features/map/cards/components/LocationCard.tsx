@@ -65,7 +65,7 @@ export const LocationCard: React.FC<Props> = ({ analysis: a, onClose, onOpenPoin
   };
   return (
     <section role="dialog" aria-label={`Análise do local ${coord}`} data-state={state}
-      className="mapi-enter-modal flex max-h-full w-[25rem] max-w-full flex-col overflow-hidden rounded-2xl border border-border bg-card text-foreground shadow-[var(--elevation-overlay),var(--surface-highlight)]">
+      className="mapi-enter-modal flex max-h-full w-[25rem] max-w-full flex-col overflow-hidden rounded-2xl bg-card text-foreground shadow-[var(--elevation-overlay),var(--surface-highlight)]">
       <header className="flex items-center gap-3 border-b border-border px-4 py-3.5">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-primary/15 text-primary"><MapPin className="size-5" aria-hidden="true" /></span>
         <div className="min-w-0 flex-1">

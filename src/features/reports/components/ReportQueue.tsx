@@ -30,7 +30,7 @@ interface Props {
 
 /** Fila: abas em pílula com contagem e uma linha por relato (local, altura da água e hora). Texto do morador é só texto. */
 export const ReportQueue: React.FC<Props> = ({ items, names, selected, tab, counts, onTab, onPick }) => (
-  <section aria-label="Fila" className="flex min-h-[320px] min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--elevation-raised),var(--surface-highlight)] lg:col-span-5 lg:min-h-0">
+  <section aria-label="Fila" className="flex min-h-[320px] min-w-0 flex-col overflow-hidden rounded-2xl bg-card shadow-elevation-card lg:col-span-5 lg:min-h-0">
     <div role="group" aria-label="Filtrar por situação" className="flex flex-wrap gap-1.5 border-b border-border px-3.5 py-3">
       {TABS.map((t) => (
         <button

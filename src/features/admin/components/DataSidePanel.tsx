@@ -12,7 +12,7 @@ type IntegrityProps = React.ComponentProps<typeof IntegrityPanel>;
 export const DataSidePanel: React.FC<Omit<IntegrityProps, 'embedded'> & { initialTab?: Tab }> = ({ initialTab = 'meses', ...integrity }) => {
   const [tab, setTab] = useState<Tab>(initialTab);
   return (
-    <div className="flex min-h-80 min-w-0 flex-col gap-3 rounded-2xl border border-border bg-card px-[18px] py-3.5 lg:col-span-4 lg:min-h-0">
+    <div className="flex min-h-80 min-w-0 flex-col gap-3 rounded-2xl bg-card shadow-elevation-card px-[18px] py-3.5 lg:col-span-4 lg:min-h-0">
       <div role="tablist" aria-label="Painel lateral" className="grid grid-cols-2 gap-1 rounded-lg bg-muted p-1">
         {TABS.map(([id, label]) => (
           <button key={id} type="button" role="tab" id={`dados-tab-${id}`} aria-selected={tab === id} aria-controls={`dados-panel-${id}`} onClick={() => setTab(id)}

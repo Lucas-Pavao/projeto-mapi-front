@@ -7,7 +7,7 @@ import { useAlagamentoStatus } from '../hooks/useAlagamentoStatus';
 import { REASON_SHORT } from '../utils/alagamentoText';
 import type { FloodReason } from '../schemas/alagamento.schema';
 
-const card = 'flex h-full min-w-0 list-none flex-col gap-1.5 rounded-2xl border border-border bg-card p-3.5 text-left text-foreground';
+const card = 'flex h-full min-w-0 list-none flex-col gap-1.5 rounded-2xl bg-card shadow-elevation-card p-3.5 text-left text-foreground';
 const dot = (ok: boolean | null) => (ok == null ? 'bg-muted-foreground' : ok ? 'bg-success' : 'bg-destructive');
 
 /**

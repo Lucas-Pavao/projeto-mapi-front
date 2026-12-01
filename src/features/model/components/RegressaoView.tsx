@@ -15,7 +15,7 @@ const SLUG_NAME: Record<string, string> = {
 };
 
 const Section: React.FC<{ title: string; info: string; children: React.ReactNode; className?: string }> = ({ title, info, children, className }) => (
-  <section className={cn('flex flex-col gap-3 rounded-2xl border border-border bg-card p-4', className)}>
+  <section className={cn('flex flex-col gap-3 rounded-2xl bg-card shadow-elevation-card p-4', className)}>
     <h2 className="m-0 flex items-center gap-1.5 text-[15px] font-extrabold">{title}<InfoTip text={info} /></h2>
     {children}
   </section>

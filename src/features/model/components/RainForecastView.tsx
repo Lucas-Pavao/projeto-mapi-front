@@ -16,7 +16,7 @@ const when = (iso: string | null | undefined) =>
 const th = 'px-3 py-2 text-left text-xs font-bold text-muted-foreground';
 const td = 'px-3 py-2 text-[13px] text-foreground tabular-nums';
 const Card: React.FC<{ title: string; note?: string; children: React.ReactNode; testId?: string }> = ({ title, note, children, testId }) => (
-  <section className="rounded-2xl border border-border bg-card p-4" data-testid={testId}>
+  <section className="rounded-2xl bg-card shadow-elevation-card p-4" data-testid={testId}>
     <h2 className="m-0 text-base font-extrabold text-foreground">{title}</h2>
     {note && <p className="m-0 mt-0.5 text-xs leading-[16px] text-muted-foreground">{note}</p>}
     <div className="mt-3 overflow-x-auto">{children}</div>

@@ -6,7 +6,7 @@ import { useAlertaConferencia } from '../hooks/useAlertaOperacao';
 export const AlertaConferenciaPanel: React.FC = () => {
   const q = useAlertaConferencia(30);
   return (
-    <section aria-label="Conferência do alerta" className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4" data-testid="alerta-conferencia">
+    <section aria-label="Conferência do alerta" className="flex flex-col gap-3 rounded-2xl bg-card shadow-elevation-card p-4" data-testid="alerta-conferencia">
       <h2 className="m-0 text-sm font-bold">Alerta por ponto · conferência diária (30 dias, modo sombra)</h2>
       <QueryState query={q} what="conferência do alerta" isEmpty={(d) => d.rows.length === 0} emptyTitle="Nenhum dia conferido ainda." emptyHint="A conferência roda às 03:35 UTC sobre a véspera.">
         {(d) => (

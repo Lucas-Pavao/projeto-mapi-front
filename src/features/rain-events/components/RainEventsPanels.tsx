@@ -4,7 +4,7 @@ import { formatHoraCurta, num } from '@/features/operacao/utils/format';
 import { RAIN_SOURCES, type RainEvent } from '../schemas/rain-events.schema';
 import { SOURCE_LABEL, SWEEP, aboveCapacity, eventKey, type Kpi } from '../utils/rainEvents';
 
-const panel = 'flex min-h-0 min-w-0 flex-col gap-2.5 rounded-2xl border border-border bg-card px-[18px] py-4';
+const panel = 'flex min-h-0 min-w-0 flex-col gap-2.5 rounded-2xl bg-card shadow-elevation-card px-[18px] py-4';
 const overline = 'm-0 text-xs leading-4 font-bold uppercase tracking-[0.06em] text-muted-foreground';
 
 export const KpiRow: React.FC<{ kpis: Kpi[] }> = ({ kpis }) => (

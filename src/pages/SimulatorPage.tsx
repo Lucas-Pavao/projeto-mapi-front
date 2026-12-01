@@ -78,7 +78,7 @@ export const SimulatorPage: React.FC = () => {
   };
 
   const active = (points.data ?? []).filter((p) => p.active);
-  const panel = 'rounded-2xl border border-border bg-card';
+  const panel = 'rounded-2xl bg-card shadow-elevation-card';
 
   return (
     <div className="flex w-full flex-col gap-4 p-4 lg:h-full lg:flex-row">

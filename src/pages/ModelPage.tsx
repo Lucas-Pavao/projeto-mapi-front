@@ -79,7 +79,7 @@ export const ModelPage: React.FC = () => {
   return (
     <div className="flex w-full flex-col gap-4 p-4 lg:min-h-full">
       {tab !== 'f1' && (
-        <header className="flex flex-wrap items-center gap-4 rounded-2xl border border-border bg-card px-5 py-3.5">
+        <header className="flex flex-wrap items-center gap-4 rounded-2xl bg-card shadow-elevation-card px-5 py-3.5">
           <div className="min-w-0 flex-1">
             <h1 className="m-0 text-[22px] leading-7 font-extrabold text-foreground">{TITLE[tab]}</h1>
             <OnlyInDetail><p className="m-0 text-[13px] leading-[18px] text-muted-foreground">{SUB[tab]}</p></OnlyInDetail>

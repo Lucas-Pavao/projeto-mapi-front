@@ -118,7 +118,7 @@ export const SensorDetail: React.FC<Props> = (props) => {
   };
   return (
     <>
-      <section aria-label="Sensor selecionado" className="flex flex-wrap items-center gap-5 rounded-2xl border border-border bg-card px-5 py-[18px] lg:col-span-12">
+      <section aria-label="Sensor selecionado" className="flex flex-wrap items-center gap-5 rounded-2xl bg-card shadow-elevation-card px-5 py-[18px] lg:col-span-12">
         <span className="flex size-12 shrink-0 items-center justify-center rounded-[14px] bg-secondary" style={{ color: v.color }}><v.Icon className="size-6" aria-hidden="true" /></span>
         <div className="min-w-0 flex-1">
           <h2 className="m-0 text-[24px] font-extrabold leading-[30px]">{v.title}</h2>
@@ -146,7 +146,7 @@ export const SensorDetail: React.FC<Props> = (props) => {
         ))}
         <p className="m-0 mt-auto text-[12px] leading-4 text-muted-foreground">{v.sideNote}</p>
       </Panel>
-      <section aria-label="Proveniência" className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-border bg-card px-[18px] py-3 text-[12px] leading-4 text-muted-foreground lg:col-span-12">
+      <section aria-label="Proveniência" className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl bg-card shadow-elevation-card px-[18px] py-3 text-[12px] leading-4 text-muted-foreground lg:col-span-12">
         <span>Fonte <strong className="text-foreground">{v.source}</strong></span>
         <span>Gravado em UTC, exibido em America/Recife</span>
         <span>Identificador <span className="font-mono text-foreground">{v.id || '—'}</span></span>

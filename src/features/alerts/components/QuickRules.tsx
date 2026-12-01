@@ -64,7 +64,7 @@ export const QuickRules: React.FC<{ notify: NoticeFn; latest: Alert | undefined;
   };
 
   return (
-    <section aria-label="Regras de alerta" className="flex min-h-0 min-w-0 flex-col gap-3.5 rounded-2xl border border-border bg-card p-[18px] lg:col-span-5 lg:overflow-y-auto">
+    <section aria-label="Regras de alerta" className="flex min-h-0 min-w-0 flex-col gap-3.5 rounded-2xl bg-card shadow-elevation-card p-[18px] lg:col-span-5 lg:overflow-y-auto">
       <div>
         <h2 className="m-0 text-[18px] font-extrabold leading-6">Regras</h2>
         <p className="m-0 mt-0.5 text-[12px] leading-4 text-muted-foreground">Mudar uma regra refaz a lista ao lado na hora.</p>

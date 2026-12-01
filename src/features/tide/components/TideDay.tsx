@@ -41,7 +41,7 @@ export const TideDay: React.FC<TideDayProps> = ({ title, curve, summary, extreme
   const clock = (min: number) => hm(min).replace(/^(\d)h/, '0$1h');
   const ex = (min: number) => ((min / 1440) * W).toFixed(1);
   return (
-    <section aria-label="Curva do dia" className="flex min-h-0 flex-col gap-2.5 rounded-2xl border border-border bg-card px-[18px] py-4 lg:col-span-7">
+    <section aria-label="Curva do dia" className="flex min-h-0 flex-col gap-2.5 rounded-2xl bg-card shadow-elevation-card px-[18px] py-4 lg:col-span-7">
       <div className="flex items-baseline justify-between">
         <h2 className="m-0 text-xs leading-4 font-bold tracking-[0.06em] text-muted-foreground">{title}</h2>
         <span className="text-xs text-muted-foreground">curva interpolada entre os pontos da tábua</span>

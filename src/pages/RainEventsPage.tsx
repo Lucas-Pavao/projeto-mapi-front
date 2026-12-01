@@ -20,7 +20,7 @@ const Content: React.FC<{ data: RainData }> = ({ data }) => {
   const shas = Object.entries(d.sha256);
   return (
     <div className="flex w-full flex-col gap-4 p-4 lg:h-full">
-      <header className="flex flex-wrap items-center gap-4 rounded-2xl border border-border bg-card px-5 py-3.5">
+      <header className="flex flex-wrap items-center gap-4 rounded-2xl bg-card shadow-elevation-card px-5 py-3.5">
         <div className="min-w-0 flex-1">
           <h1 className="m-0 flex items-center gap-2 text-[22px] leading-7 font-extrabold">Eventos de chuva por ponto<LeanTip text={`Evento = horas com chuva separadas por menos de ${String(d.params.dryGapHours ?? 6)} h secas.`} /></h1>
           <p className="m-0 text-[13px] leading-[18px] text-muted-foreground" data-testid="rain-period">{monthYear(d.periodFrom)} → {monthYear(d.periodTo)}<OnlyInDetail><span> · evento = horas com chuva separadas por menos de {String(d.params.dryGapHours ?? 6)} h secas</span></OnlyInDetail> · {slugsOf(d).length} pontos críticos</p>

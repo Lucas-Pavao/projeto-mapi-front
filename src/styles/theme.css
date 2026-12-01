@@ -1,93 +1,45 @@
-/* Tokens MAPi (fonte: design-ref/logos/project/tokens.json). Dark é o padrão; light via
-   data-theme="light" na raiz. A classe .dark acompanha data-theme (ver lib/theme.ts). */
+/* Tokens MAPi, visual "Referências" (DESIGN.md, 22/11/2026; troca de pele de 01/12/2026). Claro é o padrão; escuro via
+   data-theme="dark" na raiz, com a classe .dark (ver lib/theme.ts). Os nomes são os de antes: as telas trocam de pele sem
+   renomear nada. Contraste dos pares conferido por `node tools/contrast.mjs`. */
 :root,
-:root[data-theme="dark"],
-.dark {
-  color-scheme: dark;
-  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
-  --font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, monospace;
-  --radius: 0.5rem;
-  --background: #0a1419;
-  --card: #111e25;
-  --popover: #16262e;
-  --muted: #16262e;
-  --secondary: #1d3039;
-  --accent: var(--secondary);
-  --border: #2a3f49;
-  --input: #5a7684;
-  --foreground: #e7eff2;
-  --card-foreground: var(--foreground);
-  --popover-foreground: var(--foreground);
-  --secondary-foreground: var(--foreground);
-  --accent-foreground: var(--foreground);
-  --muted-foreground: #9db1ba;
-  --primary: #5cb8ff;
-  --primary-foreground: #04213a;
-  --ring: #5cb8ff;
-  --sand: #e8d5ae;
-  --on-sand: #2a2214;
-  --destructive: #ff7a70;
-  --success: #8fdcb2;
-  --info: #7cc4ff;
-  --warning: #f5b14a;
-  --risk-low: #9be7bd;
-  --on-risk-low: #0b2a1d;
-  --risk-low-edge: #9be7bd;
-  --risk-low-text: #9be7bd;
-  --risk-moderate: #f5a524;
-  --on-risk-moderate: #2a1a00;
-  --risk-moderate-edge: #f5a524;
-  --risk-moderate-text: #f5b14a;
-  --risk-high: #d4373c;
-  --on-risk-high: #ffffff;
-  --risk-high-edge: #ff6b6f;
-  --risk-high-text: #ff8589;
-  --risk-unknown: #8a9a9c;
-  --on-risk-unknown: #0a1419;
-  --risk-unknown-edge: #c3ced0;
-  --risk-unknown-text: #a9b6b8;
-  --chart-1: #5cb8ff;
-  --chart-2: #e8d5ae;
-  --chart-3: #7fd6e0;
-  --chart-4: #f2a7c3;
-  --chart-5: #b3c2c9;
-  --elevation-raised: 0 1px 2px rgba(0, 0, 0, 0.5);
-  --elevation-overlay: 0 8px 24px rgba(0, 0, 0, 0.55);
-  --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --duration-fast: 150ms;
-  --duration-ui: 200ms;
-  --duration-sheet: 280ms;
-}
-
-/* Também vale em qualquer elemento com data-theme="light" (ex.: a folha do Relatório dentro do app escuro). */
 :root[data-theme="light"],
 [data-theme="light"] {
   color-scheme: light;
-  --background: #f4f7f8;
+  --font-sans: "Poppins", "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --font-mono: "Poppins", "Atkinson Hyperlegible Mono Variable", ui-monospace, monospace;
+  --radius: 0.75rem;
+  --background: #eef1f8;
   --card: #ffffff;
   --popover: #ffffff;
-  --muted: #eaf0f2;
-  --secondary: #e3ebee;
+  --muted: #f3f5fb;
+  --secondary: #e9ecf7;
   --accent: var(--secondary);
-  --border: #d3dee2;
-  --input: #7d929b;
-  --foreground: #0c1b22;
+  --border: #e2e6f1;
+  --input: #8a91b0;
+  --foreground: #1b1f3b;
   --card-foreground: var(--foreground);
   --popover-foreground: var(--foreground);
   --secondary-foreground: var(--foreground);
   --accent-foreground: var(--foreground);
-  --muted-foreground: #4b606a;
-  --primary: #0a62b8;
+  --muted-foreground: #5b6283;
+  --primary: #4f5bef;
   --primary-foreground: #ffffff;
-  --ring: #0a62b8;
-  --sand: #e8d5ae;
-  --on-sand: #2a2214;
+  --ring: #4f5bef;
+  --shell: #ffffff;
+  --shell-active: #1f2a5c;
+  --on-shell-active: #ffffff;
+  --grad-a: #4f6bff;
+  --grad-b: #8b5cf6;
+  --teal: #0d9488; /* DESIGN.md pede #14b8a6, que dá 2,49:1 no cartão branco; um tom abaixo passa 3:1 */
+  --water: #3b82f6;
+  --sand: #e8a33d;
+  --on-sand: #2a1a00;
+  --map-land: #e6eaf3;
+  --map-sea: #d6e4fb;
+  --selection: rgba(79, 91, 239, 0.18);
   --destructive: #c0261f;
   --success: #1a7048;
-  --info: #0a62b8;
+  --info: #3b4bd8;
   --warning: #94530a;
   --risk-low: #9be7bd;
   --on-risk-low: #0b2a1d;
@@ -101,18 +53,88 @@
   --on-risk-high: #ffffff;
   --risk-high-edge: #d4373c;
   --risk-high-text: #b42318;
-  --risk-unknown: #8a9a9c;
-  --on-risk-unknown: #0c1b22;
-  --risk-unknown-edge: #5b6b6d;
-  --risk-unknown-text: #56676a;
-  --chart-1: #0a62b8;
-  --chart-2: #8a6a2f;
-  --chart-3: #11727f;
-  --chart-4: #a3365f;
-  --chart-5: #5b6b72;
-  --elevation-raised: 0 1px 2px rgba(12, 27, 34, 0.08);
-  --elevation-overlay: 0 8px 24px rgba(12, 27, 34, 0.16);
+  --risk-unknown: #8a91a8;
+  --on-risk-unknown: #1b1f3b;
+  --risk-unknown-edge: #5b6283;
+  --risk-unknown-text: #565d7c;
+  --chart-1: #4f5bef;
+  --chart-2: #0d9488;
+  --chart-3: #8b5cf6;
+  --chart-4: #e8a33d;
+  --chart-5: #8a91b0;
+  --elevation-raised: 0 1px 2px rgba(27, 31, 59, 0.06);
+  --elevation-card: 0 1px 2px rgba(27, 31, 59, 0.04), 0 10px 30px rgba(27, 31, 59, 0.07);
+  --elevation-overlay: 0 12px 40px rgba(27, 31, 59, 0.16);
   --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-fast: 150ms;
+  --duration-ui: 200ms;
+  --duration-sheet: 280ms;
+}
+
+:root[data-theme="dark"],
+.dark:not([data-theme="light"]) {
+  color-scheme: dark;
+  --background: #12141c;
+  --card: #1c1f2b;
+  --popover: #222636;
+  --muted: #262a3a;
+  --secondary: #2b3043;
+  --accent: var(--secondary);
+  --border: #30354a;
+  --input: #6b7294;
+  --foreground: #eceef6;
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+  --muted-foreground: #a3a9c2;
+  --primary: #8b93ff;
+  --primary-foreground: #10143a;
+  --ring: #8b93ff;
+  --shell: #1c1f2b;
+  --shell-active: #8b93ff;
+  --on-shell-active: #10143a;
+  --grad-a: #6d83ff;
+  --grad-b: #a78bfa;
+  --teal: #2dd4bf;
+  --water: #60a5fa;
+  --sand: #f2b45c;
+  --on-sand: #2a1a00;
+  --map-land: #1a1d29;
+  --map-sea: #172238;
+  --selection: rgba(139, 147, 255, 0.3);
+  --destructive: #ff7a70;
+  --success: #8fdcb2;
+  --info: #9aa8ff;
+  --warning: #f5b14a;
+  --risk-low: #9be7bd;
+  --on-risk-low: #0b2a1d;
+  --risk-low-edge: #9be7bd;
+  --risk-low-text: #9be7bd;
+  --risk-moderate: #f5a524;
+  --on-risk-moderate: #2a1a00;
+  --risk-moderate-edge: #f5a524;
+  --risk-moderate-text: #f5b14a;
+  --risk-high: #d4373c;
+  --on-risk-high: #ffffff;
+  --risk-high-edge: #ff6b6f;
+  --risk-high-text: #ff8589;
+  --risk-unknown: #8a91a8;
+  --on-risk-unknown: #12141c;
+  --risk-unknown-edge: #c3c7d6;
+  --risk-unknown-text: #b0b5c9;
+  --chart-1: #8b93ff;
+  --chart-2: #2dd4bf;
+  --chart-3: #a78bfa;
+  --chart-4: #f2b45c;
+  --chart-5: #a3a9c2;
+  --elevation-raised: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --elevation-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.35);
+  --elevation-overlay: 0 12px 40px rgba(0, 0, 0, 0.55);
+  --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 /* Cor de destaque (data-accent): Capibaribe é o padrão dos tokens. Valores de design-ref/app.css. */
@@ -123,8 +145,19 @@
 
 @theme inline {
   --font-heading: var(--font-sans);
-  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
-  --font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, monospace;
+  --font-sans: "Poppins", "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  /* Números na mesma fonte, com algarismos tabulares (.font-mono em index.css); a Atkinson Mono fica de reserva. */
+  --font-mono: "Poppins", "Atkinson Hyperlegible Mono Variable", ui-monospace, monospace;
+  /* Pesos mais leves com a Poppins (DESIGN.md: títulos 600; números 300–400). */
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 700;
+  --color-shell: var(--shell);
+  --color-shell-active: var(--shell-active);
+  --color-on-shell-active: var(--on-shell-active);
+  --color-grad-a: var(--grad-a);
+  --color-grad-b: var(--grad-b);
+  --color-teal: var(--teal);
+  --color-water: var(--water);
   --color-background: var(--background);
   --color-card: var(--card);
   --color-popover: var(--popover);
@@ -180,11 +213,12 @@
   --color-sidebar-ring: var(--ring);
   --shadow-elevation-raised: var(--elevation-raised);
   --shadow-elevation-overlay: var(--elevation-overlay);
+  --shadow-elevation-card: var(--elevation-card);
   --radius-sm: 0.25rem;
   --radius-md: 0.375rem;
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;
-  --radius-2xl: 1rem;
-  --radius-3xl: 1.25rem;
+  --radius-2xl: 1.25rem; /* cartão: 20 px (DESIGN.md) */
+  --radius-3xl: 1.5rem;
   --radius-4xl: 1.5rem;
 }

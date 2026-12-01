@@ -21,7 +21,7 @@ export const TideCalendar: React.FC<TideCalendarProps> = ({ monthName, firstWeek
   const maxRange = Math.max(0.01, ...rows.map((r) => r.s?.range ?? 0));
   const spring = rows.filter((r) => r.s && r.s.hi >= SPRING_M).length;
   return (
-    <section aria-label="Calendário do mês" className="flex min-h-0 flex-col gap-2.5 rounded-2xl border border-border bg-card px-[18px] py-4 lg:col-span-5">
+    <section aria-label="Calendário do mês" className="flex min-h-0 flex-col gap-2.5 rounded-2xl bg-card shadow-elevation-card px-[18px] py-4 lg:col-span-5">
       <div className="flex items-baseline justify-between">
         <h2 className="m-0 text-xs leading-4 font-bold tracking-[0.06em] text-muted-foreground">{monthName.toUpperCase()} · PREAMAR MÁXIMA DO DIA</h2>
         <span className="text-xs text-muted-foreground">{spring} dias com preamar ≥ {m2(SPRING_M).replace(',00', ',0')} m</span>

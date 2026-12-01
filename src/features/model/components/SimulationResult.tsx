@@ -6,7 +6,7 @@ import { BucketChart } from './BucketChart';
 import { StreetCut } from './StreetCut';
 
 const fmt = (v: number, d = 1) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
-const panel = 'rounded-2xl border border-border bg-card';
+const panel = 'rounded-2xl bg-card shadow-elevation-card';
 const overline = 'm-0 text-xs leading-4 font-bold tracking-[0.06em] text-muted-foreground';
 
 const reducedMotion = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;

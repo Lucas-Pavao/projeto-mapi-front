@@ -26,7 +26,8 @@ function write(key: string, value: string): void {
 
 export function readTheme(): Theme {
   const v = read(THEME_KEY);
-  return v === 'light' ? 'light' : 'dark';
+  // Claro é o padrão desde a troca de pele de 01/12/2026 (DESIGN.md); quem escolheu o escuro continua nele.
+  return v === 'dark' ? 'dark' : 'light';
 }
 
 export function readAccent(): Accent {
@@ -43,7 +44,7 @@ export function applyTheme(theme: Theme, accent: Accent, root: HTMLElement = doc
 
 type Listener = () => void;
 const listeners = new Set<Listener>();
-let state: { theme: Theme; accent: Accent } = { theme: 'dark', accent: 'capibaribe' };
+let state: { theme: Theme; accent: Accent } = { theme: 'light', accent: 'capibaribe' };
 
 /** Lê a preferência salva e aplica. Chamar uma vez, antes do primeiro render. */
 export function initTheme(): void {

@@ -90,8 +90,8 @@ const GroupMenu: React.FC<{ id: NavGroupId; label: string; items: readonly NavIt
         aria-expanded={open}
         aria-controls={menuId}
         data-current={current || undefined}
-        className={cn('mapi-press flex h-11 items-center gap-1 whitespace-nowrap rounded-lg px-2.5 text-[13px] leading-4 md:h-9',
-          current ? 'bg-secondary font-bold text-foreground' : 'font-semibold text-muted-foreground hover:bg-muted hover:text-foreground')}
+        className={cn('mapi-press flex h-11 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-[13px] leading-4 md:h-9',
+          current ? 'bg-shell-active font-semibold text-on-shell-active' : 'font-medium text-muted-foreground hover:bg-muted hover:text-foreground')}
       >
         {label}
         {current && <span className="sr-only"> (tela atual neste grupo)</span>}
@@ -104,7 +104,7 @@ const GroupMenu: React.FC<{ id: NavGroupId; label: string; items: readonly NavIt
         <ChevronDown className={cn('size-4 transition-transform duration-150 ease-[var(--ease-out)]', open && 'rotate-180')} aria-hidden="true" />
       </button>
       {open && (
-        <ul id={menuId} role="menu" aria-label={label} className="mapi-enter-popover absolute left-0 top-full z-50 mt-1.5 min-w-48 origin-top-left rounded-xl border border-border bg-popover p-1 shadow-[var(--elevation-overlay),var(--surface-highlight)]">
+        <ul id={menuId} role="menu" aria-label={label} className="mapi-enter-popover absolute left-0 top-full z-50 mt-1.5 min-w-48 origin-top-left rounded-2xl bg-popover p-1.5 shadow-[var(--elevation-overlay),var(--surface-highlight)]">
           {items.map(({ label: l, to, icon: Icon, badge }) => (
             <li key={to} role="none">
               <NavLink
@@ -216,7 +216,7 @@ export const Nav: React.FC = () => {
   const initials = (user?.username ?? 'U').slice(0, 2).toUpperCase();
   const { counts, apiDown } = useNavStatus(role);
   return (
-    <nav aria-label="Principal" className="flex h-[60px] shrink-0 items-center gap-2 border-b border-border bg-card px-3 text-foreground sm:gap-3 sm:px-4">
+    <nav aria-label="Principal" className="relative z-10 flex h-[60px] shrink-0 items-center gap-2 bg-shell px-3 text-foreground shadow-elevation-raised sm:gap-3 sm:px-4">
       <Link to="/map" aria-label="MAPi — mapa ao vivo" className="mapi-press flex h-11 shrink-0 items-center rounded-lg pr-2">
         <img src={theme === 'light' ? logoLight : logoDark} alt="MAPi" className="h-[26px] w-auto" />
       </Link>
@@ -226,8 +226,8 @@ export const Nav: React.FC = () => {
           if (g.id === 'mapa') {
             return gi.map(({ label, to, icon: Icon }) => (
               <NavLink key={to} to={to}
-                className={({ isActive }) => cn('mapi-press flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-[13px] leading-4 md:h-9',
-                  isActive ? 'bg-secondary font-bold text-foreground shadow-elevation-raised' : 'font-semibold text-muted-foreground hover:bg-muted hover:text-foreground')}>
+                className={({ isActive }) => cn('mapi-press flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[13px] leading-4 md:h-9',
+                  isActive ? 'bg-shell-active font-semibold text-on-shell-active' : 'font-medium text-muted-foreground hover:bg-muted hover:text-foreground')}>
                 <Icon className="size-4" aria-hidden="true" />
                 {label}
               </NavLink>

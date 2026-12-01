@@ -21,7 +21,7 @@ const PERMS: Array<[string, [boolean, boolean, boolean, boolean]]> = [
 const row = 'grid grid-cols-[1fr_repeat(4,64px)] gap-1.5';
 
 export const RolePermissions: React.FC = () => (
-  <section aria-label="Permissões por perfil" className="flex min-h-0 flex-col gap-3 overflow-y-auto rounded-2xl border border-border bg-card p-[18px] lg:col-span-5">
+  <section aria-label="Permissões por perfil" className="flex min-h-0 flex-col gap-3 overflow-y-auto rounded-2xl bg-card shadow-elevation-card p-[18px] lg:col-span-5">
     <h2 className="m-0 text-xs leading-4 font-bold tracking-[0.06em] text-muted-foreground">O QUE CADA PERFIL PODE FAZER</h2>
     <div role="table" aria-label="Ações por perfil" className="flex flex-col gap-3">
       <div role="row" className={cn(row, 'text-center text-[11px] font-extrabold text-muted-foreground')}>
