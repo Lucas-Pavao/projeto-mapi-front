@@ -43,7 +43,7 @@ interface Props {
 
 /** Título curto com ⓘ (5.11 item 9). */
 const H3: React.FC<{ title: string; info: string }> = ({ title, info }) => (
-  <h3 className="m-0 flex items-center gap-1.5 text-[11px] font-extrabold uppercase leading-[14px] tracking-[.06em] text-muted-foreground">
+  <h3 className="m-0 flex items-center gap-1.5 text-[11px] font-extrabold leading-[14px] text-muted-foreground">
     {title}<InfoTip text={info} />
   </h3>
 );
@@ -100,7 +100,7 @@ export const AnalysisPanel: React.FC<Props> = ({ point, rain, alagamento: a, ala
       className={cn('mapi-enter-popover flex h-full w-[30rem] max-w-full origin-right flex-col border-l border-t-4 border-border bg-card text-foreground shadow-[var(--elevation-overlay),var(--surface-highlight)]', chip ? EDGE_CLASS[chip.tone] : 'border-t-muted-foreground [border-top-style:dashed]')}>
       <header className="flex flex-col gap-2 border-b border-border px-[18px] pb-3 pt-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-extrabold tracking-[.06em] text-muted-foreground">ANÁLISE COMPLETA{a?.evaluatedAt ? <> · <span className="font-mono">{formatHoraCurta(a.evaluatedAt)}</span></> : null}</span>
+          <span className="text-[11px] font-medium text-muted-foreground">ANÁLISE COMPLETA{a?.evaluatedAt ? <> · <span className="font-mono">{formatHoraCurta(a.evaluatedAt)}</span></> : null}</span>
           {onClose && <button type="button" onClick={onClose} aria-label="Fechar análise" className="mapi-press flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"><X className="size-4" aria-hidden="true" /></button>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -238,7 +238,7 @@ export const AnalysisPanel: React.FC<Props> = ({ point, rain, alagamento: a, ala
             {stations}
             <OnlyInDetail>
               <section data-testid="analysis-limits" className="flex flex-col gap-1.5">
-                <h3 className="m-0 text-[11px] font-extrabold uppercase tracking-[.06em] text-muted-foreground">Limites</h3>
+                <h3 className="m-0 text-[11px] font-medium text-muted-foreground">Limites</h3>
                 <ul className="m-0 pl-[18px] text-xs leading-[17px] text-muted-foreground">{LIMITS.map((l) => <li key={l}>{l}</li>)}</ul>
               </section>
             </OnlyInDetail>

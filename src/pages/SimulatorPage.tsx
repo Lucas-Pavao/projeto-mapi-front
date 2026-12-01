@@ -83,16 +83,18 @@ export const SimulatorPage: React.FC = () => {
   return (
     <div className="flex w-full flex-col gap-4 p-4 lg:h-full lg:flex-row">
       <form onSubmit={run} noValidate aria-label="Parâmetros da simulação" className={`${panel} custom-scrollbar flex shrink-0 flex-col gap-3.5 p-[18px] lg:w-[23.75rem] lg:overflow-y-auto`}>
+        <p role="note" data-testid="simulador-outro-balde"
+          className="m-0 flex items-start gap-2 rounded-[14px] bg-risk-moderate/15 px-3 py-2.5 text-xs leading-4 text-foreground">
+          <FlaskConical className="mt-px size-3.5 shrink-0 text-risk-moderate-text" aria-hidden="true" />
+          <span>
+            <strong className="font-semibold">Balde de exemplo (M1a).</strong> Não é o modelo do alerta: o alerta do mapa usa outro
+            balde, a cada 10 min, com a capacidade em faixa e a maré. Simulação, não é previsão: balde por hora ilustrativo (ADR 0014),
+            sem maré.
+          </span>
+        </p>
         <div>
           <h1 className="m-0 flex items-center gap-2 text-[22px] leading-7 font-extrabold text-foreground">Simulador do balde<LeanTip text="Modelo físico do balde: a chuva enche a depressão da rua e a galeria esvazia até a capacidade de projeto." /></h1>
           <OnlyInDetail><p className="mt-1 mb-0 text-[13px] leading-[18px] text-muted-foreground">Modelo físico M1a (projeto-mapi-ai/avaliacao/balde.py): a chuva enche a depressão da rua e a galeria esvazia até a capacidade de projeto.</p></OnlyInDetail>
-          <p role="note" className="mt-2 mb-0 flex items-center gap-1.5 text-xs leading-4 font-bold text-warning">
-            <FlaskConical className="size-3.5 shrink-0" aria-hidden="true" /> Simulação — não é previsão. Ilustrativo, sem maré.
-          </p>
-          <p data-testid="simulador-outro-balde" className="mt-1.5 mb-0 rounded-lg border border-warning/50 bg-warning/10 px-2.5 py-1.5 text-xs leading-4 text-foreground">
-            Este simulador usa o balde por hora ilustrativo (ADR 0014). O alerta do mapa usa outro balde, a cada 10 min, com a capacidade
-            em faixa e a maré; os números daqui não são os do alerta.
-          </p>
         </div>
         <Field label="Ponto" error={errors.slug} hint={points.isError ? 'Não foi possível carregar os pontos.' : points.isPending ? 'Carregando pontos…' : undefined}>
           {(p) => (

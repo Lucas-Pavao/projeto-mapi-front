@@ -27,7 +27,7 @@ export const MobileMenu: React.FC<{ onClose: () => void; top?: string }> = ({ on
             if (gi.length === 0) return null;
             return (
               <li key={g.id}>
-                {g.id !== 'mapa' && <p className="px-3 pb-1 pt-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">{g.label}</p>}
+                {g.id !== 'mapa' && <p className="px-3 pb-1 pt-3 text-xs font-bold text-muted-foreground">{g.label}</p>}
                 <ul>
                   {gi.map(({ label, to, icon: Icon }) => (
                     <li key={to}>

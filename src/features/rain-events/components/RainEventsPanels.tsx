@@ -5,7 +5,7 @@ import { RAIN_SOURCES, type RainEvent } from '../schemas/rain-events.schema';
 import { SOURCE_LABEL, SWEEP, aboveCapacity, eventKey, type Kpi } from '../utils/rainEvents';
 
 const panel = 'flex min-h-0 min-w-0 flex-col gap-2.5 rounded-2xl bg-card shadow-elevation-card px-[18px] py-4';
-const overline = 'm-0 text-xs leading-4 font-bold uppercase tracking-[0.06em] text-muted-foreground';
+const overline = 'm-0 text-xs leading-4 font-bold text-muted-foreground';
 
 export const KpiRow: React.FC<{ kpis: Kpi[] }> = ({ kpis }) => (
   <section aria-label="Resumo da fonte" className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
