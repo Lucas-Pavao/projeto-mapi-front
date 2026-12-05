@@ -72,7 +72,7 @@ export const RulesPanel: React.FC<{ notify: NoticeFn }> = ({ notify }) => {
         {(list) => (
           <ul className="flex flex-col gap-2">
             {list.map((r) => (
-              <li key={r.id} data-rule-id={r.id} data-enabled={r.enabled} className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card p-3">
+              <li key={r.id} data-rule-id={r.id} data-enabled={r.enabled} className="flex flex-wrap items-center gap-3 rounded-2xl bg-card shadow-elevation-card p-3">
                 <div className="min-w-0 flex-1">
                   <p className="text-body-strong text-foreground">{RULE_KINDS[r.kind].label}</p>
                   <p className="text-caption text-muted-foreground">{targetText(r, names)} · {limitText(r)}{r.thresholdSource ? ` · fonte: ${r.thresholdSource}` : ''}</p>

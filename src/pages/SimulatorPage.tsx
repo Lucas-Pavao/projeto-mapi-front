@@ -78,21 +78,23 @@ export const SimulatorPage: React.FC = () => {
   };
 
   const active = (points.data ?? []).filter((p) => p.active);
-  const panel = 'rounded-2xl border border-border bg-card';
+  const panel = 'rounded-2xl bg-card shadow-elevation-card';
 
   return (
     <div className="flex w-full flex-col gap-4 p-4 lg:h-full lg:flex-row">
-      <form onSubmit={run} noValidate aria-label="Parâmetros da simulação" className={`${panel} custom-scrollbar flex shrink-0 flex-col gap-3.5 p-[18px] lg:w-[23.75rem] lg:overflow-y-auto`}>
+      <form onSubmit={run} noValidate aria-label="Parâmetros da simulação" className={`${panel} custom-scrollbar flex shrink-0 flex-col gap-[18px] p-5 lg:w-[23.75rem] lg:overflow-y-auto`}>
+        <p role="note" data-testid="simulador-outro-balde"
+          className="m-0 flex items-start gap-2 rounded-[14px] bg-risk-moderate/15 px-3 py-2.5 text-xs leading-4 text-foreground">
+          <FlaskConical className="mt-px size-3.5 shrink-0 text-risk-moderate-text" aria-hidden="true" />
+          <span>
+            <strong className="font-semibold">Balde de exemplo (M1a).</strong> Não é o modelo do alerta: o alerta do mapa usa outro
+            balde, a cada 10 min, com a capacidade em faixa e a maré. Simulação, não é previsão: balde por hora ilustrativo (ADR 0014),
+            sem maré.
+          </span>
+        </p>
         <div>
-          <h1 className="m-0 flex items-center gap-2 text-[22px] leading-7 font-extrabold text-foreground">Simulador do balde<LeanTip text="Modelo físico do balde: a chuva enche a depressão da rua e a galeria esvazia até a capacidade de projeto." /></h1>
+          <h1 className="m-0 flex items-center gap-2 text-[22px] leading-7 font-semibold tracking-[-0.01em] text-foreground">Simulador do balde<LeanTip text="Modelo físico do balde: a chuva enche a depressão da rua e a galeria esvazia até a capacidade de projeto." /></h1>
           <OnlyInDetail><p className="mt-1 mb-0 text-[13px] leading-[18px] text-muted-foreground">Modelo físico M1a (projeto-mapi-ai/avaliacao/balde.py): a chuva enche a depressão da rua e a galeria esvazia até a capacidade de projeto.</p></OnlyInDetail>
-          <p role="note" className="mt-2 mb-0 flex items-center gap-1.5 text-xs leading-4 font-bold text-warning">
-            <FlaskConical className="size-3.5 shrink-0" aria-hidden="true" /> Simulação — não é previsão. Ilustrativo, sem maré.
-          </p>
-          <p data-testid="simulador-outro-balde" className="mt-1.5 mb-0 rounded-lg border border-warning/50 bg-warning/10 px-2.5 py-1.5 text-xs leading-4 text-foreground">
-            Este simulador usa o balde por hora ilustrativo (ADR 0014). O alerta do mapa usa outro balde, a cada 10 min, com a capacidade
-            em faixa e a maré; os números daqui não são os do alerta.
-          </p>
         </div>
         <Field label="Ponto" error={errors.slug} hint={points.isError ? 'Não foi possível carregar os pontos.' : points.isPending ? 'Carregando pontos…' : undefined}>
           {(p) => (
@@ -103,12 +105,12 @@ export const SimulatorPage: React.FC = () => {
           )}
         </Field>
         <div className="flex flex-col gap-1.5">
-          <span className="text-xs font-bold tracking-[0.06em] text-muted-foreground">CENÁRIOS PRONTOS</span>
-          <div className="grid grid-cols-2 gap-1.5">
+          <span className="text-xs leading-4 font-medium text-muted-foreground">Cenários prontos</span>
+          <div className="grid grid-cols-2 gap-1">
             {PRESETS.map((q) => {
               const on = preset === q.id;
               return (
-                <button key={q.id} type="button" aria-pressed={on} onClick={() => { setPreset(q.id); setPeak(q.P); setHours(1); setShape(q.shape); }} className={`min-h-11 rounded-[10px] border px-2.5 py-2 text-left text-foreground ${on ? 'border-primary bg-primary/15' : 'border-border bg-transparent'}`}>
+                <button key={q.id} type="button" aria-pressed={on} onClick={() => { setPreset(q.id); setPeak(q.P); setHours(1); setShape(q.shape); }} className={`min-h-11 rounded-xl border-[1.5px] px-3 py-2.5 text-left text-foreground ${on ? 'border-primary bg-primary/15' : 'border-border bg-transparent'}`}>
                   <span className="block font-mono text-sm leading-[18px] font-bold">{q.value}</span>
                   <span className="block text-[11px] leading-[14px] text-muted-foreground">{q.label}</span>
                 </button>
@@ -125,8 +127,8 @@ export const SimulatorPage: React.FC = () => {
         <ParamSlider label="Fração da capacidade f" valueText={fmt(f)} hint="f = 1: galeria opera como projetada; menor = obstruída" min={0} max={1} step={0.2} value={f} onChange={(v) => setF(Number(v.toFixed(1)))} />
         <ParamSlider label="Escala da curva" valueText={fmt(scale, 2)} hint="1 = curva cota-volume do terreno sem alteração (0,7 a 1,3)" min={0.7} max={1.3} step={0.05} value={scale} error={errors.curveScale} onChange={(v) => setScale(Number(v.toFixed(2)))} />
         <div className="flex flex-col gap-1.5">
-          <span id="forma-chuva" className="text-[13px] font-bold">Forma da chuva</span>
-          <div role="radiogroup" aria-labelledby="forma-chuva" className="grid grid-cols-3 gap-1 rounded-[10px] bg-muted p-1">
+          <span id="forma-chuva" className="text-xs leading-4 font-medium text-muted-foreground">Forma da chuva</span>
+          <div role="radiogroup" aria-labelledby="forma-chuva" className="grid grid-cols-3 gap-1 rounded-xl bg-muted p-[3px]">
             {SHAPES.map(([v, l]) => (
               <button key={v} type="button" role="radio" aria-checked={shape === v} onClick={() => { setPreset(null); setShape(v); }} className={`h-11 rounded-lg border-0 text-xs leading-4 font-bold text-foreground md:h-[30px] ${shape === v ? 'bg-card' : 'bg-transparent'}`}>{l}</button>
             ))}
@@ -145,7 +147,7 @@ export const SimulatorPage: React.FC = () => {
         </div>
         </OnlyInDetail>
         <TideDatumNotice compact />
-        <div className="sticky bottom-0 -mx-[18px] -mb-[18px] bg-card px-[18px] pt-2 pb-[18px]">
+        <div>
           <Button type="submit" className="h-11 w-full md:h-9" disabled={sim.isPending}>{sim.isPending ? 'Simulando…' : 'Simular'}</Button>
         </div>
       </form>

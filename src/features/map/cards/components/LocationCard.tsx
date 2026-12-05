@@ -28,13 +28,13 @@ interface Props {
 const CEMADEN = 'DADOS DA REDE OBSERVACIONAL DO CEMADEN/MCTIC';
 
 const H3: React.FC<{ icon: React.ReactNode; children: React.ReactNode; aside?: React.ReactNode }> = ({ icon, children, aside }) => (
-  <div className="flex items-center justify-between gap-2"><h3 className="m-0 flex items-center gap-2 text-[13px] font-extrabold leading-[18px]"><span aria-hidden="true" className="text-primary [&>svg]:size-4">{icon}</span>{children}</h3>{aside}</div>
+  <div className="flex items-center justify-between gap-2"><h3 className="m-0 flex items-center gap-2 text-[13px] font-semibold leading-[18px]"><span aria-hidden="true" className="text-primary [&>svg]:size-4">{icon}</span>{children}</h3>{aside}</div>
 );
 
 const Tile: React.FC<{ label: string; children: React.ReactNode; sub?: React.ReactNode; className?: string; testId?: string }> = ({ label, children, sub, className, testId }) => (
   <div data-testid={testId} className={cn('rounded-xl bg-muted p-2.5', className)}>
-    <div className="text-xs font-bold leading-4 text-primary">{label}</div>
-    <div className="font-mono text-lg font-extrabold leading-6">{children}</div>
+    <div className="text-xs font-semibold leading-4 text-primary">{label}</div>
+    <div className="text-lg font-semibold leading-6 tabular-nums">{children}</div>
     {sub && <div className="text-[11px] leading-[14px] text-muted-foreground">{sub}</div>}
   </div>
 );
@@ -65,11 +65,11 @@ export const LocationCard: React.FC<Props> = ({ analysis: a, onClose, onOpenPoin
   };
   return (
     <section role="dialog" aria-label={`Análise do local ${coord}`} data-state={state}
-      className="mapi-enter-modal flex max-h-full w-[25rem] max-w-full flex-col overflow-hidden rounded-2xl border border-border bg-card text-foreground shadow-[var(--elevation-overlay),var(--surface-highlight)]">
+      className="mapi-enter-modal flex max-h-full w-[25rem] max-w-full flex-col overflow-hidden rounded-2xl bg-card text-foreground shadow-[var(--elevation-overlay),var(--surface-highlight)]">
       <header className="flex items-center gap-3 border-b border-border px-4 py-3.5">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-primary/15 text-primary"><MapPin className="size-5" aria-hidden="true" /></span>
         <div className="min-w-0 flex-1">
-          <p className="m-0 text-base font-extrabold leading-[22px]">Análise de local</p>
+          <p className="m-0 text-base font-semibold leading-[22px]">Análise de local</p>
           <p className="m-0 font-mono text-xs leading-4 text-muted-foreground">{coord}{a.at ? ` · dados das ${formatHoraCurta(a.at)}` : ''}</p>
         </div>
         {onClose && <button type="button" onClick={onClose} aria-label="Fechar análise de local" className="mapi-press flex size-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"><X className="size-[18px]" aria-hidden="true" /></button>}
@@ -121,10 +121,10 @@ export const LocationCard: React.FC<Props> = ({ analysis: a, onClose, onOpenPoin
             }>Chuva<InfoTip text={rainNote(a.rain.mode)} /></H3>
             <div className="grid grid-cols-3 gap-2">
               {rainTiles(a).map((t) => (
-                <div key={t.label} data-testid="rain-tile" className={cn('rounded-xl border p-2.5',
+                <div key={t.label} data-testid="rain-tile" className={cn('min-w-0 rounded-xl border p-2.5',
                   t.missing || estimated ? 'border-dashed border-warning' : t.first ? 'border-primary bg-primary/10' : 'border-border')}>
-                  <div className={cn('text-xs font-bold leading-4', estimated ? 'text-warning' : 'text-primary')}>{t.label}</div>
-                  <div className={cn('font-mono text-lg font-extrabold leading-6', t.missing && 'text-warning')}>{t.value}{t.unit && <Unit>{t.unit}</Unit>}</div>
+                  <div className={cn('text-xs font-semibold leading-4', estimated || t.missing ? 'text-warning' : 'text-primary')}>{t.label}</div>
+                  <div className={cn('text-lg font-semibold leading-6 tabular-nums', t.missing && 'text-sm leading-6 text-warning')}>{t.value}{t.unit && <Unit>{t.unit}</Unit>}</div>
                 </div>
               ))}
             </div>
@@ -192,7 +192,7 @@ export const LocationCard: React.FC<Props> = ({ analysis: a, onClose, onOpenPoin
                 ['Umidade', a.weather.humidityPct != null ? `${Math.round(a.weather.humidityPct)}%` : '—'],
                 ['Vento', a.weather.windKmh != null ? `${Math.round(a.weather.windKmh)} km/h` : '—'],
               ] as const).map(([l, v]) => (
-                <div key={l} className="rounded-xl bg-muted p-2.5"><div className="text-xs font-bold leading-4 text-muted-foreground">{l}</div><div className="font-mono text-[15px] font-extrabold leading-[22px]">{v}</div></div>
+                <div key={l} className="rounded-xl bg-muted p-2.5"><div className="text-xs font-semibold leading-4 text-muted-foreground">{l}</div><div className="text-[15px] font-semibold leading-[22px] tabular-nums">{v}</div></div>
               ))}
             </div>
           </section>
@@ -207,7 +207,7 @@ export const LocationCard: React.FC<Props> = ({ analysis: a, onClose, onOpenPoin
 
       <footer className="flex gap-2 border-t border-border px-4 py-3">
         <button type="button" onClick={canReport ? onReport : undefined} disabled={!canReport}
-          className="mapi-press flex h-11 flex-1 items-center justify-center gap-2 rounded-[10px] border-[1.5px] border-destructive bg-destructive/10 text-sm font-bold text-destructive hover:bg-destructive/15 disabled:cursor-not-allowed disabled:opacity-45">
+          className="mapi-press flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border-[1.5px] border-destructive bg-destructive/10 text-sm font-semibold text-destructive hover:bg-destructive/15 disabled:cursor-not-allowed disabled:opacity-45">
           <TriangleAlert className="size-4" aria-hidden="true" />Reportar alagamento aqui
         </button>
         <button type="button" onClick={copy} aria-label="Copiar coordenadas" title={copied ? 'Copiado' : 'Copiar coordenadas'}

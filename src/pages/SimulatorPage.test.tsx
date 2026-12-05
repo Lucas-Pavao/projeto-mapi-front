@@ -21,8 +21,13 @@ const choosePoint = async () => {
 describe('SimulatorPage', () => {
   it('tem o aviso "não é previsão" e o estado inicial', async () => {
     renderPage(<SimulatorPage />);
-    expect(screen.getByRole('note')).toHaveTextContent('Simulação — não é previsão');
-    expect(screen.getByTestId('simulador-outro-balde')).toHaveTextContent(/balde por hora ilustrativo \(ADR 0014\)/);
+    // faixa âmbar no topo do formulário (prompt de 01/12, seção 3.3)
+    const nota = screen.getByRole('note');
+    expect(nota).toHaveTextContent(/^Balde de exemplo \(M1a\)\. Não é o modelo do alerta/);
+    expect(nota).toHaveTextContent('não é previsão');
+    expect(nota).toHaveTextContent(/balde por hora ilustrativo \(ADR 0014\)/);
+    expect(nota).toBe(screen.getByTestId('simulador-outro-balde'));
+    expect(screen.getByRole('form', { name: 'Parâmetros da simulação' }).firstElementChild).toBe(nota);
     expect(screen.getByText('Nenhuma simulação ainda.')).toBeInTheDocument();
     expect(screen.getByTestId('tide-datum-notice')).toBeInTheDocument();
   });

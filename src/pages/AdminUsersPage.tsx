@@ -54,7 +54,7 @@ export const AdminUsersPage: React.FC = () => {
 
   return (
     <div className="grid w-full grid-cols-1 gap-4 p-4 lg:h-full lg:grid-cols-12">
-      <section aria-label="Usuários" className="flex min-h-96 min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--elevation-raised),var(--surface-highlight)] lg:col-span-7 lg:min-h-0">
+      <section aria-label="Usuários" className="flex min-h-96 min-w-0 flex-col overflow-hidden rounded-2xl bg-card shadow-elevation-card lg:col-span-7 lg:min-h-0">
         <div className="flex flex-wrap items-center gap-3 border-b border-border px-[18px] py-4">
           <div className="min-w-0 flex-1 basis-64">
             <h1 className="m-0 flex items-center gap-2 text-[22px] leading-7 font-extrabold text-foreground">Usuários e perfis<LeanTip text="Perfis USER, OPERADOR e ADMIN. Convidado não faz login. Desativar bloqueia o login." /></h1>
@@ -82,7 +82,7 @@ export const AdminUsersPage: React.FC = () => {
                     return (
                       <li key={u.id} data-user-id={u.id} data-self={self} data-active={u.active} className={cn(cols, 'border-b border-border px-[18px] py-2.5 transition-colors duration-150 hover:bg-muted/35 max-md:grid-cols-1 max-md:gap-2')}>
                         <span className="flex min-w-0 items-center gap-2.5">
-                          <span aria-hidden="true" className="flex size-8 flex-none items-center justify-center rounded-full bg-secondary text-xs font-extrabold">{initials(u.name, u.email)}</span>
+                          <span aria-hidden="true" className="flex size-8 flex-none items-center justify-center rounded-full bg-secondary text-xs font-semibold">{initials(u.name, u.email)}</span>
                           <span className="min-w-0">
                             <strong className="block truncate text-sm">{u.name ?? <span className="font-normal text-muted-foreground">Sem nome</span>}</strong>
                             <span className="block break-all text-xs text-muted-foreground">{u.email ?? 'Sem e-mail (conta criada antes do cadastro de e-mail)'}</span>
@@ -93,10 +93,10 @@ export const AdminUsersPage: React.FC = () => {
                           {ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
                         </select>
                         <span className="font-mono text-xs text-muted-foreground">{lastAccessText(u.lastLoginAt, now)}</span>
-                        <label className={cn('flex min-h-11 items-center gap-1.5 text-xs font-bold', on ? 'text-success' : 'text-muted-foreground')}>
-                          <input type="checkbox" role="switch" checked={on} disabled={busyId === u.id || self} onChange={() => apply(u, { active: !u.active }, `${u.active ? 'Usuário desativado.' : 'Usuário ativado.'} ${TAKES_EFFECT}`)} aria-label={`${label(u)}: conta ativa`} className="m-0 size-4 accent-success" />
+                        <button type="button" role="switch" aria-checked={on} disabled={busyId === u.id || self} aria-label={`${label(u)}: conta ativa`} onClick={() => apply(u, { active: !u.active }, `${u.active ? 'Usuário desativado.' : 'Usuário ativado.'} ${TAKES_EFFECT}`)} className={cn('mapi-press inline-flex min-h-11 items-center gap-1.5 border-0 bg-transparent p-0 text-left text-xs font-bold disabled:cursor-default', on ? 'text-success' : 'text-muted-foreground')}>
+                          <span aria-hidden="true" className="size-2 rounded-full" style={{ background: 'currentColor' }} />
                           {on ? 'ativo' : 'inativo'}
-                        </label>
+                        </button>
                         <button type="button" onClick={() => { setFormError(null); setEditing(u); }} aria-label={`Editar ${label(u)}`} className="mapi-press flex size-11 items-center justify-center rounded-lg border-0 bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground md:size-8"><Pencil className="size-4" aria-hidden="true" /></button>
                       </li>
                     );

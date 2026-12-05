@@ -45,7 +45,7 @@ export const AlertaLatencyPanel: React.FC = () => {
   const q = useAlertaLatencia(7);
   const rep = useAlertaRelatorios();
   return (
-    <section aria-label="Atraso do alerta" className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4" data-testid="alerta-latencia">
+    <section aria-label="Atraso do alerta" className="flex flex-col gap-3 rounded-2xl bg-card shadow-elevation-card p-4" data-testid="alerta-latencia">
       <h2 className="m-0 text-sm font-bold">Atraso do alerta, da estação ao envio (7 dias)</h2>
       <QueryState query={q} what="atraso do alerta" isEmpty={(d) => d.segments.length === 0} emptyTitle="Ainda sem ciclo medido.">
         {(d) => (

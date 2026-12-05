@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import type { AlagamentoPonto } from '../schemas/alagamento.schema';
 import { HCRIT_CM, fmt1 } from '../utils/alagamentoText';
 
@@ -10,6 +10,7 @@ const HORAS = [0, 1, 3, 6];
 interface Serie { q50: (number | null)[]; q95: (number | null)[] }
 
 const Painel: React.FC<{ titulo: string; unidade: string; serie: Serie; limite?: number; testId: string }> = ({ titulo, unidade, serie, limite, testId }) => {
+  const gid = `leque-${useId().replace(/:/g, '')}`;
   if ([...serie.q50, ...serie.q95].some((v) => v == null)) {
     // sem dado nunca vira zero no desenho
     return <p data-testid={`${testId}-sem-dado`} className="m-0 flex-1 text-xs text-muted-foreground">{titulo}: sem dado neste ciclo</p>;
@@ -29,13 +30,18 @@ const Painel: React.FC<{ titulo: string; unidade: string; serie: Serie; limite?:
       <svg data-testid={testId} viewBox={`0 0 ${W} ${H}`} className="w-full" role="img"
         aria-label={`${titulo}: em 6 h, provável ${fmt1(serie.q50[ult]) ?? 'sem dado'} ${unidade}, pessimista ${fmt1(serie.q95[ult]) ?? 'sem dado'} ${unidade}`}>
         <text x={2} y={PAD.t + 8} className="fill-muted-foreground text-[9px]">{unidade}</text>
-        <text data-testid={`${testId}-topo`} x={PAD.l - 3} y={PAD.t + 18} textAnchor="end" className="fill-muted-foreground font-mono text-[8px]">{fmt1(ymax / 1.05)}</text>
-        <path d={banda} className="fill-primary/20" />
-        <path d={linha} fill="none" className="stroke-primary" strokeWidth={2} />
+        <text data-testid={`${testId}-topo`} x={PAD.l - 3} y={PAD.t + 18} textAnchor="end" className="fill-muted-foreground text-[8px] tabular-nums">{fmt1(ymax / 1.05)}</text>
+        <defs>
+          <linearGradient id={gid} x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0%" stopColor="var(--grad-a)" /><stop offset="100%" stopColor="var(--grad-b)" />
+          </linearGradient>
+        </defs>
+        <path d={banda} fill={`url(#${gid})`} fillOpacity={0.18} />
+        <path d={linha} fill="none" stroke={`url(#${gid})`} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
         {limite != null && (
           <>
-            <line x1={PAD.l} x2={W - PAD.r} y1={y(limite)} y2={y(limite)} className="stroke-destructive" strokeWidth={1.5} />
-            <text x={PAD.l - 3} y={y(limite) + 3} textAnchor="end" className="fill-destructive text-[9px]">{limite}</text>
+            <line x1={PAD.l} x2={W - PAD.r} y1={y(limite)} y2={y(limite)} className="stroke-risk-high-edge" strokeWidth={1.5} strokeDasharray="4 3" />
+            <text x={PAD.l - 3} y={y(limite) + 3} textAnchor="end" className="fill-risk-high-text text-[9px]">{limite}</text>
           </>
         )}
         {HORAS.map((h) => <text key={h} x={x(h)} y={H - 4} textAnchor="middle" className="fill-muted-foreground text-[9px]">{h === 0 ? 'agora' : `${h} h`}</text>)}

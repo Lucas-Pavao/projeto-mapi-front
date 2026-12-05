@@ -55,18 +55,18 @@ export const OnlyInLean: React.FC<{ children: React.ReactNode }> = ({ children }
 export const DetailSwitch: React.FC<{ className?: string }> = ({ className }) => {
   const { detail, setDetail } = useDetailMode();
   return (
-    <label className={`flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-lg px-2 text-[13px] font-semibold text-muted-foreground transition-colors duration-150 hover:text-foreground ${className ?? ''}`}>
-      <span>Detalhes</span>
+    <label className={`flex h-11 md:h-9 shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-border px-2.5 text-xs font-semibold text-foreground transition-colors duration-150 hover:bg-muted ${className ?? ''}`}>
       <button
         type="button"
         role="switch"
         aria-checked={detail}
         aria-label="Detalhes: mostrar fontes, versões e notas de método em todas as telas"
         onClick={() => setDetail(!detail)}
-        className={`relative h-5 w-9 cursor-pointer rounded-full border transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${detail ? 'border-primary bg-primary' : 'border-input bg-muted'}`}
+        className={`relative h-4 w-7 cursor-pointer rounded-full transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${detail ? 'bg-primary' : 'bg-muted-foreground'}`}
       >
-        <span aria-hidden="true" className={`absolute top-0.5 size-3.5 rounded-full bg-background transition-transform duration-150 ease-[var(--ease-out)] ${detail ? 'translate-x-4' : 'translate-x-0.5'}`} />
+        <span aria-hidden="true" className={`absolute top-0.5 left-0.5 size-3 rounded-full bg-card transition-transform duration-150 ease-[var(--ease-out)] ${detail ? 'translate-x-3' : 'translate-x-0'}`} />
       </button>
+      <span>Detalhes</span>
     </label>
   );
 };

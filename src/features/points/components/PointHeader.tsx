@@ -53,7 +53,7 @@ export const PointHeader: React.FC<Props> = ({ point, alagamento, isAdmin = fals
         </span>
       );
   return (
-    <section aria-label="Alerta de alagamento do ponto" className="flex flex-wrap items-start gap-5 rounded-2xl border border-border bg-card px-5 py-[18px]">
+    <section aria-label="Alerta de alagamento do ponto" className="flex flex-wrap items-start gap-5 rounded-2xl bg-card shadow-elevation-card px-5 py-[18px]">
       <div className="flex min-w-[260px] flex-1 flex-col gap-1.5">
         <div className="flex flex-wrap items-center gap-2">{chip}<ExperimentalTag /></div>
         <h1 className="m-0 text-[28px] font-extrabold leading-[34px] tracking-[-0.015em]">{point.name}</h1>

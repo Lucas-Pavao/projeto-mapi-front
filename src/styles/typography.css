@@ -1,31 +1,32 @@
-/* Escala tipográfica MAPi (tokens.json). Tamanhos em rem: a raiz sobe para 125% acima de 1920 px (modo projeção). */
+/* Escala tipográfica MAPi (DESIGN.md, 01/12/2026: Poppins; números leves; rótulos 500 sem caixa alta). Tamanhos em rem: a raiz sobe para 125% acima de 1920 px (modo projeção). */
 @utility text-display {
   font-family: var(--font-sans);
   font-size: 2.5rem;
   line-height: 2.75rem;
-  font-weight: 800;
+  font-weight: 300;
   letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 @utility text-title-lg {
   font-family: var(--font-sans);
   font-size: 1.5rem;
   line-height: 1.875rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 @utility text-title {
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.375rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 @utility text-overline {
   font-family: var(--font-sans);
   font-size: 0.75rem;
   line-height: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted-foreground);
 }
 @utility text-body {
   font-family: var(--font-sans);
@@ -46,10 +47,10 @@
   font-weight: 400;
 }
 @utility text-reading-lg {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 2rem;
   line-height: 2.25rem;
-  font-weight: 600;
+  font-weight: 300;
   font-variant-numeric: tabular-nums;
 }
 @utility text-reading {

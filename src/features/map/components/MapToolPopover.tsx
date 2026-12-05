@@ -30,12 +30,13 @@ interface MapToolPopoverProps {
  * para camadas, terreno e legenda ficarem organizados do mesmo jeito.
  */
 export const MapToolPopover: React.FC<MapToolPopoverProps> = ({
-  id, label, stateLabel, icon, open, onOpenChange, active = false, badge = false, children, panelClassName, className, bottomReserve = 16,
+  id, label, stateLabel, icon, open, onOpenChange, active = false, badge = false, children, panelClassName, className, bottomReserve = 96,
 }) => {
   const [ownOpen, setOwnOpen] = useState(false);
   const isOpen = open ?? ownOpen;
   const setOpen = (v: boolean) => (onOpenChange ? onOpenChange(v) : setOwnOpen(v));
   // O painel abre alinhado ao topo do botão: a altura vai até `bottomReserve` px do fim da tela, para não sair dela em telas baixas.
+  // 96 px no desktop: o botão Legenda fica a 40 px do fundo, com 44 px de altura; o painel não pode cobri-lo.
   const anchorRef = useRef<HTMLDivElement>(null);
   const [maxHeight, setMaxHeight] = useState<number>();
   useLayoutEffect(() => {

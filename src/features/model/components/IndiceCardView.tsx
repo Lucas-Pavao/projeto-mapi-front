@@ -52,7 +52,7 @@ export const IndiceCardView: React.FC<{ card: IndiceCard }> = ({ card }) => (
       </tbody>
     </table>
     <div>
-      <h3 className="m-0 text-xs font-extrabold uppercase tracking-[.06em] text-muted-foreground">Regressão logística: o que cada entrada faz com a chance</h3>
+      <h3 className="m-0 text-xs font-medium text-muted-foreground">Regressão logística: o que cada entrada faz com a chance</h3>
       <ul className="m-0 mt-1.5 flex list-none flex-col gap-1 p-0 text-[13px]">
         {Object.entries(card.oddsRatios).map(([k, o]) => (
           <li key={k} data-testid={`odds-${k}`}>
@@ -63,7 +63,7 @@ export const IndiceCardView: React.FC<{ card: IndiceCard }> = ({ card }) => (
       </ul>
     </div>
     <div>
-      <h3 className="m-0 text-xs font-extrabold uppercase tracking-[.06em] text-muted-foreground">EBM: curva de cada entrada (acima de zero aumenta a chance)</h3>
+      <h3 className="m-0 text-xs font-medium text-muted-foreground">EBM: curva de cada entrada (acima de zero aumenta a chance)</h3>
       <div className="mt-1.5 flex flex-wrap gap-3">{Object.entries(card.ebmCurves).map(([k, c]) => <Curva key={k} nome={k} c={c} />)}</div>
       {Object.keys(card.ebmInteractions).length > 0 && (
         <p className="m-0 mt-1 text-[11px] text-muted-foreground">

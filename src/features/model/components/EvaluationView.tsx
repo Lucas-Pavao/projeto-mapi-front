@@ -13,7 +13,7 @@ import { DeltaPlot } from './DeltaPlot';
 const num = (v: number | null | undefined, digits = 3): string => (v == null ? '—' : v.toLocaleString('pt-BR', { minimumFractionDigits: Number.isInteger(v) ? 0 : digits, maximumFractionDigits: digits }));
 const ic = (v: readonly [number, number] | undefined): string => (v ? `[${num(v[0])}; ${num(v[1])}]` : '—');
 
-const panel = 'flex min-h-0 flex-col gap-2.5 rounded-2xl border border-border bg-card px-[18px] py-4';
+const panel = 'flex min-h-0 flex-col gap-2.5 rounded-2xl bg-card shadow-elevation-card px-[18px] py-4';
 const overline = 'm-0 text-xs leading-4 font-bold tracking-[0.06em] text-muted-foreground';
 const COLORS = ['var(--chart-2)', 'var(--chart-4)', 'var(--chart-5)'];
 
@@ -21,7 +21,7 @@ type Set = 'principal' | 'secundaria';
 
 /** Cabeçalho da tela: título, origem e, com dados, a conclusão registrada e o conjunto de positivos. */
 export const ModelHeader: React.FC<{ subtitle: string; badge?: string; nav?: React.ReactNode; children?: React.ReactNode }> = ({ subtitle, badge, nav, children }) => (
-  <header className="flex flex-wrap items-center gap-4 rounded-2xl border border-border bg-card px-5 py-3.5 lg:min-h-[72px] lg:py-2">
+  <header className="flex flex-wrap items-center gap-4 rounded-2xl bg-card shadow-elevation-card px-5 py-3.5 lg:min-h-[72px] lg:py-2">
     <div className="min-w-[17rem] flex-1">
       <h1 className="m-0 text-[22px] leading-7 font-extrabold text-foreground">Desempenho do modelo</h1>
       <p className="m-0 text-[13px] leading-[18px] text-muted-foreground">{subtitle}</p>

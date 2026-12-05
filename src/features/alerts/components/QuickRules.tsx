@@ -4,6 +4,7 @@ import type { Alert, RuleKind as AlertKind, AlertRule, AlertRuleInput } from '..
 import { formatHoraCurta, num } from '@/features/operacao/utils/format';
 import { actionErrorMessage } from '@/lib/apiError';
 import { cn } from '@/lib/utils';
+import { LeanTip } from '@/components/LeanTip';
 
 type NoticeFn = (kind: 'success' | 'error' | 'info', message: string) => unknown;
 
@@ -64,9 +65,9 @@ export const QuickRules: React.FC<{ notify: NoticeFn; latest: Alert | undefined;
   };
 
   return (
-    <section aria-label="Regras de alerta" className="flex min-h-0 min-w-0 flex-col gap-3.5 rounded-2xl border border-border bg-card p-[18px] lg:col-span-5 lg:overflow-y-auto">
+    <section aria-label="Regras de alerta" className="flex min-h-0 min-w-0 flex-col gap-3.5 rounded-2xl bg-card shadow-elevation-card p-[18px] lg:col-span-5 lg:overflow-y-auto">
       <div>
-        <h2 className="m-0 text-[18px] font-extrabold leading-6">Regras</h2>
+        <h2 className="m-0 flex items-center gap-1 text-[18px] font-semibold leading-6">Regras<LeanTip text="Mudar uma regra refaz a lista ao lado na hora. As regras usam os mesmos dados do ciclo de previsão." /></h2>
         <p className="m-0 mt-0.5 text-[12px] leading-4 text-muted-foreground">Mudar uma regra refaz a lista ao lado na hora.</p>
       </div>
       <div className="flex flex-col gap-1.5">

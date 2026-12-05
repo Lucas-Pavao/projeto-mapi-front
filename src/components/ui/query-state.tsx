@@ -21,7 +21,7 @@ interface QueryStateProps<T> {
 }
 
 // col-span-full e w-full: o estado ocupa o lugar do conteúdo inteiro, mesmo quando a página é grade ou linha flex.
-const box = 'col-span-full flex min-h-40 w-full flex-col items-center justify-center gap-2 rounded-xl border border-border bg-card p-6 text-center';
+const box = 'col-span-full flex min-h-40 w-full flex-col items-center justify-center gap-2 rounded-2xl bg-card shadow-elevation-card p-6 text-center';
 
 /** Estados de tela para dados de servidor: carregando, erro (com nova tentativa), vazio e conteúdo. */
 export function QueryState<T>({ query, isEmpty, what, emptyTitle, emptyHint, children }: QueryStateProps<T>) {

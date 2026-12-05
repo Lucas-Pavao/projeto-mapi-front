@@ -31,24 +31,29 @@ describe('LivePanel', () => {
     expect(screen.queryByTestId('flood-counts')).toBeNull();
     expect(screen.getAllByTestId('selo-experimental')).toHaveLength(1);
     expect(document.body.textContent).not.toMatch(/%|previsão para|risco baixo|seguro/i);
-    expect(screen.getByText(/alerta em 1, 3 e 6 h/)).toBeInTheDocument();
+    expect(screen.getByText(/Agora na RMR/)).toBeInTheDocument();
+    expect(screen.getByTestId('panel-answer')).toHaveTextContent('Alerta experimental');
+    expect(screen.queryByTestId('point-pecas')).toBeNull(); // visitante não vê lâmina nem nível
   });
 
   it('ADMIN: contadores Alerta/Atenção/Sem alerta/Sem dado, lista pelo nível e "lâmina x cm agora"; ponto sem linha = sem dado', () => {
     const f = (slug: string, level: string, hNowCm: number | null) => [slug, alagamentoPontoSchema.parse({ ...ALAGAMENTO_FIXTURES.sem_alerta_seco, slug, level, hNowCm, worstHorizonHours: level === 'SEM_DADO' ? null : level === 'ALERTA' ? 1 : 6, reason: level === 'SEM_DADO' ? 'SEM_TERRENO' : null })] as const;
     renderPanel({ alagamentoBySlug: new Map([f('p1', 'SEM_ALERTA', 0), f('p2', 'ALERTA', 17.7)]) });
     const counts = screen.getByTestId('flood-counts');
-    expect(Array.from(counts.children).map((c) => c.textContent)).toEqual(['1Alerta', '0Atenção', '1Sem alerta', '1Sem dado']);
+    expect(Array.from(counts.children).map((c) => c.textContent)).toEqual(['Alerta1', 'Atenção0', 'Sem alerta1', 'Sem dado1']);
     const lines = screen.getAllByTestId('point-alert-line').map((l) => l.textContent);
-    expect(lines).toEqual(['Alerta em 1 h · lâmina 17,7 cm agora', 'Alerta sem dado · lâmina sem dado', 'Sem alerta em 6 h · lâmina 0,0 cm agora']);
-    // prancha: ícone do nível (forma distinta) e lâmina agora à direita; sem linha = traço
-    expect(screen.getAllByTestId('point-sheet-now').map((l) => l.textContent)).toEqual(['17,7 cm', '—', '0,0 cm']);
-    expect(Array.from(document.querySelectorAll('[data-flood-badge]')).map((b) => b.getAttribute('data-flood-badge'))).toEqual(['ALERTA', 'SEM_DADO', 'SEM_ALERTA']);
+    expect(lines).toEqual(['Alerta em 1 h', 'Alerta sem dado', 'Sem alerta em 6 h']);
+    // prancha: colunas agora, 1 h, 3 h e 6 h; sem linha = traços (sem dado), nunca zero
+    const cells = (n: number) => Array.from(screen.getAllByTestId('point-pecas')[n].children).map((c) => c.getAttribute('data-lv'));
+    expect(cells(0)[0]).toBe('ALERTA');
+    expect(cells(1)).toEqual(['SEM_DADO', 'SEM_DADO', 'SEM_DADO', 'SEM_DADO']);
+    expect(cells(2)[0]).toBe('SEM_ALERTA');
+    expect(screen.getByTestId('panel-answer')).toHaveTextContent(/1ponto em alerta/);
   });
 
   it('ADMIN com falha de leitura: contadores em traço, nunca zero', () => {
     renderPanel({ alagamentoBySlug: new Map(), alagamentoFailed: true });
-    expect(Array.from(screen.getByTestId('flood-counts').children).map((c) => c.firstElementChild?.textContent)).toEqual(['—', '—', '—', '—']);
+    expect(Array.from(screen.getByTestId('flood-counts').children).map((c) => c.lastElementChild?.textContent)).toEqual(['—', '—', '—', '—']);
   });
 
   it('rodapé: fontes uma vez, com ⓘ da atribuição', () => {

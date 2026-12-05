@@ -35,15 +35,12 @@ export const TideDay: React.FC<TideDayProps> = ({ title, curve, summary, extreme
   const curX = nowMinute == null ? null : ((nowMinute / 1440) * W).toFixed(1);
   const curIdx = nowMinute == null ? -1 : Math.min(curve.length - 1, Math.round((nowMinute / 1440) * (curve.length - 1)));
   const curV = curIdx >= 0 ? curve[curIdx] : null;
-  const stats: Array<[string, string]> = summary
-    ? [[`${m2(summary.range)} m`, 'amplitude do dia'], [curve.some((v) => v != null) ? hm(above) : '—', `acima de ${m2(SPRING_M).replace(',00', ',0')} m`]]
-    : [];
   const clock = (min: number) => hm(min).replace(/^(\d)h/, '0$1h');
   const ex = (min: number) => ((min / 1440) * W).toFixed(1);
   return (
-    <section aria-label="Curva do dia" className="flex min-h-0 flex-col gap-2.5 rounded-2xl border border-border bg-card px-[18px] py-4 lg:col-span-7">
+    <section aria-label="Curva do dia" className="flex min-h-0 flex-col gap-2.5 rounded-2xl bg-card shadow-elevation-card px-[18px] py-4 lg:col-span-7">
       <div className="flex items-baseline justify-between">
-        <h2 className="m-0 text-xs leading-4 font-bold tracking-[0.06em] text-muted-foreground">{title}</h2>
+        <h2 className="m-0 text-xs leading-4 font-bold text-muted-foreground">{title}</h2>
         <span className="text-xs text-muted-foreground">curva interpolada entre os pontos da tábua</span>
       </div>
       <div className="relative min-h-56 flex-1">
@@ -65,20 +62,22 @@ export const TideDay: React.FC<TideDayProps> = ({ title, curve, summary, extreme
         <span className="absolute right-0 font-mono text-[11px] leading-4 font-bold text-warning" style={{ top: `calc((100% - 20px) * ${(1 - (SPRING_M - mn) / (mx - mn)).toFixed(3)} - 8px)` }}>{m2(SPRING_M)}</span>
         <div aria-hidden="true" className="absolute right-11 bottom-0 left-0 flex justify-between font-mono text-[11px] leading-4 text-muted-foreground"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span></div>
       </div>
+      {summary && (
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {[
+            [`${m2(summary.hi)} m`, `preamar máx. · ${clock(summary.hiMin)}`],
+            [`${m2(summary.lo)} m`, 'baixa-mar mín.'],
+            [`${m2(summary.range)} m`, 'amplitude do dia'],
+            [curve.some((v) => v != null) ? hm(above) : '—', `acima de ${m2(SPRING_M).replace(',00', ',0')} m`],
+          ].map(([v, l]) => <div key={l} className="rounded-[10px] bg-muted p-2.5"><div className="font-mono text-[17px] leading-[22px] font-semibold">{v}</div><div className="text-[11px] text-muted-foreground">{l}</div></div>)}
+        </div>
+      )}
       {extremes.length > 0 && (
-        <ol aria-label="Preamares e baixa-mares do dia" className="m-0 grid list-none grid-cols-2 gap-2 p-0 sm:grid-cols-4">
+        <ol aria-label="Preamares e baixa-mares do dia" className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-[12px] text-muted-foreground">
           {extremes.map((e) => (
-            <li key={`${e.kind}-${e.min}`} className="rounded-[10px] bg-muted p-2.5">
-              <div className="font-mono text-[17px] leading-[22px] font-bold">{m2(e.v)} m</div>
-              <div className="text-[11px] text-muted-foreground">{e.kind === 'PREAMAR' ? 'preamar' : 'baixa-mar'} · {clock(e.min)}</div>
-            </li>
+            <li key={`${e.kind}-${e.min}`} className="flex gap-1.5"><span className="font-mono font-semibold text-foreground">{m2(e.v)} m</span><span>{e.kind === 'PREAMAR' ? 'preamar' : 'baixa-mar'} · {clock(e.min)}</span></li>
           ))}
         </ol>
-      )}
-      {stats.length > 0 && (
-        <div className="grid grid-cols-2 gap-2">
-          {stats.map(([v, l]) => <div key={l} className="rounded-[10px] bg-muted p-2.5"><div className="font-mono text-[17px] leading-[22px] font-bold">{v}</div><div className="text-[11px] text-muted-foreground">{l}</div></div>)}
-        </div>
       )}
       <p className="m-0 text-[13px] leading-[18px]"><strong>Por que importa:</strong> com a maré acima da saída da galeria, a água da chuva não escoa e pode voltar pela rede (refluxo). É o mecanismo dominante na Av. Agamenon Magalhães (Derby).</p>
       <TideDatumNotice compact />

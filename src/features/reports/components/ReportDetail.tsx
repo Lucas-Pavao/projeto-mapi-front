@@ -4,7 +4,8 @@ import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/useAuth';
 import { hasRole, parseRole } from '@/lib/roles';
 import { useAlagamentoPontos } from '@/features/alagamento/hooks/useAlagamentoPontos';
-import { FloodChip } from '@/features/alagamento/components/AlertaRegressao';
+import { floodChipOf, TEXT_CLASS, toneOf } from '@/features/alagamento/utils/alagamentoText';
+import { LeanTip } from '@/components/LeanTip';
 import { usePoint } from '@/features/points/hooks/usePoint';
 import { formatHoraCurta, num } from '@/features/operacao/utils/format';
 import { formatRecife } from '@/features/map/utils/datetime';
@@ -47,13 +48,13 @@ export const ReportDetail: React.FC<Props> = ({ report: r, pointName, saving, ha
       <div className="flex items-start gap-4">
         <div className="flex-1">
           <div className="font-mono text-[12px] font-semibold text-muted-foreground">#{r.id} · visto {formatHoraCurta(r.observedAt) ?? '—'} · enviado {formatRecife(r.createdAt) ?? '—'}</div>
-          <h2 className="m-0 mt-0.5 text-[22px] font-extrabold leading-7">{pointName ?? 'Sem ponto crítico por perto'}</h2>
+          <h2 className="m-0 mt-0.5 flex items-center gap-1 text-[22px] font-semibold leading-7">{pointName ?? 'Sem ponto crítico por perto'}<LeanTip text="Ao confirmar, o relato vira um evento de alagamento com hora e local, mas não entra nos rótulos da avaliação do modelo." /></h2>
           <p className="m-0 mt-0.5 text-[14px] text-muted-foreground">
             {r.latitude.toFixed(4)}, {r.longitude.toFixed(4)}
             {r.nearestPointSlug && <> · a {r.nearestPointDistanceM ?? '—'} m do ponto <Link to={`/pontos/${r.nearestPointSlug}`} className="text-primary hover:underline">{r.nearestPointSlug}</Link></>}
           </p>
         </div>
-        <span className="inline-flex h-[30px] items-center rounded-full border-[1.5px] border-info px-3 text-[12px] font-extrabold text-info">Relata alagamento</span>
+        <span className="inline-flex h-[30px] items-center rounded-full border-[1.5px] border-info px-3 text-[12px] font-semibold text-info">Relata alagamento</span>
       </div>
       <div className="grid gap-4 md:grid-cols-[240px_1fr]">
         <div className="box-border flex h-[180px] items-center justify-center rounded-xl border border-dashed border-border bg-[repeating-linear-gradient(135deg,var(--muted),var(--muted)_10px,transparent_10px,transparent_20px)] p-3 text-center text-[12px] text-muted-foreground">
@@ -61,14 +62,14 @@ export const ReportDetail: React.FC<Props> = ({ report: r, pointName, saving, ha
         </div>
         <div className="flex flex-col gap-2">
           <dl className="m-0 grid grid-cols-3 gap-2">
-            <div className="rounded-[10px] bg-muted p-2.5"><dt className="text-[11px] text-muted-foreground">Altura relatada</dt><dd className="m-0 text-[15px] font-extrabold">{r.waterDepth ? WATER_DEPTH_LABEL[r.waterDepth] : 'não informada'}</dd></div>
+            <div className="rounded-[10px] bg-muted p-2.5"><dt className="text-[11px] text-muted-foreground">Altura relatada</dt><dd className="m-0 text-[15px] font-semibold">{r.waterDepth ? WATER_DEPTH_LABEL[r.waterDepth] : 'não informada'}</dd></div>
             <div className="rounded-[10px] bg-muted p-2.5">
               <dt className="text-[11px] text-muted-foreground">Alerta do ponto agora</dt>
-              <dd className="m-0 mt-0.5 flex flex-wrap items-center gap-1">
-                {lvl ? <FloodChip ponto={lvl} /> : <span className="font-mono text-[15px] font-extrabold">{isAdmin ? '—' : 'em teste'}</span>}
+              <dd data-testid="flood-chip" data-level={lvl?.level} className={cn('m-0 font-mono text-[15px] font-semibold', lvl ? TEXT_CLASS[toneOf(lvl.level)] : '')}>
+                {lvl ? floodChipOf(lvl).label : isAdmin ? '—' : 'em teste'}
               </dd>
             </div>
-            <div className="rounded-[10px] bg-muted p-2.5"><dt className="text-[11px] text-muted-foreground">Chuva 3 h</dt><dd className="m-0 font-mono text-[15px] font-extrabold">{rain3 != null ? `${num(rain3)} mm` : '—'}</dd></div>
+            <div className="rounded-[10px] bg-muted p-2.5"><dt className="text-[11px] text-muted-foreground">Chuva 3 h</dt><dd className="m-0 font-mono text-[15px] font-semibold">{rain3 != null ? `${num(rain3)} mm` : '—'}</dd></div>
           </dl>
           <p className="m-0 rounded-[10px] bg-muted px-3 py-2.5 text-[14px] leading-5">{r.description ? `“${r.description}”` : 'Sem descrição do relator.'}</p>
           <p className={cn('m-0 text-[12px] leading-[17px]', disagree ? 'text-warning' : 'text-muted-foreground')}>{hint}</p>
@@ -76,7 +77,7 @@ export const ReportDetail: React.FC<Props> = ({ report: r, pointName, saving, ha
       </div>
       {r.status === 'PENDING' ? (
         <div className="flex flex-col gap-2">
-          <span className="text-[13px] font-extrabold">Gravidade observada</span>
+          <span className="text-[13px] font-semibold">Gravidade observada</span>
           <div role="radiogroup" aria-label="Gravidade" className="grid grid-cols-2 gap-1.5 md:grid-cols-4">
             {SEVERITIES.map((s) => (
               <button

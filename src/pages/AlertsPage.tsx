@@ -85,10 +85,10 @@ export const AlertsPage: React.FC = () => {
 
   return (
     <PageFrame className="lg:grid lg:grid-cols-12 lg:grid-rows-1">
-      <section aria-label="Alertas" className="flex min-h-[420px] min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--elevation-raised),var(--surface-highlight)] lg:col-span-7 lg:min-h-0">
+      <section aria-label="Alertas" className="flex min-h-[420px] min-w-0 flex-col overflow-hidden rounded-2xl bg-card shadow-elevation-card lg:col-span-7 lg:min-h-0">
         <div className="flex flex-col gap-3 border-b border-border px-[18px] py-4">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <h1 className="m-0 flex-1 text-[24px] font-extrabold leading-[30px]">Central de alertas</h1>
+            <h1 className="m-0 flex-1 text-[24px] font-semibold leading-[30px]">Central de alertas</h1>
             <span className="text-[13px] text-muted-foreground" aria-live="polite"><strong className="font-mono tabular-nums text-foreground">{unread.length}</strong> não lidos de {Math.max(query.data?.totalElements ?? 0, content.length)}</span>
             <Button type="button" variant="outline" className="h-11 text-[14px] text-foreground md:h-8" disabled={unread.length === 0 || acking.size > 0} onClick={() => void ackAll()}>Marcar todos como lidos</Button>
           </div>

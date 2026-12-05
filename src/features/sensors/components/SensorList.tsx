@@ -27,7 +27,7 @@ interface Props {
 
 /** Lista lateral: filtros em pílula e uma linha por estação (ponto tracejado e texto âmbar quando sem resposta). */
 export const SensorList: React.FC<Props> = ({ items, selected, filter, onFilter, onSelect, online, counts }) => (
-  <aside aria-label="Estações" className="flex min-h-0 w-full shrink-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--elevation-raised),var(--surface-highlight)] lg:w-[21.25rem]">
+  <aside aria-label="Estações" className="flex min-h-0 w-full shrink-0 flex-col overflow-hidden rounded-2xl bg-card shadow-elevation-card lg:w-[21.25rem]">
     <div className="flex flex-col gap-2.5 border-b border-border p-3.5">
       <div className="flex items-baseline justify-between">
         <h1 className="m-0 text-[20px] font-extrabold leading-[26px]">Estações</h1>
@@ -65,8 +65,8 @@ export const SensorList: React.FC<Props> = ({ items, selected, filter, onFilter,
               <span className="truncate text-[14px] font-bold leading-5">{r.name}</span>
               {(r.sources?.length || r.monthTag) && (
                 <span className="flex flex-wrap items-center gap-1" data-testid="station-tags">
-                  {r.sources?.map((k) => <SourceTag key={k} kind={k} />)}
-                  {r.monthTag && <span className={cn('inline-flex h-[18px] items-center rounded border px-1.5 text-[10px] font-bold leading-none', r.monthTag.tone === 'destructive' ? 'border-destructive text-destructive' : r.monthTag.tone === 'warning' ? 'border-warning text-warning' : 'border-border text-muted-foreground')}>{r.monthTag.text}</span>}
+                  {r.sources?.map((k) => <SourceTag key={k} kind={k} className="h-5 rounded-full px-2 text-[11px] normal-case tracking-normal" />)}
+                  {r.monthTag && <span className={cn('inline-flex h-5 items-center rounded-full border px-2 text-[11px] font-bold leading-none', r.monthTag.tone === 'destructive' ? 'border-destructive text-destructive' : r.monthTag.tone === 'warning' ? 'border-warning text-warning' : 'border-border text-muted-foreground')}>{r.monthTag.text}</span>}
                 </span>
               )}
               <span className={cn('truncate text-[12px] leading-4', r.off ? 'text-warning' : 'text-muted-foreground')}>{r.sub}</span>

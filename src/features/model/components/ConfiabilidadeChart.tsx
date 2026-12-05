@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
+import { StatusPill } from '@/components/ui/status-pill';
 import { cn } from '@/lib/utils';
 import type { Confiabilidade, ConfiabilidadeEvento } from '../schemas/explicacao.schema';
+import { leitura } from '../utils/confiabilidade';
 
 const S = 220;
 const PAD = 30;
 /** Faixa com menos instantes que isto fica vazada e fora da linha: frequência medida com poucos casos não diz nada. */
 export const MIN_INSTANTES = 30;
 const pct = (v: number) => `${(100 * v).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`;
+
 
 const Diagrama: React.FC<{ ev: ConfiabilidadeEvento; titulo: string; testId: string }> = ({ ev, titulo, testId }) => {
   const lim = Math.max(0.05, ...ev.points.map((p) => Math.max(p.meanP, p.observed))) * 1.08;
@@ -15,7 +18,7 @@ const Diagrama: React.FC<{ ev: ConfiabilidadeEvento; titulo: string; testId: str
   const nmax = Math.max(...ev.points.map((p) => p.n));
   return (
     <figure className="m-0 min-w-0 flex-1">
-      <figcaption className="text-xs font-bold">{titulo}</figcaption>
+      <figcaption className="text-xs font-semibold">{titulo}</figcaption>
       <svg data-testid={testId} viewBox={`0 0 ${S} ${S}`} className="w-full max-w-[260px]" role="img"
         aria-label={`${titulo}: ${ev.points.length} faixas de probabilidade; escore de Brier ${ev.brier.toLocaleString('pt-BR')}`}>
         <line x1={x(0)} y1={y(0)} x2={x(lim)} y2={y(lim)} className="stroke-muted-foreground" strokeDasharray="4 3" strokeWidth={1} />
@@ -34,9 +37,11 @@ const Diagrama: React.FC<{ ev: ConfiabilidadeEvento; titulo: string; testId: str
         <text x={PAD} y={S - PAD + 11} textAnchor="middle" className="fill-muted-foreground text-[8px]">0</text>
         <text x={x(lim)} y={S - PAD + 11} textAnchor="end" className="fill-muted-foreground text-[8px]">{pct(lim)}</text>
       </svg>
-      <p className="m-0 text-[11px] leading-[14px] text-muted-foreground">
-        {ev.n.toLocaleString('pt-BR')} instantes · eventos em {pct(ev.prevalence)} · Brier {ev.brier.toLocaleString('pt-BR', { maximumFractionDigits: 5 })}
-      </p>
+      <p data-testid={`${testId}-leitura`} className="m-0 text-xs leading-4">{leitura(ev, MIN_INSTANTES)}</p>
+      <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] leading-[14px] text-muted-foreground">
+        <StatusPill tone="info">Brier {ev.brier.toLocaleString('pt-BR', { maximumFractionDigits: 5 })}</StatusPill>
+        {ev.n.toLocaleString('pt-BR')} instantes · eventos em {pct(ev.prevalence)}
+      </div>
     </figure>
   );
 };
@@ -51,10 +56,10 @@ export const ConfiabilidadeChart: React.FC<{ data: Confiabilidade }> = ({ data }
   const H = data.horizons[h];
   return (
     <div className="flex flex-col gap-2">
-      <div role="tablist" aria-label="Prazo" className="flex gap-0.5 self-start rounded-lg bg-muted p-[3px]">
+      <div role="tablist" aria-label="Prazo" className="flex gap-0.5 self-start rounded-full bg-muted p-1">
         {prazos.map((p) => (
           <button key={p} type="button" role="tab" aria-selected={p === h} onClick={() => setH(p)}
-            className={cn('mapi-press h-7 rounded-md px-3 text-xs font-bold', p === h ? 'bg-card text-foreground' : 'text-muted-foreground')}>{p.replace('h', ' h')}</button>
+            className={cn('mapi-press h-7 rounded-full px-3.5 text-xs font-medium', p === h ? 'bg-shell-active text-on-shell-active' : 'text-muted-foreground hover:text-foreground')}>{p.replace('h', ' h')}</button>
         ))}
       </div>
       <div className="flex flex-wrap gap-4">

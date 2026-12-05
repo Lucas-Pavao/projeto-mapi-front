@@ -48,8 +48,9 @@ describe('Nav', () => {
   it('alterna tema e destaque', () => {
     initTheme();
     renderNav();
-    fireEvent.click(screen.getByRole('button', { name: 'Mudar para o tema claro' }));
-    expect(document.documentElement).toHaveAttribute('data-theme', 'light');
+    // Claro é o padrão (DESIGN.md, 01/12/2026).
+    fireEvent.click(screen.getByRole('button', { name: 'Mudar para o tema escuro' }));
+    expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
     fireEvent.click(screen.getByRole('button', { name: /Capibaribe: trocar cor de destaque/ }));
     expect(document.documentElement).toHaveAttribute('data-accent', 'atlantico');
   });

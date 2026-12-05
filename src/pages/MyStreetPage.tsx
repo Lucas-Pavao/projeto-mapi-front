@@ -122,11 +122,11 @@ export const MyStreetPage: React.FC = () => {
             <p role="note" className="m-0 rounded-lg border border-warning/40 bg-warning/10 px-3 py-2 text-[13px] leading-[18px] text-warning">{PUBLIC_WARNING}</p>
           </>
         ) : query.isPending ? (
-          <div role="status" className="flex min-h-40 items-center justify-center gap-2 rounded-2xl border border-border bg-card text-body text-muted-foreground">
+          <div role="status" className="flex min-h-40 items-center justify-center gap-2 rounded-2xl bg-card shadow-elevation-card text-body text-muted-foreground">
             <Loader2 className="size-4 animate-spin" aria-hidden="true" /> Consultando o risco perto de você…
           </div>
         ) : query.isError ? (
-          <div role="alert" className="flex flex-col items-start gap-2 rounded-2xl border border-border bg-card p-4">
+          <div role="alert" className="flex flex-col items-start gap-2 rounded-2xl bg-card shadow-elevation-card p-4">
             <p className="m-0 text-body-strong text-foreground">{errorText(query.error)}</p>
             {![422, 429].includes(httpStatus(query.error) ?? 0) && <Button type="button" variant="outline" className="h-11 px-4" onClick={() => void query.refetch()}>Tentar de novo</Button>}
           </div>
@@ -148,9 +148,10 @@ export const MyStreetPage: React.FC = () => {
           <Map theme={theme} center={[-34.877, -8.057]} zoom={11} onClick={onMapClick}>
             <FlyToChoice target={flyTo} />
             {coord && (
-              <MapMarker longitude={coord.lon} latitude={coord.lat} offset={[0, -12]}>
+              <MapMarker longitude={coord.lon} latitude={coord.lat}>
                 <MarkerContent>
-                  <span role="img" aria-label="Local escolhido" className="flex size-7 items-center justify-center rounded-full border-2 border-background bg-primary text-primary-foreground shadow-elevation-overlay">
+                  <span aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 size-[140px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-dashed border-primary bg-primary/10" />
+                  <span role="img" aria-label="Local escolhido" className="relative flex size-7 items-center justify-center rounded-full border-2 border-background bg-primary text-primary-foreground shadow-elevation-overlay">
                     <MapPin className="size-4" aria-hidden="true" />
                   </span>
                 </MarkerContent>
@@ -158,7 +159,7 @@ export const MyStreetPage: React.FC = () => {
             )}
           </Map>
         </div>
-        <p className="pointer-events-none absolute bottom-3 left-3 m-0 rounded-md bg-popover px-2.5 py-1 text-xs text-foreground shadow-elevation-raised">Toque no mapa para escolher o local.</p>
+        <p className="pointer-events-none absolute bottom-9 left-3 sm:bottom-3 m-0 rounded-md bg-popover px-2.5 py-1 text-xs text-foreground shadow-elevation-raised">Toque no mapa para escolher o local.</p>
       </section>
     </div>
   );

@@ -77,12 +77,12 @@ export const ReportsPage: React.FC = () => {
     <PageFrame className="lg:grid lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
       <div className="grid grid-cols-2 gap-3 lg:col-span-12 lg:grid-cols-[1.6fr_repeat(4,minmax(0,1fr))]">
         <div className="col-span-2 flex flex-col justify-center lg:col-span-1">
-          <h1 className="m-0 flex items-center gap-2 text-[24px] font-extrabold leading-[30px]">Relatos para confirmar<LeanTip text="Confirmar cria um evento de alagamento no ponto, assinado por você; descartar exige um motivo." /></h1>
+          <h1 className="m-0 flex items-center gap-2 text-[24px] font-semibold leading-[30px]">Relatos para confirmar<LeanTip text="Confirmar cria um evento de alagamento no ponto, assinado por você; descartar exige um motivo." /></h1>
           <OnlyInDetail><p className="m-0 text-[13px] text-muted-foreground">Confirmar cria um evento de alagamento no ponto, assinado por você; descartar exige um motivo.</p></OnlyInDetail>
         </div>
         {stats.map((k) => (
-          <div key={k.label} className="rounded-2xl border border-border bg-card px-3.5 py-3 shadow-[var(--elevation-raised),var(--surface-highlight)]">
-            <div className={`font-mono text-[24px] font-extrabold leading-7 tabular-nums ${k.tone}`}>{k.value}</div>
+          <div key={k.label} className="rounded-2xl bg-card shadow-elevation-card px-3.5 py-3">
+            <div className={`font-mono text-[24px] font-normal leading-7 tabular-nums ${k.tone}`}>{k.value}</div>
             <div className="text-[12px] text-muted-foreground">{k.label}</div>
           </div>
         ))}
@@ -91,7 +91,7 @@ export const ReportsPage: React.FC = () => {
         {(data) => (
           <>
             <ReportQueue items={items} names={names} selected={current?.id ?? null} tab={tab} counts={counts} onTab={(t) => { setTab(t); setPicked(null); }} onPick={setPicked} />
-            <section aria-label="Relato selecionado" className="flex min-h-0 min-w-0 flex-col gap-3.5 overflow-y-auto rounded-2xl border border-border bg-card p-[18px] shadow-[var(--elevation-raised),var(--surface-highlight)] lg:col-span-7">
+            <section aria-label="Relato selecionado" className="flex min-h-0 min-w-0 flex-col gap-3.5 overflow-y-auto rounded-2xl bg-card shadow-elevation-card p-[18px] lg:col-span-7">
               {current ? (
                 <ReportDetail
                   key={current.id} report={current} pointName={current.nearestPointSlug ? (names.get(current.nearestPointSlug) ?? current.nearestPointSlug) : null}
@@ -102,10 +102,8 @@ export const ReportsPage: React.FC = () => {
               ) : (
                 <p className="m-0 text-[14px] text-muted-foreground">{tab === 'PENDING' ? 'Nenhum relato aguardando. Relatos novos aparecem aqui.' : 'Nenhum relato nesta lista.'}</p>
               )}
-              <p className="m-0 mt-auto text-[12px] leading-[17px] text-muted-foreground">
-                Ao confirmar, o relato vira um evento de alagamento com hora e local, mas não entra nos rótulos da avaliação do modelo.
-                {data.totalElements > SIZE && ` Mostrando os ${SIZE} relatos mais recentes de ${data.totalElements}.`}
-              </p>
+              <OnlyInDetail><p className="m-0 mt-auto text-[12px] leading-[17px] text-muted-foreground">Ao confirmar, o relato vira um evento de alagamento com hora e local, mas não entra nos rótulos da avaliação do modelo.</p></OnlyInDetail>
+              {data.totalElements > SIZE && <p className="m-0 text-[12px] leading-[17px] text-muted-foreground">{`Mostrando os ${SIZE} relatos mais recentes de ${data.totalElements}.`}</p>}
             </section>
           </>
         )}
