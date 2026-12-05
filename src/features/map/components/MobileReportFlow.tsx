@@ -106,7 +106,7 @@ export const MobileReportFlow: React.FC<Props> = ({ fallbackPoint, points, send,
 
   const nextText = sending ? 'Enviando…' : step === 3 ? 'Enviar relato' : step === 1 && !pos ? (gps === 'locating' ? 'Localizando…' : 'Sem localização') : 'Continuar';
   const nextDisabled = sending || !canNext;
-  const h1 = 'm-0 text-2xl leading-[30px] font-extrabold';
+  const h1 = 'm-0 text-2xl leading-[30px] font-semibold';
   const gpsDot = gps === 'ok' ? 'bg-success' : gps === 'locating' ? 'live-dot bg-warning' : 'bg-destructive';
   const gpsText = gps === 'ok' ? where : gps === 'locating' ? 'Obtendo localização…' : pos ? `Sem localização do aparelho. ${where}` : 'Não foi possível obter sua localização. Libere o acesso nas configurações do navegador.';
 
@@ -118,7 +118,7 @@ export const MobileReportFlow: React.FC<Props> = ({ fallbackPoint, points, send,
         ) : (
           <button type="button" onClick={onClose} aria-label="Fechar" className="flex size-11 items-center justify-center rounded-[10px]"><X className="size-5" aria-hidden="true" /></button>
         )}
-        <span className="flex-1 text-[17px] font-extrabold">Reportar alagamento</span>
+        <span className="flex-1 text-[17px] font-semibold">Reportar alagamento</span>
         <span className="font-mono text-xs text-muted-foreground">{step < 4 ? `${step}/3` : 'pronto'}</span>
       </header>
       <div aria-hidden="true" className="grid flex-none grid-cols-4 gap-1 px-4 pt-2.5">
@@ -159,7 +159,7 @@ export const MobileReportFlow: React.FC<Props> = ({ fallbackPoint, points, send,
               {([[true, 'Sim, está alagada'], [false, 'Não, está seca']] as const).map(([val, label]) => {
                 const on = flooded === val;
                 return (
-                  <button key={label} type="button" role="radio" aria-checked={on} onClick={() => { setFlooded(val); setErr(false); if (!val) setDepth(null); }} className={cn('flex h-16 items-center gap-3 rounded-[14px] px-4 text-left text-[17px] font-extrabold', choice(on))}>
+                  <button key={label} type="button" role="radio" aria-checked={on} onClick={() => { setFlooded(val); setErr(false); if (!val) setDepth(null); }} className={cn('flex h-16 items-center gap-3 rounded-2xl px-4 text-left text-[17px] font-semibold', choice(on))}>
                     <span className={cn('box-border flex size-[22px] items-center justify-center rounded-full border-2', on ? 'border-primary' : 'border-input')}>
                       <span className={cn('size-2.5 rounded-full', on ? 'bg-primary' : 'bg-transparent')} />
                     </span>
@@ -170,7 +170,7 @@ export const MobileReportFlow: React.FC<Props> = ({ fallbackPoint, points, send,
             </div>
             {flooded === true && (
               <>
-                <span id="depth-label" className="text-[15px] font-extrabold">Até onde vai a água?</span>
+                <span id="depth-label" className="text-[15px] font-semibold">Até onde vai a água?</span>
                 <div role="group" aria-labelledby="depth-label" className="grid grid-cols-2 gap-2">
                   {DEPTHS.map((d) => (
                     <button key={d} type="button" aria-pressed={depth === d} onClick={() => { setDepth(d); setErr(false); }} className={cn('min-h-14 rounded-xl px-2 text-[15px] font-bold', choice(depth === d))}>
@@ -188,7 +188,7 @@ export const MobileReportFlow: React.FC<Props> = ({ fallbackPoint, points, send,
           <>
             <h1 className={h1}>Quer contar o que viu?</h1>
             <label className="flex flex-col gap-1.5">
-              <span className="text-[15px] font-extrabold">Descrição <span className="font-normal text-muted-foreground">(opcional)</span></span>
+              <span className="text-[15px] font-semibold">Descrição <span className="font-normal text-muted-foreground">(opcional)</span></span>
               <textarea
                 rows={4}
                 value={desc}
@@ -206,7 +206,7 @@ export const MobileReportFlow: React.FC<Props> = ({ fallbackPoint, points, send,
         {step === 4 && (
           <div className="flex flex-1 flex-col items-center justify-center gap-3.5 pb-[60px] text-center">
             <span className="flex size-[72px] items-center justify-center rounded-full bg-success/20 text-success"><Check className="size-9" strokeWidth={2.5} aria-hidden="true" /></span>
-            <h1 className="m-0 text-[26px] leading-8 font-extrabold">Relato enviado</h1>
+            <h1 className="m-0 text-[26px] leading-8 font-semibold">Relato enviado</h1>
             <p role="status" className="m-0 text-[15px] leading-[22px] text-muted-foreground">
               Obrigado por ajudar. Um operador vai conferir. Protocolo <strong className="font-mono text-foreground">#{protocol}</strong>.
             </p>
@@ -221,10 +221,10 @@ export const MobileReportFlow: React.FC<Props> = ({ fallbackPoint, points, send,
 
       <div className="flex flex-none flex-col gap-2 px-[18px] pb-6 pt-4">
         {step < 4 ? (
-          <button type="button" onClick={next} disabled={nextDisabled} className="h-[54px] rounded-xl bg-primary text-base font-extrabold text-primary-foreground disabled:opacity-60">{nextText}</button>
+          <button type="button" onClick={next} disabled={nextDisabled} className="h-[54px] rounded-xl bg-primary text-base font-semibold text-primary-foreground disabled:opacity-60">{nextText}</button>
         ) : (
           <>
-            <button type="button" onClick={onClose} className="h-[54px] rounded-xl bg-primary text-base font-extrabold text-primary-foreground">Voltar ao mapa</button>
+            <button type="button" onClick={onClose} className="h-[54px] rounded-xl bg-primary text-base font-semibold text-primary-foreground">Voltar ao mapa</button>
             <button type="button" onClick={reset} className="h-12 rounded-xl border border-input bg-transparent text-[15px] font-bold text-foreground">Fazer outro relato</button>
           </>
         )}

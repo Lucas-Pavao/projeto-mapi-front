@@ -115,7 +115,7 @@ export const PointEditor: React.FC<PointEditorProps> = ({ mode, saving, error, s
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_260px]">
         <PointLocationMap latitude={coordOk ? lat : null} longitude={coordOk ? lon : null} onPick={(la, lo) => setS((p) => ({ ...p, latitude: String(la), longitude: String(lo) }))} />
         <div className="flex flex-col gap-2">
-          <span className="text-xs font-bold tracking-[0.06em] text-muted-foreground">ESTAÇÕES NO RAIO DE 3 KM</span>
+          <span className="text-xs font-bold text-muted-foreground">Estações no raio de 3 km</span>
           {suggestions.isError && <p role="alert" className="m-0 text-xs text-destructive">Não foi possível buscar estações. Tente de novo.</p>}
           <ul aria-label="Estações sugeridas" className="m-0 flex list-none flex-col gap-2 p-0">
             {(suggestions.data ?? []).map((st) => {
@@ -165,7 +165,7 @@ export const PointEditor: React.FC<PointEditorProps> = ({ mode, saving, error, s
         {edit && ' Altitude, distância e município só mudam no cadastro.'}
       </p>
       </OnlyInDetail>
-      <div className="sticky -bottom-[18px] -mx-[18px] -mb-[18px] flex items-center gap-2.5 border-t border-border bg-card px-[18px] py-3">
+      <div className="flex items-center gap-2.5">
         {saved && !error && <span role="status" className="flex-1 text-[13px] font-bold text-success">Ponto salvo. Entra no próximo ciclo do alerta.</span>}
         {error && <span role="alert" className="flex-1 text-[13px] font-bold text-destructive">{error}</span>}
         {errors.form && <span role="alert" className="flex-1 text-[13px] font-bold text-warning">{errors.form}</span>}

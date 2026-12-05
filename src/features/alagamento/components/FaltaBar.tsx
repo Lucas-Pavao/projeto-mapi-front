@@ -16,15 +16,15 @@ export const FaltaBar: React.FC<{ ponto: AlagamentoPonto }> = ({ ponto }) => {
   if (extra === 0) {
     return (
       <div data-testid="falta-bar" data-state="ja-basta" className="flex flex-col gap-1.5">
-        <span className="relative h-3 rounded-full bg-destructive" role="img" aria-label="a chuva prevista já basta para 15 cm" />
-        <p className="m-0 text-[13px] leading-[18px]">A chuva prevista para a próxima hora (<strong className="font-mono">{fmt1(prevista)} mm</strong>) já basta para a lâmina chegar a 15 cm.</p>
+        <span className="relative h-3 rounded-full bg-risk-high" role="img" aria-label="a chuva prevista já basta para 15 cm" />
+        <p className="m-0 text-[13px] leading-[18px]">A chuva prevista para a próxima hora (<strong className="font-semibold tabular-nums">{fmt1(prevista)} mm</strong>) já basta para a lâmina chegar a 15 cm.</p>
       </div>
     );
   }
   if (extra == null) {
     return (
       <div data-testid="falta-bar" data-state="nao-chega" className="flex flex-col gap-1.5">
-        <p className="m-0 text-[13px] leading-[18px]">previsto <strong className="font-mono">{fmt1(prevista)} mm</strong> em 1 h · {e.counterfactualText ?? 'a lâmina não chega a 15 cm nem com muito mais chuva'}</p>
+        <p className="m-0 text-[13px] leading-[18px]">previsto <strong className="font-semibold tabular-nums">{fmt1(prevista)} mm</strong> em 1 h · {e.counterfactualText ?? 'a lâmina não chega a 15 cm nem com muito mais chuva'}</p>
       </div>
     );
   }
@@ -34,13 +34,14 @@ export const FaltaBar: React.FC<{ ponto: AlagamentoPonto }> = ({ ponto }) => {
     <div data-testid="falta-bar" data-state="falta" className="flex flex-col gap-1.5">
       <span className="relative h-3 rounded-full bg-muted" role="img"
         aria-label={`chuva prevista ${fmt1(prevista)} mm em 1 hora; para 15 cm seriam necessários cerca de ${nf0.format(necessaria)} mm`}>
-        <span className="absolute inset-y-0 left-0 rounded-full bg-primary" style={{ width: `${100 * frac}%` }} />
-        <span aria-hidden="true" className="absolute -inset-y-1 right-0 w-0.5 bg-destructive" />
+        <span className="m-barx absolute inset-y-0 left-0 rounded-full bg-linear-to-r from-grad-a to-grad-b" style={{ width: `${100 * frac}%` }} />
+        <span aria-hidden="true" className="absolute -inset-y-1.5 right-0 w-[3px] rounded-full bg-risk-high-edge" />
       </span>
       <p className="m-0 flex justify-between gap-2 text-[13px] leading-[18px]">
-        <span>previsto <strong className="font-mono">{fmt1(prevista)} mm</strong> em 1 h</span>
-        <span>necessário cerca de <strong className="font-mono">{nf0.format(necessaria)} mm</strong></span>
+        <span>previsto <strong className="font-semibold tabular-nums">{fmt1(prevista)} mm</strong> em 1 h</span>
+        <span>necessário cerca de <strong className="font-semibold tabular-nums text-risk-high-text">{nf0.format(necessaria)} mm</strong></span>
       </p>
+      {e.counterfactualText && <p data-testid="falta-frase" className="m-0 text-xs leading-4 text-muted-foreground">{e.counterfactualText}</p>}
     </div>
   );
 };

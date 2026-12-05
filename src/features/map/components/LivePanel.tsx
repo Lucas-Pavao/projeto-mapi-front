@@ -3,12 +3,11 @@ import { Link } from 'react-router-dom';
 import { Panel } from '@/components/ui/panel';
 import { InfoTip } from '@/components/InfoTip';
 import { cn } from '@/lib/utils';
-import { FloodCountTiles } from '@/features/alagamento/components/FloodCountTiles';
-import { ExperimentalTag } from '@/features/alagamento/components/RegressaoCard';
+import { LevelRing } from './LevelRing';
+import { Peca } from './Peca';
+import { LEVEL_TILES, horizonCells, panelAnswer } from '../utils/panelSummary';
 import type { AlagamentoPonto } from '@/features/alagamento/schemas/alagamento.schema';
-import { TEXT_CLASS, countByLevel, fmt1, listLineOf } from '@/features/alagamento/utils/alagamentoText';
-import { FloodLevelBadge } from '@/features/alagamento/components/FloodLevelBadge';
-import type { FloodLevel } from '@/features/alagamento/schemas/alagamento.schema';
+import { INFO, TEXT_CLASS, countByLevel, listLineOf } from '@/features/alagamento/utils/alagamentoText';
 import type { LiveStatus } from '@/features/live/hooks/useLiveStream';
 import type { FloodPointResponseDTO, SensorResponseDTO } from '../types';
 import { getDataFreshness, getSensorConfig } from '../utils/sensor';
@@ -53,10 +52,6 @@ interface Props {
   className?: string;
 }
 
-const SHEET_CLASS: Record<FloodLevel, string> = {
-  ALERTA: 'text-risk-high-text', ATENCAO: 'text-risk-moderate-text', SEM_ALERTA: 'text-risk-low-text', SEM_DADO: 'text-risk-unknown-text',
-};
-const sheetNowText = (a: AlagamentoPonto | undefined) => (a?.hNowCm == null ? '—' : `${fmt1(a.hNowCm)} cm`);
 const row = 'mapi-press-row flex w-full items-center gap-3 rounded-[10px] text-left text-foreground hover:bg-muted';
 const ageText = (min: number | null) => (min == null ? 'sem dados' : min < 60 ? `há ${min} min` : `há ${Math.round(min / 60)} h`);
 const clockText = (iso: string | null | undefined) => formatRecife(iso)?.slice(-5).replace(':', 'h') ?? null;
@@ -100,15 +95,13 @@ export const LivePanel: React.FC<Props> = ({
   }, [sensors, aliasCodes]);
   const tideRow = overview.tideNow ? 1 : 0;
 
-  const tabBtn = (id: Tab, label: string) => (
+  const isAdmin = alagamentoBySlug != null;
+  const answer = panelAnswer(counts, [...(alagamentoBySlug?.values() ?? [])], isAdmin, alagamentoFailed);
+  const ANS_TONE = { danger: 'text-risk-high-text', warn: 'text-risk-moderate-text', plain: 'text-foreground', muted: 'text-risk-unknown-text' } as const;
+  const tabBtn2 = (id: Tab, label: string) => (
     <button
-      type="button"
-      role="tab"
-      id={`tab-${id}`}
-      aria-selected={tab === id}
-      aria-controls={`painel-${id}`}
-      onClick={() => setTab(id)}
-      className={cn('mapi-press h-8 rounded-lg text-[13px] leading-4 font-bold', tab === id ? 'bg-card text-foreground shadow-elevation-raised' : 'bg-transparent text-muted-foreground hover:bg-card/60 hover:text-foreground')}
+      type="button" role="tab" id={`tab-${id}`} aria-selected={tab === id} aria-controls={`painel-${id}`} onClick={() => setTab(id)}
+      className={cn('mapi-press h-8 rounded-full text-[13px] leading-4 font-bold', tab === id ? 'bg-shell-active text-on-shell-active' : 'bg-transparent text-muted-foreground hover:text-foreground')}
     >
       {label}
     </button>
@@ -116,55 +109,83 @@ export const LivePanel: React.FC<Props> = ({
 
   return (
     <Panel as="aside" aria-label="Situação agora" className={cn('flex flex-col overflow-hidden', className)}>
-      <div className="flex flex-col gap-3 border-b border-border px-4 pb-3 pt-4">
-        <div className="flex items-baseline justify-between gap-2">
-          <h1 className="m-0 whitespace-nowrap text-xl leading-[26px] font-extrabold tracking-[-0.01em]">Agora na RMR</h1>
-          <span className="whitespace-nowrap text-xs leading-4 text-muted-foreground" data-live-status={liveStatus}>
-            alerta em 1, 3 e 6 h
-            {time && <> · <span className="font-mono">{time}</span></>}
+      <div className="flex flex-col gap-3.5 border-b border-rejunte px-5 pb-3.5 pt-5">
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <h1 className="m-0 whitespace-nowrap text-[22px] leading-7 font-semibold tracking-[-0.01em]">Visão geral</h1>
+            <p className="m-0 mt-0.5 text-xs leading-4 text-muted-foreground" data-live-status={liveStatus}>
+              Agora na RMR{time && <> · <span className="font-mono">{time}</span></>}
+            </p>
+          </div>
+          <span data-testid="selo-experimental" className="inline-flex h-6 shrink-0 items-center gap-1 rounded-full bg-[color-mix(in_oklab,var(--risk-moderate)_22%,var(--card))] px-2.5 text-[11px] font-bold text-risk-moderate-text">
+            Experimental<InfoTip text={INFO.experimental} side="bottom" align="end" />
           </span>
         </div>
-        {alagamentoBySlug && <FloodCountTiles counts={counts} />}
+        <div className="flex items-center gap-4">
+          <LevelRing counts={counts} />
+          <div className="min-w-0 flex-1" data-testid="panel-answer">
+            <div className={cn('flex items-baseline gap-1.5', ANS_TONE[answer.tone])}>
+              {answer.n !== '' && <span className="font-mono text-[44px] leading-12 font-normal">{answer.n}</span>}
+              <span className="text-sm leading-[18px] font-medium">{answer.word}</span>
+            </div>
+            <p className="m-0 mt-0.5 text-xs leading-4 text-muted-foreground">{answer.sub}</p>
+          </div>
+        </div>
+        {alagamentoBySlug && (
+          <div role="list" aria-label="Pontos por nível" data-testid="flood-counts" className="grid grid-cols-2 gap-1.5">
+            {LEVEL_TILES.map(({ level, label, dot }) => (
+              <div key={level} role="listitem" data-level={level} className="flex items-center gap-2 rounded-xl bg-muted px-3 py-2">
+                <span aria-hidden="true" className={cn('size-2 rounded-full', dot)} />
+                <span className="flex-1 text-xs text-muted-foreground">{label}</span>
+                <span className="text-base leading-5 font-semibold tabular-nums">{counts ? counts[level] : '—'}</span>
+              </div>
+            ))}
+          </div>
+        )}
         {(liveStatus === 'error' || liveStatus === 'closed') && (
           <p role="status" className="m-0 text-xs leading-4 text-warning">Sem atualização ao vivo: os números podem estar atrasados.</p>
         )}
-        <ExperimentalTag className="self-start" />
         {hoje ?? <OfficialWarningBadge warnings={officialWarnings} />}
-        <div role="tablist" aria-label="Tipo de lista" className="grid grid-cols-2 gap-1 rounded-[10px] bg-muted p-1">
-          {tabBtn('points', `Pontos críticos · ${points.length}`)}
-          {tabBtn('sensors', `Sensores · ${unified.length + sensorRows.length + tideRow}`)}
+        <div role="tablist" aria-label="Tipo de lista" className="grid grid-cols-2 gap-1 rounded-full bg-muted p-1">
+          {tabBtn2('points', `Pontos críticos · ${points.length}`)}
+          {tabBtn2('sensors', `Sensores · ${unified.length + sensorRows.length + tideRow}`)}
         </div>
       </div>
 
       {tab === 'points' ? (
-        <ul id="painel-points" role="tabpanel" aria-labelledby="tab-points" className="scroll m-0 flex min-h-0 flex-1 list-none flex-col gap-0.5 p-2">
-          {sorted.length === 0 && <li className="p-4 text-center text-xs text-muted-foreground">Nenhum ponto crítico retornado pela API.</li>}
-          {sorted.map((p) => {
-            const line = alagamentoBySlug ? listLineOf(alagamentoBySlug.get(p.slug)) : null;
-            return (
-              <li key={p.id}>
-                <button type="button" onClick={() => onFloodPointClick(p)} aria-pressed={selectedFloodPointId === p.id} className={cn(row, 'p-2', selectedFloodPointId === p.id && 'bg-secondary')}>
-                  <FloodLevelBadge level={alagamentoBySlug ? (alagamentoBySlug.get(p.slug)?.level ?? 'SEM_DADO') : null} />
-                  <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="text-sm leading-5 font-bold">{p.name}</span>
-                    {line ? (
-                      <span data-testid="point-alert-line" className="text-xs leading-4 text-muted-foreground">
-                        <span className={cn('font-bold', TEXT_CLASS[line.tone])}>{line.label}</span>{` · ${line.sheet}`}
-                      </span>
-                    ) : (
-                      <span className="truncate text-xs leading-4 text-muted-foreground">{p.municipality ?? 'Recife'}</span>
-                    )}
-                  </span>
-                  {alagamentoBySlug && (
-                    <span data-testid="point-sheet-now" className={cn('flex-none font-mono text-[15px] leading-5 font-bold', SHEET_CLASS[alagamentoBySlug.get(p.slug)?.level ?? 'SEM_DADO'])}>
-                      {sheetNowText(alagamentoBySlug.get(p.slug))}
+        <>
+          {alagamentoBySlug && (
+            <div aria-hidden="true" className="flex justify-end gap-0.5 px-4 pt-2 font-mono text-[9px] leading-3 font-semibold text-muted-foreground">
+              {['agora', '1 h', '3 h', '6 h'].map((h) => <span key={h} className="w-[30px] text-center">{h}</span>)}
+            </div>
+          )}
+          <ul id="painel-points" role="tabpanel" aria-labelledby="tab-points" className="scroll m-0 flex min-h-0 flex-1 list-none flex-col gap-0.5 p-2">
+            {sorted.length === 0 && <li className="p-4 text-center text-xs text-muted-foreground">Nenhum ponto crítico retornado pela API.</li>}
+            {sorted.map((p) => {
+              const a = alagamentoBySlug?.get(p.slug);
+              const line = alagamentoBySlug ? listLineOf(a) : null;
+              return (
+                <li key={p.id}>
+                  <button type="button" onClick={() => onFloodPointClick(p)} aria-pressed={selectedFloodPointId === p.id} className={cn(row, 'px-2 py-2.5', selectedFloodPointId === p.id && 'bg-secondary')}>
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="truncate text-sm leading-5 font-bold">{p.name}</span>
+                      {line ? (
+                        <span data-testid="point-alert-line" className={cn('text-xs leading-4 font-semibold', TEXT_CLASS[line.tone])}>{line.label}</span>
+                      ) : (
+                        <span className="truncate text-xs leading-4 text-muted-foreground">{p.municipality ?? 'Recife'}</span>
+                      )}
                     </span>
-                  )}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+                    {alagamentoBySlug && (
+                      <span data-testid="point-pecas" className="grid flex-none grid-cols-[repeat(4,30px)] gap-0.5">
+                        {horizonCells(a).map((c) => <Peca key={c.h} level={c.level} title={`${c.h}: ${c.v === '—' ? 'sem dado' : `${c.v} cm`}`}>{c.v}</Peca>)}
+                      </span>
+                    )}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </>
       ) : (
         <ul id="painel-sensors" role="tabpanel" aria-labelledby="tab-sensors" className="scroll m-0 flex min-h-0 flex-1 list-none flex-col gap-0.5 p-2">
           {overview.tideNow && (

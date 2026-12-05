@@ -14,5 +14,5 @@ Panel.displayName = 'Panel';
 
 /** Título de painel em caixa alta com espaçamento (12/16, 700, 0,06em). */
 export const PanelTitle: React.FC<React.ComponentProps<'h2'>> = ({ className, ...props }) => (
-  <h2 className={cn('m-0 text-[12px] font-bold uppercase leading-4 tracking-[0.06em] text-muted-foreground', className)} {...props} />
+  <h2 className={cn('m-0 text-[12px] font-bold leading-4 text-muted-foreground', className)} {...props} />
 );

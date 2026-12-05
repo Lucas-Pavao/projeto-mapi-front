@@ -31,26 +31,23 @@ describe('FloodPointMarkers', () => {
     const { container } = render(
       <FloodPointMarkers points={['a', 'b', 'd', 'e', 'f'].map((s, i) => pt(i + 1, s))} selectedFloodPointId={undefined} alagamentoBySlug={by} onSelect={() => {}} />,
     );
-    const ring = (s: string) => screen.getByRole('button', { name: new RegExp(`Ponto ${s}:`) }).querySelector('[data-alerta-ring]');
-    expect(ring('a')).toHaveAttribute('data-alerta-ring', 'ATENCAO');
-    expect(ring('a')?.className).toContain('border-warning');
-    expect(ring('b')?.className).toContain('border-destructive');
-    expect(ring('d')).toHaveAttribute('data-alerta-ring', 'SEM_DADO');
-    expect(ring('d')?.className).toContain('border-dashed');
-    expect(ring('d')?.className).not.toContain('animate-ping');
-    expect(ring('e')).toBeNull(); // sem alerta
-    expect(ring('f')).toHaveAttribute('data-alerta-ring', 'SEM_DADO'); // ADMIN, ponto sem linha: sem dado, nunca "sem alerta"
-    // cor não é o único sinal: ícone de forma distinta por nível (octógono, triângulo, escudo, interrogação)
-    const badge = (s: string) => screen.getByRole('button', { name: new RegExp(`Ponto ${s}:`) }).querySelector('[data-flood-badge]');
-    expect(['a', 'b', 'd', 'e', 'f'].map((s) => badge(s)?.getAttribute('data-flood-badge'))).toEqual(['ATENCAO', 'ALERTA', 'SEM_DADO', 'SEM_ALERTA', 'SEM_DADO']);
-    expect(container.querySelectorAll('.animate-ping')).toHaveLength(1); // só o alerta pulsa
+    // prancha: círculo com halo; sem dado é tracejado e nunca vira "sem alerta"; só o nível ALERTA pulsa
+    const dot = (s: string) => screen.getByRole('button', { name: new RegExp(`Ponto ${s}:`) }).querySelector('[data-flood-badge]');
+    expect(['a', 'b', 'd', 'e', 'f'].map((s) => dot(s)?.getAttribute('data-flood-badge'))).toEqual(['ATENCAO', 'ALERTA', 'SEM_DADO', 'SEM_ALERTA', 'SEM_DADO']);
+    expect(dot('a')?.className).toContain('bg-risk-moderate');
+    expect(dot('b')?.className).toContain('bg-risk-high');
+    expect(dot('d')?.className).toContain('border-dashed');
+    expect(dot('f')?.className).toContain('border-dashed');
+    expect(screen.getByRole('button', { name: /Ponto d:/ }).querySelector('[data-mk-halo]')).toBeNull();
+    expect(screen.getByRole('button', { name: /Ponto b:/ }).querySelector('[data-mk-halo="ALERTA"]')).not.toBeNull();
+    expect(container.querySelectorAll('[class*="animate-ping"]')).toHaveLength(1); // só o alerta pulsa
     expect(screen.getByRole('button', { name: /Ponto crítico Ponto b: alerta em 1 h/ })).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/%|Risco/);
   });
 
   it('visitante (sem o mapa do alerta): nenhum anel nem rótulo', () => {
     const { container } = render(<FloodPointMarkers points={[pt(1, 'a')]} selectedFloodPointId={undefined} onSelect={() => {}} />);
-    expect(container.querySelector('[data-alerta-ring]')).toBeNull();
+    expect(container.querySelector('[data-mk-halo]')).toBeNull();
     expect(screen.getByRole('button', { name: /alerta experimental/ })).toBeInTheDocument();
   });
 
