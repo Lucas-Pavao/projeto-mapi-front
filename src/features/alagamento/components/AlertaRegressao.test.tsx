@@ -14,12 +14,12 @@ const fx = (id: AlagamentoFixtureId): AlagamentoPonto => alagamentoPontoSchema.p
 
 /** Os 10 estados da prancha "Nível 6", com o selo e as faixas de lâmina esperadas. Dados ilustrativos. */
 const ESTADOS: Array<{ id: AlagamentoFixtureId; chip: string; level: string; faixa1h?: string }> = [
-  { id: 'sem_alerta_seco', chip: 'Sem alerta em 6 h', level: 'SEM_ALERTA', faixa1h: '0–0 cm' },
-  { id: 'chuva_forte_sem_encher', chip: 'Sem alerta em 6 h', level: 'SEM_ALERTA', faixa1h: '0–0 cm' },
+  { id: 'sem_alerta_seco', chip: 'Sem alerta em 6 h', level: 'SEM_ALERTA', faixa1h: '0 cm' },
+  { id: 'chuva_forte_sem_encher', chip: 'Sem alerta em 6 h', level: 'SEM_ALERTA', faixa1h: '0 cm' },
   { id: 'atencao_3h', chip: 'Atenção em 3 h', level: 'ATENCAO', faixa1h: '4–10 cm' },
   { id: 'alerta_1h', chip: 'Alerta em 1 h', level: 'ALERTA', faixa1h: '18–33 cm' },
   { id: 'alerta_agora', chip: 'Alerta em 1 h', level: 'ALERTA', faixa1h: '24–38 cm' },
-  { id: 'atencao_6h', chip: 'Atenção em 6 h', level: 'ATENCAO', faixa1h: '0–0 cm' },
+  { id: 'atencao_6h', chip: 'Atenção em 6 h', level: 'ATENCAO', faixa1h: '0 cm' },
   { id: 'sem_dado_chuva_ausente', chip: 'Sem dado · chuva ausente', level: 'SEM_DADO' },
   { id: 'sem_dado_previsao_fora', chip: 'Sem dado · previsão fora', level: 'SEM_DADO' },
   { id: 'sem_dado_sem_terreno', chip: 'Sem dado · sem terreno', level: 'SEM_DADO' },
@@ -37,7 +37,7 @@ describe('AlertaRegressao: 10 estados', () => {
     expect(body).not.toMatch(/risco baixo|seguro/i);
     if (e.level === 'SEM_DADO') {
       expect(body).not.toMatch(/Sem alerta/);
-      expect(screen.getByRole('list', { name: 'sem previsão neste ciclo' })).toHaveTextContent('1 h—3 h—6 h—'); // nunca 0 cm
+      expect(screen.getByRole('list', { name: 'sem previsão neste ciclo' })).toHaveTextContent('1 hsem dado3 hsem dado6 hsem dado'); // nunca 0 cm
       expect(screen.queryByTestId('horizonte-1')).toBeNull();
     } else {
       expect(within(screen.getByTestId('horizonte-1')).getByText(e.faixa1h!)).toBeInTheDocument();
@@ -79,10 +79,10 @@ describe('AlertaRegressao: 10 estados', () => {
 });
 
 describe('RegressaoCard', () => {
-  it('selo Experimental com ⓘ, nome, borda pelo nível e botões', () => {
+  it('selo Experimental com ⓘ, nome, nível e botões', () => {
     render(<MemoryRouter><RegressaoCard ponto={fx('atencao_3h')} place="Imbiribeira, Recife" pageTo="/pontos/MASCARENHAS_IMBIRIBEIRA" onAnalysis={() => {}} /></MemoryRouter>);
     const card = screen.getByTestId('regressao-card');
-    expect(card).toHaveClass('border-t-warning');
+    expect(card).toHaveAttribute('data-level', 'ATENCAO');
     expect(within(screen.getByTestId('selo-experimental')).getByTestId('info-tip').getAttribute('aria-label')).toMatch(/^Experimental/);
     expect(screen.getByRole('heading', { name: 'Av. Mascarenhas de Morais' })).toBeInTheDocument();
     expect(screen.getByText('Imbiribeira, Recife')).toBeInTheDocument();
@@ -90,9 +90,9 @@ describe('RegressaoCard', () => {
     expect(screen.getByRole('link', { name: 'Abrir a página do ponto' })).toHaveAttribute('href', '/pontos/MASCARENHAS_IMBIRIBEIRA');
   });
 
-  it('SEM_DADO tem borda cinza tracejada', () => {
+  it('SEM_DADO tem selo cinza tracejado', () => {
     render(<MemoryRouter><RegressaoCard ponto={fx('sem_dado_sem_terreno')} /></MemoryRouter>);
-    expect(screen.getByTestId('regressao-card')).toHaveClass('border-dashed');
+    expect(screen.getByTestId('flood-chip')).toHaveClass('border-dashed');
   });
 
   it('modo enxuto esconde o bloco técnico; modo Detalhes mostra o que mais pesou, 15 cm, chuva por prazo e versões', () => {

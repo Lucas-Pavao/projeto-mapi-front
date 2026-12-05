@@ -148,9 +148,10 @@ export const MyStreetPage: React.FC = () => {
           <Map theme={theme} center={[-34.877, -8.057]} zoom={11} onClick={onMapClick}>
             <FlyToChoice target={flyTo} />
             {coord && (
-              <MapMarker longitude={coord.lon} latitude={coord.lat} offset={[0, -12]}>
+              <MapMarker longitude={coord.lon} latitude={coord.lat}>
                 <MarkerContent>
-                  <span role="img" aria-label="Local escolhido" className="flex size-7 items-center justify-center rounded-full border-2 border-background bg-primary text-primary-foreground shadow-elevation-overlay">
+                  <span aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 size-[140px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-dashed border-primary bg-primary/10" />
+                  <span role="img" aria-label="Local escolhido" className="relative flex size-7 items-center justify-center rounded-full border-2 border-background bg-primary text-primary-foreground shadow-elevation-overlay">
                     <MapPin className="size-4" aria-hidden="true" />
                   </span>
                 </MarkerContent>
@@ -158,7 +159,7 @@ export const MyStreetPage: React.FC = () => {
             )}
           </Map>
         </div>
-        <p className="pointer-events-none absolute bottom-3 left-3 m-0 rounded-md bg-popover px-2.5 py-1 text-xs text-foreground shadow-elevation-raised">Toque no mapa para escolher o local.</p>
+        <p className="pointer-events-none absolute bottom-9 left-3 sm:bottom-3 m-0 rounded-md bg-popover px-2.5 py-1 text-xs text-foreground shadow-elevation-raised">Toque no mapa para escolher o local.</p>
       </section>
     </div>
   );

@@ -44,7 +44,7 @@ const sy = (v: number, max: number) => HT - (Math.min(max, v) / max) * HT;
 
 const Warn: React.FC<{ what: string }> = ({ what }) => <p role="alert" className="m-0 text-[11px] text-destructive">Não foi possível carregar {what}. Esta parte do relatório está incompleta.</p>;
 
-const Title: React.FC<{ children: React.ReactNode }> = ({ children }) => <div className="mb-1 text-[10px] font-extrabold tracking-[0.06em] text-muted-foreground">{children}</div>;
+const Title: React.FC<{ children: React.ReactNode }> = ({ children }) => <div className="mb-1 text-[14px] font-semibold text-muted-foreground">{children}</div>;
 
 /** Folha do relatório (sempre no tema claro). Cada parte só mostra o que a API entregou; o que faltou é dito. */
 export const EventReport: React.FC<Props> = ({ show, generatedAt, from, to, hours, author, kpis, summary, sensorsLine, rain, tide, river, riverName, rows, points, alerts, reports, failed }) => {
@@ -66,7 +66,7 @@ export const EventReport: React.FC<Props> = ({ show, generatedAt, from, to, hour
         <span className="font-mono text-[11px] text-muted-foreground">gerado às {H(generatedAt, generatedAt)} · uso interno</span>
       </div>
       <div>
-        <h2 className="m-0 text-[22px] font-extrabold leading-7">Relatório de situação</h2>
+        <h2 className="m-0 text-[26px] font-semibold leading-8">Relatório de situação</h2>
         <p className="m-0 mt-0.5 text-[12px] text-muted-foreground">Região Metropolitana do Recife · {H(from, generatedAt)}–{H(to, generatedAt)} (últimas {hours} h, America/Recife){author ? ` · por ${author}` : ''}</p>
         <span className="mt-1.5 inline-flex w-fit rounded-md border border-warning/70 px-2 text-[11px] font-bold text-warning">Alerta experimental</span>
       </div>
@@ -75,8 +75,8 @@ export const EventReport: React.FC<Props> = ({ show, generatedAt, from, to, hour
         <section aria-label="Resumo" className="flex flex-col gap-3">
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {kpis.map((k) => (
-              <div key={k.label} className="rounded-lg border border-border px-2.5 py-2">
-                <div className={cn('font-mono text-[16px] font-extrabold leading-5', k.tone)}>{k.value}</div>
+              <div key={k.label} className="rounded-[10px] border border-border px-3 py-2.5">
+                <div className={cn('font-mono text-[18px] font-semibold leading-6', k.tone)}>{k.value}</div>
                 <div className="text-[10px] leading-[13px] text-muted-foreground">{k.label}</div>
               </div>
             ))}
@@ -88,7 +88,7 @@ export const EventReport: React.FC<Props> = ({ show, generatedAt, from, to, hour
 
       {show.graficos && (
         <section aria-label="Gráficos">
-          <Title>CHUVA MÉDIA, MARÉ E RIO</Title>
+          <Title>Chuva média, maré e rio</Title>
           {failed.timeline ? <Warn what="a linha do tempo" /> : (
             <>
               <svg viewBox={`0 0 ${W} ${HT}`} preserveAspectRatio="none" role="img" aria-label="Chuva, maré e rio no período" className="block h-[120px] w-full border-b border-border">
@@ -132,7 +132,7 @@ export const EventReport: React.FC<Props> = ({ show, generatedAt, from, to, hour
 
       {show.alertas && (
         <section aria-label="Principais alertas">
-          <Title>PRINCIPAIS ALERTAS</Title>
+          <Title>Principais alertas</Title>
           {failed.alerts ? <Warn what="os alertas" /> : alerts === undefined ? <p className="m-0 text-[11px] text-muted-foreground">Seu perfil não lista alertas; esta parte não consta neste relatório.</p> : alerts.length === 0 ? <p className="m-0 text-[11px] text-muted-foreground">Nenhum alerta disparado na janela.</p> : alerts.slice(0, 7).map((a) => (
             <div key={a.id} className="flex gap-2.5 text-[11px] leading-4"><span className="font-mono text-muted-foreground">{H(Date.parse(a.triggeredAt), generatedAt)}</span><span>{a.title}</span></div>
           ))}
@@ -141,7 +141,7 @@ export const EventReport: React.FC<Props> = ({ show, generatedAt, from, to, hour
 
       {show.relatos && (
         <section aria-label="Relatos confirmados">
-          <Title>RELATOS CONFIRMADOS</Title>
+          <Title>Relatos confirmados</Title>
           {failed.reports ? <Warn what="os relatos" /> : reports === undefined ? <p className="m-0 text-[11px] text-muted-foreground">Seu perfil não lista relatos; esta parte não consta neste relatório.</p> : reports.length === 0 ? <p className="m-0 text-[11px] text-muted-foreground">Nenhum relato confirmado na janela.</p> : reports.slice(0, 7).map((r) => (
             <div key={r.id} className="flex gap-2.5 text-[11px] leading-4">
               <span className="font-mono text-muted-foreground">{H(Date.parse(r.observedAt), generatedAt)}</span>
@@ -151,7 +151,7 @@ export const EventReport: React.FC<Props> = ({ show, generatedAt, from, to, hour
         </section>
       )}
 
-      <p className="m-0 mt-auto border-t border-border pt-2 text-[9px] leading-[13px] text-muted-foreground">
+      <p className="m-0 mt-auto border-t border-border pt-2 text-[10px] leading-[14px] text-muted-foreground">
         Alerta experimental (chuva prevista + balde), não validado: nenhum modelo aprende com rótulo de alagamento e o nível não confirma alagamento no local. “Sem dado” não é sem alerta. Fontes: APAC, Cemaden, ANA, Open-Meteo, DHN/TabuaMare, CKAN Recife. DADOS DA REDE OBSERVACIONAL DO CEMADEN/MCTIC.
       </p>
     </article>

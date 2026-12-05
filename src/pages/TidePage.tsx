@@ -46,20 +46,20 @@ export const TidePage: React.FC = () => {
   const firstWeekday = month ? new Date(Date.UTC(today.year, today.month - 1, 1)).getUTCDay() : 0;
   const isToday = day === today.day;
   const spring = (detail.summary?.hi ?? 0) >= 2;
-  const dayTitle = `DIA ${day} DE ${monthName.toUpperCase()} · ${detail.summary ? (spring ? 'MARÉ DE SIZÍGIA' : 'MARÉ DE QUADRATURA') : 'SEM DADOS DA TÁBUA'}`;
+  const dayTitle = `Dia ${day} de ${monthName.toLowerCase()} · ${detail.summary ? (spring ? 'maré de sizígia' : 'maré de quadratura') : 'sem dados da tábua'}`;
 
   return (
     <div className="flex w-full flex-col gap-4 p-4 lg:h-full">
       <section className="flex flex-wrap items-center gap-6 rounded-2xl bg-card shadow-elevation-card px-5 py-4">
         <div className="min-w-0 flex-1">
-          <h1 className="m-0 flex items-center gap-2 text-[22px] leading-7 font-extrabold text-foreground">Tábua de maré · Porto do Recife<LeanTip text="Tábua da Marinha (DHN) via TabuaMare. Altura sobre o nível de redução: não comparar com a altitude do terreno. Sincronizada uma vez por dia." /></h1>
+          <h1 className="m-0 flex items-center gap-2 text-[22px] leading-7 font-semibold text-foreground">Tábua de maré · Porto do Recife<LeanTip text="Tábua da Marinha (DHN) via TabuaMare. Altura sobre o nível de redução: não comparar com a altitude do terreno. Sincronizada uma vez por dia." /></h1>
           <OnlyInDetail><p className="m-0 text-[13px] leading-[18px] text-muted-foreground">Porto {HARBOR} · DHN via TabuaMare · altura sobre o nível de redução · sincronizada 1× por dia</p></OnlyInDetail>
           {(table.data?.tideSource === 'HARMONIC' || table.data?.months.some((m) => m.days.some((d) => d.hours.some((h) => h.source === 'HARMONIC')))) && (
             <div className="mt-1.5 flex flex-wrap items-center gap-2"><SourceTag kind="TIDE_HARMONIC" data-testid="tide-source-tag" /><span className="text-xs text-muted-foreground">Sem tábua oficial do ano: previsão harmônica de reserva.</span></div>
           )}
         </div>
         <div className="text-right">
-          <div data-testid="tide-now" className={cn('font-mono text-[30px] leading-9 font-extrabold', tideNow && tideNow.v >= 2 ? 'text-warning' : 'text-foreground')}>
+          <div data-testid="tide-now" className={cn('font-mono text-[30px] leading-9 font-normal', tideNow && tideNow.v >= 2 ? 'text-warning' : 'text-foreground')}>
             {tideNow ? `${m2(tideNow.v)} m` : '—'}
           </div>
           <div className="text-xs text-muted-foreground">

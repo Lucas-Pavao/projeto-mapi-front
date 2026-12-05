@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { ChevronDown, LogOut, Menu, Users } from 'lucide-react';
+import { Bell, ChartLine, ChevronDown, Database, LogOut, Map as MapIcon, Menu, Users, type LucideIcon } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useTheme } from '@/hooks/useTheme';
 import { cn } from '@/lib/utils';
@@ -12,6 +12,8 @@ import logoLight from '@/assets/mapi-logo-on-light.svg';
 import { MobileMenu } from './MobileMenu';
 import { ThemeControls } from './ThemeControls';
 import { useNavStatus } from './useNavStatus';
+
+const GROUP_ICON: Record<NavGroupId, LucideIcon> = { mapa: MapIcon, analise: ChartLine, operacao: Bell, gestao: Database };
 
 const recifeTime = () =>
   new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Recife' }).format(new Date()).replace(':', 'h');
@@ -66,6 +68,7 @@ const GroupMenu: React.FC<{ id: NavGroupId; label: string; items: readonly NavIt
   };
   if (items.length === 0) return null;
   const menuId = `menu-${id}`;
+  const Icon = GROUP_ICON[id];
   return (
     <div
       ref={wrapRef}
@@ -90,9 +93,10 @@ const GroupMenu: React.FC<{ id: NavGroupId; label: string; items: readonly NavIt
         aria-expanded={open}
         aria-controls={menuId}
         data-current={current || undefined}
-        className={cn('mapi-press flex h-11 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-[13px] leading-4 md:h-9',
-          current ? 'bg-shell-active font-semibold text-on-shell-active' : 'font-medium text-muted-foreground hover:bg-muted hover:text-foreground')}
+        className={cn('mapi-press flex h-11 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-[13px] leading-4 md:h-9',
+          current ? 'bg-shell-active font-semibold text-on-shell-active' : 'font-semibold text-muted-foreground hover:bg-muted hover:text-foreground')}
       >
+        <Icon className="size-4" aria-hidden="true" />
         {label}
         {current && <span className="sr-only"> (tela atual neste grupo)</span>}
         {count > 0 && (
@@ -176,7 +180,7 @@ const AccountMenu: React.FC<{ username: string | undefined; role: string; initia
         aria-label={`Conta e perfis: ${username ?? 'usuário'} · ${role}`}
         className="mapi-press flex size-11 items-center justify-center rounded-full hover:bg-muted md:size-9"
       >
-        <span className="flex size-8 items-center justify-center rounded-full bg-secondary text-xs font-bold ring-1 ring-border/70">{initials}</span>
+        <span className="flex size-8 items-center justify-center rounded-full bg-secondary text-xs font-bold">{initials}</span>
       </button>
       {open && (
         <div id="menu-conta" className="mapi-enter-popover absolute right-0 top-full z-50 mt-1.5 w-56 origin-top-right rounded-xl border border-border bg-popover p-1 shadow-[var(--elevation-overlay),var(--surface-highlight)]">
@@ -215,8 +219,9 @@ export const Nav: React.FC = () => {
   const items = NAV_ITEMS.filter((i) => hasRole(role, i.minRole));
   const initials = (user?.username ?? 'U').slice(0, 2).toUpperCase();
   const { counts, apiDown } = useNavStatus(role);
+  // z-[60]: os menus (z-50) vivem dentro da barra; ela precisa ficar acima dos cards do mapa (z-40) e do carregamento (z-50).
   return (
-    <nav aria-label="Principal" className="relative z-10 flex h-[60px] shrink-0 items-center gap-2 bg-shell px-3 text-foreground shadow-elevation-raised sm:gap-3 sm:px-4">
+    <nav aria-label="Principal" className="relative z-[60] flex h-[60px] shrink-0 items-center gap-2 bg-shell px-3 text-foreground shadow-elevation-raised sm:gap-3 sm:px-4">
       <Link to="/map" aria-label="MAPi — mapa ao vivo" className="mapi-press flex h-11 shrink-0 items-center rounded-lg pr-2">
         <img src={theme === 'light' ? logoLight : logoDark} alt="MAPi" className="h-[26px] w-auto" />
       </Link>
@@ -226,8 +231,8 @@ export const Nav: React.FC = () => {
           if (g.id === 'mapa') {
             return gi.map(({ label, to, icon: Icon }) => (
               <NavLink key={to} to={to}
-                className={({ isActive }) => cn('mapi-press flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[13px] leading-4 md:h-9',
-                  isActive ? 'bg-shell-active font-semibold text-on-shell-active' : 'font-medium text-muted-foreground hover:bg-muted hover:text-foreground')}>
+                className={({ isActive }) => cn('mapi-press flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-[13px] leading-4 md:h-9',
+                  isActive ? 'bg-shell-active font-semibold text-on-shell-active' : 'font-semibold text-muted-foreground hover:bg-muted hover:text-foreground')}>
                 <Icon className="size-4" aria-hidden="true" />
                 {label}
               </NavLink>
@@ -237,8 +242,8 @@ export const Nav: React.FC = () => {
         })}
       </div>
       <div className="flex-1 min-[641px]:hidden" />
-      <StatusChip apiDown={apiDown} />
       <DetailSwitch className="max-[640px]:hidden" />
+      <StatusChip apiDown={apiDown} />
       <ThemeControls />
       <AccountMenu username={user?.username} role={role} initials={initials} canManageUsers={hasRole(role, USERS_MIN_ROLE)} onLogout={() => void logout()} />
       <button

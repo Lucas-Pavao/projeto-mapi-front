@@ -1,4 +1,4 @@
-/* Tokens MAPi, visual "Referências" (DESIGN.md, 22/11/2026; troca de pele de 01/12/2026). Claro é o padrão; escuro via
+/* Tokens MAPi, visual "Referências": valores do canvas "MAPi — Telas" (ds/mapi/tokens.css, v55), em 01/12/2026. Claro é o padrão; escuro via
    data-theme="dark" na raiz, com a classe .dark (ver lib/theme.ts). Os nomes são os de antes: as telas trocam de pele sem
    renomear nada. Contraste dos pares conferido por `node tools/contrast.mjs`. */
 :root,
@@ -15,7 +15,7 @@
   --secondary: #e9ecf7;
   --accent: var(--secondary);
   --border: #e2e6f1;
-  --input: #8a91b0;
+  --input: #7c84a3;
   --foreground: #1b1f3b;
   --card-foreground: var(--foreground);
   --popover-foreground: var(--foreground);
@@ -37,34 +37,34 @@
   --map-land: #e6eaf3;
   --map-sea: #d6e4fb;
   --selection: rgba(79, 91, 239, 0.18);
-  --destructive: #c0261f;
-  --success: #1a7048;
-  --info: #3b4bd8;
-  --warning: #94530a;
-  --risk-low: #9be7bd;
-  --on-risk-low: #0b2a1d;
-  --risk-low-edge: #1f7a52;
-  --risk-low-text: #1a7048;
+  --destructive: #c42b2d;
+  --success: #13795a;
+  --info: #4f5bef;
+  --warning: #9a5a00;
+  --risk-low: #22b07d;
+  --on-risk-low: #03281b;
+  --risk-low-edge: #179267;
+  --risk-low-text: #13795a;
   --risk-moderate: #f5a524;
   --on-risk-moderate: #2a1a00;
-  --risk-moderate-edge: #9a5b00;
-  --risk-moderate-text: #94530a;
-  --risk-high: #d4373c;
+  --risk-moderate-edge: #b06a00;
+  --risk-moderate-text: #9a5a00;
+  --risk-high: #d92d2f;
   --on-risk-high: #ffffff;
-  --risk-high-edge: #d4373c;
-  --risk-high-text: #b42318;
-  --risk-unknown: #8a91a8;
+  --risk-high-edge: #d92d2f;
+  --risk-high-text: #c42b2d;
+  --risk-unknown: #a3aac2;
   --on-risk-unknown: #1b1f3b;
-  --risk-unknown-edge: #5b6283;
-  --risk-unknown-text: #565d7c;
+  --risk-unknown-edge: #6b7290;
+  --risk-unknown-text: #5b6280;
   --chart-1: #4f5bef;
-  --chart-2: #0d9488;
-  --chart-3: #8b5cf6;
-  --chart-4: #e8a33d;
-  --chart-5: #8a91b0;
-  --elevation-raised: 0 1px 2px rgba(27, 31, 59, 0.06);
-  --elevation-card: 0 1px 2px rgba(27, 31, 59, 0.04), 0 10px 30px rgba(27, 31, 59, 0.07);
-  --elevation-overlay: 0 12px 40px rgba(27, 31, 59, 0.16);
+  --chart-2: #e8a33d;
+  --chart-3: #14b8a6;
+  --chart-4: #ec4899;
+  --chart-5: #8b93ad;
+  --elevation-raised: 0 2px 8px rgba(31, 42, 92, 0.06);
+  --elevation-card: 0 12px 32px -14px rgba(31, 42, 92, 0.16), 0 2px 6px rgba(31, 42, 92, 0.04);
+  --elevation-overlay: 0 28px 56px -18px rgba(31, 42, 92, 0.28), 0 6px 16px rgba(31, 42, 92, 0.08);
   --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.75);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -72,6 +72,8 @@
   --duration-fast: 150ms;
   --duration-ui: 200ms;
   --duration-sheet: 280ms;
+  --rejunte: #edf0f7;
+  --water-soft: rgba(59, 130, 246, 0.18);
 }
 
 :root[data-theme="dark"],
@@ -84,7 +86,7 @@
   --secondary: #2b3043;
   --accent: var(--secondary);
   --border: #30354a;
-  --input: #6b7294;
+  --input: #7f87a6;
   --foreground: #eceef6;
   --card-foreground: var(--foreground);
   --popover-foreground: var(--foreground);
@@ -106,42 +108,44 @@
   --map-land: #1a1d29;
   --map-sea: #172238;
   --selection: rgba(139, 147, 255, 0.3);
-  --destructive: #ff7a70;
-  --success: #8fdcb2;
-  --info: #9aa8ff;
-  --warning: #f5b14a;
-  --risk-low: #9be7bd;
-  --on-risk-low: #0b2a1d;
-  --risk-low-edge: #9be7bd;
-  --risk-low-text: #9be7bd;
+  --destructive: #ff8a80;
+  --success: #6ee7b7;
+  --info: #8b93ff;
+  --warning: #f6b54e;
+  --risk-low: #34d399;
+  --on-risk-low: #052e1f;
+  --risk-low-edge: #34d399;
+  --risk-low-text: #6ee7b7;
   --risk-moderate: #f5a524;
   --on-risk-moderate: #2a1a00;
   --risk-moderate-edge: #f5a524;
-  --risk-moderate-text: #f5b14a;
-  --risk-high: #d4373c;
+  --risk-moderate-text: #f6b54e;
+  --risk-high: #d92d2f;
   --on-risk-high: #ffffff;
-  --risk-high-edge: #ff6b6f;
-  --risk-high-text: #ff8589;
-  --risk-unknown: #8a91a8;
+  --risk-high-edge: #ff7b7f;
+  --risk-high-text: #ff8a80;
+  --risk-unknown: #7d849e;
   --on-risk-unknown: #12141c;
-  --risk-unknown-edge: #c3c7d6;
-  --risk-unknown-text: #b0b5c9;
+  --risk-unknown-edge: #aeb4cc;
+  --risk-unknown-text: #b4bad0;
   --chart-1: #8b93ff;
-  --chart-2: #2dd4bf;
-  --chart-3: #a78bfa;
-  --chart-4: #f2b45c;
-  --chart-5: #a3a9c2;
-  --elevation-raised: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --elevation-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.35);
-  --elevation-overlay: 0 12px 40px rgba(0, 0, 0, 0.55);
+  --chart-2: #f2b45c;
+  --chart-3: #2dd4bf;
+  --chart-4: #f472b6;
+  --chart-5: #9aa2bd;
+  --elevation-raised: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --elevation-card: 0 12px 32px -14px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --elevation-overlay: 0 28px 56px -18px rgba(0, 0, 0, 0.75), 0 6px 16px rgba(0, 0, 0, 0.4);
   --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --rejunte: #262a3a;
+  --water-soft: rgba(96, 165, 250, 0.22);
 }
 
 /* Cor de destaque (data-accent): Capibaribe é o padrão dos tokens. Valores de design-ref/app.css. */
-[data-accent="atlantico"][data-theme="dark"], [data-accent="atlantico"].dark:not([data-theme]) { --primary: #9aa8ff; --ring: #9aa8ff; --primary-foreground: #10163d; --chart-1: #9aa8ff; }
-[data-accent="atlantico"][data-theme="light"] { --primary: #3a4bc0; --ring: #3a4bc0; --primary-foreground: #ffffff; --chart-1: #3a4bc0; }
-[data-accent="areia"][data-theme="dark"], [data-accent="areia"].dark:not([data-theme]) { --primary: #e8d5ae; --ring: #e8d5ae; --primary-foreground: #2a2214; --chart-1: #e8d5ae; --chart-2: #9aa8ff; }
-[data-accent="areia"][data-theme="light"] { --primary: #7a5a1e; --ring: #7a5a1e; --primary-foreground: #ffffff; --chart-1: #7a5a1e; --chart-2: #3a4bc0; }
+[data-accent="atlantico"][data-theme="dark"], [data-accent="atlantico"].dark:not([data-theme]) { --primary: #5eead4; --ring: #5eead4; --primary-foreground: #042f2e; --chart-1: #5eead4; --grad-a: #2dd4bf; --grad-b: #60a5fa; }
+[data-accent="atlantico"][data-theme="light"] { --primary: #0f766e; --ring: #0f766e; --primary-foreground: #ffffff; --chart-1: #0f766e; --grad-a: #14b8a6; --grad-b: #3b82f6; }
+[data-accent="areia"][data-theme="dark"], [data-accent="areia"].dark:not([data-theme]) { --primary: #f2b45c; --ring: #f2b45c; --primary-foreground: #2a1a00; --chart-1: #f2b45c; --grad-a: #f59e0b; --grad-b: #f472b6; }
+[data-accent="areia"][data-theme="light"] { --primary: #8a4b00; --ring: #8a4b00; --primary-foreground: #ffffff; --chart-1: #8a4b00; --grad-a: #f59e0b; --grad-b: #ec4899; }
 
 @theme inline {
   --font-heading: var(--font-sans);
@@ -158,6 +162,7 @@
   --color-grad-b: var(--grad-b);
   --color-teal: var(--teal);
   --color-water: var(--water);
+  --color-rejunte: var(--rejunte);
   --color-background: var(--background);
   --color-card: var(--card);
   --color-popover: var(--popover);

@@ -26,7 +26,7 @@ export const IntegrityPanel: React.FC<IntegrityPanelProps> = ({ data, error, pen
   return (
     <section aria-label="Integridade por ponto" className={cn('flex min-w-0 flex-col gap-2.5', !embedded && 'min-h-80 rounded-2xl bg-card shadow-elevation-card px-[18px] py-3.5')}>
       <div className="flex items-baseline justify-between">
-        <h2 className="m-0 text-xs leading-4 font-bold tracking-[0.06em] text-muted-foreground">INTEGRIDADE POR PONTO</h2>
+        <h2 className="m-0 text-xs leading-4 font-bold text-muted-foreground">Integridade por ponto</h2>
         {checkedAt && <span className="font-mono text-[11px] text-muted-foreground">checado às {checkedAt}</span>}
       </div>
       <div className="custom-scrollbar flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto">

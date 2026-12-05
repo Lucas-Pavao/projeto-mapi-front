@@ -22,6 +22,13 @@ describe('explicação na tela (onda 16, Fase 8)', () => {
     expect(screen.getByTestId('falta-bar')).toHaveTextContent(new RegExp(`necessário cerca de ${nec.toLocaleString('pt-BR')} mm`));
   });
 
+  it('quanto falta: a frase do contrafactual da IA fica embaixo dos dois números (prompt de 01/12, seção 3.2)', () => {
+    const p = fx('atencao_3h');
+    const frase = 'mais 19,2 mm de chuva na próxima hora levariam a lâmina a 15 cm';
+    render(<FaltaBar ponto={{ ...p, explanation: { ...p.explanation!, counterfactualText: frase } }} />);
+    expect(screen.getByTestId('falta-frase')).toHaveTextContent(frase);
+  });
+
   it('quanto falta: já basta quando o contrafactual é zero; texto da IA quando não chega', () => {
     const p = fx('alerta_agora');
     const { unmount } = render(<FaltaBar ponto={{ ...p, explanation: { ...p.explanation!, counterfactualMm: 0 } }} />);

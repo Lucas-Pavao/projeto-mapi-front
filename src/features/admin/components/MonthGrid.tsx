@@ -23,7 +23,7 @@ export const MonthGrid: React.FC<{ embedded?: boolean }> = ({ embedded = false }
   return (
     <section aria-label="Checagem das estações por mês" className={cn('flex min-w-0 flex-col gap-2', !embedded && 'rounded-2xl bg-card shadow-elevation-card p-4')} data-testid="month-grid">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="m-0 text-[12px] font-bold uppercase leading-4 tracking-[0.06em] text-muted-foreground">Estações Cemaden PED × mês</h2>
+        <h2 className="m-0 text-[12px] font-bold leading-4 text-muted-foreground">Estações Cemaden PED × mês</h2>
         {query.data?.ruleVersion && <span className="font-mono text-[11px] text-muted-foreground">regra {query.data.ruleVersion}</span>}
       </div>
       <QueryState query={query} what="a grade de estações" emptyTitle="Nenhuma estação checada.">

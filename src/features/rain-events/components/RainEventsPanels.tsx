@@ -5,13 +5,13 @@ import { RAIN_SOURCES, type RainEvent } from '../schemas/rain-events.schema';
 import { SOURCE_LABEL, SWEEP, aboveCapacity, eventKey, type Kpi } from '../utils/rainEvents';
 
 const panel = 'flex min-h-0 min-w-0 flex-col gap-2.5 rounded-2xl bg-card shadow-elevation-card px-[18px] py-4';
-const overline = 'm-0 text-xs leading-4 font-bold uppercase tracking-[0.06em] text-muted-foreground';
+const overline = 'm-0 text-xs leading-4 font-bold text-muted-foreground';
 
 export const KpiRow: React.FC<{ kpis: Kpi[] }> = ({ kpis }) => (
-  <section aria-label="Resumo da fonte" className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+  <section aria-label="Resumo da fonte" className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
     {kpis.map((k) => (
-      <div key={k.label} className="rounded-[14px] border border-border bg-card px-4 py-3.5">
-        <div data-testid={k.testid} className={cn('font-mono text-2xl font-extrabold leading-[30px]', k.tone === 'high' ? 'text-risk-high-text' : 'text-foreground')}>{k.value}</div>
+      <div key={k.label} className="h-full rounded-2xl bg-card px-4 py-3.5 shadow-elevation-card">
+        <div data-testid={k.testid} className={cn('font-mono text-2xl font-normal leading-[30px]', k.tone === 'high' ? 'text-risk-high-text' : 'text-foreground')}>{k.value}</div>
         <div className="text-xs leading-4 text-muted-foreground">{k.label}</div>
       </div>
     ))}
