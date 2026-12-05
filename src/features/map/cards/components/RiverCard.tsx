@@ -6,7 +6,7 @@ import { num } from '@/features/operacao/utils/format';
 import { RIVER_STATE_LABEL, riverState, trendText, type RiverLevels, type RiverState } from '../utils/river';
 
 const EDGE: Record<RiverState, string> = { NORMAL: 'border-primary text-primary', PRE_ALERT: 'border-warning text-warning', ALERT: 'border-risk-moderate text-risk-moderate-text', FLOOD: 'border-risk-high-edge text-risk-high-text', NO_READING: 'border-dashed border-muted-foreground text-muted-foreground' };
-const TOP: Record<RiverState, string> = { NORMAL: 'border-t-primary', PRE_ALERT: 'border-t-warning', ALERT: 'border-t-risk-moderate', FLOOD: 'border-t-risk-high-edge', NO_READING: 'border-t-muted-foreground' };
+const BORDER: Record<RiverState, string> = { NORMAL: 'border-primary', PRE_ALERT: 'border-warning', ALERT: 'border-risk-moderate', FLOOD: 'border-risk-high-edge', NO_READING: 'border-muted-foreground border-dashed' };
 
 interface Props {
   name: string;
@@ -33,17 +33,17 @@ export const RiverCard: React.FC<Props> = ({ name, riverName, stationId, levelM,
   const stops = `var(--risk-low) 0 ${a}, var(--risk-moderate) ${a} ${b}, var(--risk-high) ${b} 100%`;
   return (
     <section role="dialog" aria-label={`Régua do rio ${riverName ?? name}`} data-state={state}
-      className={cn('mapi-enter-modal flex w-[18.75rem] max-w-full min-h-0 shrink overflow-y-auto overscroll-contain scroll [scrollbar-gutter:stable] flex-col gap-2.5 rounded-[14px] border border-t-4 border-border bg-popover py-3.5 pl-3.5 pr-1 text-foreground shadow-[var(--elevation-overlay),var(--surface-highlight)]', TOP[state])}>
+      className={cn('mapi-enter-modal flex w-[18.75rem] max-w-full min-h-0 shrink overflow-y-auto overscroll-contain scroll flex-col gap-3 rounded-2xl border-[1.5px] bg-popover p-[18px] text-foreground shadow-elevation-overlay', BORDER[state])}>
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
-          <span data-testid="river-state" className={cn('inline-flex h-[22px] items-center rounded-full border-[1.5px] px-2 text-[11px] font-bold leading-[14px]', EDGE[state])}>{RIVER_STATE_LABEL[state]}</span>
-          <p className="m-0 mt-1.5 text-base font-extrabold leading-[22px]">{riverName ? `${/^rio\b/i.test(riverName) ? riverName : `Rio ${riverName}`} · ${name}` : name}</p>
+          <span data-testid="river-state" className={cn('inline-flex h-[22px] items-center rounded-full border-[1.5px] px-2.5 text-[11px] font-semibold leading-[14px]', EDGE[state])}>{RIVER_STATE_LABEL[state]}</span>
+          <p className="m-0 mt-2 text-[17px] font-semibold leading-[22px] tracking-[-0.01em]">{riverName ? `${/^rio\b/i.test(riverName) ? riverName : `Rio ${riverName}`} · ${name}` : name}</p>
           <p className="m-0 text-xs text-muted-foreground">Régua de nível APAC · <span className="font-mono">{stationId}</span></p>
         </div>
         {onClose && <button type="button" onClick={onClose} aria-label="Fechar card do rio" className="mapi-press flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"><X className="size-4" aria-hidden="true" /></button>}
       </div>
       <div className="flex items-baseline gap-2">
-        <span data-testid="river-level" className={cn('font-mono text-[26px] font-extrabold leading-8', levelM == null && 'text-muted-foreground')}>{levelM == null ? '—' : `${num(levelM, 2)} m`}</span>
+        <span data-testid="river-level" className={cn('text-[34px] font-light leading-10 tracking-[-0.02em] tabular-nums', levelM == null && 'text-muted-foreground')}>{levelM == null ? '—' : `${num(levelM, 2)} m`}</span>
         <span data-testid="river-trend" className="text-xs text-muted-foreground">{levelM == null ? 'sem leitura' : trendText(trendCmH)}</span>
       </div>
       {hasLevels ? (
@@ -57,7 +57,7 @@ export const RiverCard: React.FC<Props> = ({ name, riverName, stationId, levelM,
         </>
       ) : <p className="m-0 text-xs text-muted-foreground">A APAC não informou as cotas desta régua: só o nível é mostrado.</p>}
       <p className="m-0 text-xs leading-[17px] text-muted-foreground">Fica fora do alerta de alagamento: é mostrado para a operação.</p>
-      <Link to="/sensores" className="mapi-press flex h-10 items-center justify-center rounded-[10px] bg-primary text-[13px] font-bold text-primary-foreground no-underline shadow-elevation-raised hover:bg-primary/90 hover:text-primary-foreground">Ver série do rio</Link>
+      <Link to="/sensores" className="mapi-press flex h-[42px] items-center justify-center rounded-xl bg-primary text-[13px] font-semibold text-primary-foreground no-underline shadow-elevation-raised hover:bg-primary/90 hover:text-primary-foreground">Ver série do rio</Link>
     </section>
   );
 };

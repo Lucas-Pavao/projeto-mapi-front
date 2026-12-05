@@ -34,7 +34,7 @@ describe('TidePage', () => {
     expect(first).toHaveAttribute('aria-label', expect.stringMatching(/^1 de .*: preamar \d,\d\d m$/));
     fireEvent.click(first);
     expect(first).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('region', { name: 'Curva do dia' })).toHaveTextContent(/^DIA 1 DE /);
+    expect(screen.getByRole('region', { name: 'Curva do dia' })).toHaveTextContent(/^Dia 1 de /);
   });
 
   it('mês sem tábua mostra estado vazio, sem zeros', async () => {

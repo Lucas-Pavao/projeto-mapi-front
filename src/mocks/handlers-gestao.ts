@@ -36,5 +36,14 @@ export const gestaoHandlers = [
       ],
     });
   }),
+  // DADOS SINTÉTICOS: conferência diária do alerta (item 4.2), para fotografar a aba Conferência.
+  http.get('/api/alerta/conferencia', () => HttpResponse.json({
+    days: 30, forteEvents: 4, forteWarned: 3, medianLeadMinutes: 16, falsePerEvent: 1.5, semDadoFraction: 0.22, floodEpisodes: 2,
+    note: 'Dados sintéticos de demonstração.',
+    rows: [
+      { day: '2026-11-21', slug: 'sintetico-1', forteEvents: 1, forteWarned: 1, alertEpisodes: 2, falseEpisodes: 1, semDadoMinutes: 170, evaluatedMinutes: 1440, shadow: true },
+      { day: '2026-11-21', slug: 'sintetico-2', forteEvents: 0, forteWarned: 0, alertEpisodes: 0, falseEpisodes: 0, semDadoMinutes: 1440, evaluatedMinutes: 1440, shadow: true },
+    ],
+  })),
   http.get('/api/alerta/latencia/relatorios', () => HttpResponse.json([])),
 ];

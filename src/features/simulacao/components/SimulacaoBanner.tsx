@@ -23,7 +23,7 @@ export const SimulacaoBanner: React.FC = () => {
   if (!sim || !e) return null;
   return (
     <div role="status" aria-live="polite" data-testid="simulacao-banner" data-situacao={e.situacao}
-      className="fixed left-1/2 top-2 z-[60] flex max-w-[calc(100vw-1rem)] -translate-x-1/2 items-center gap-3 rounded-xl border-2 border-warning bg-card px-3 py-2 text-xs leading-4 text-foreground shadow-[var(--elevation-overlay)]">
+      className="fixed left-1/2 top-[68px] z-[70] flex max-w-[calc(100vw-1rem)] -translate-x-1/2 items-center gap-3 rounded-xl border-2 border-warning bg-card px-3 py-2 text-xs leading-4 text-foreground shadow-[var(--elevation-overlay)]">
       <FlaskConical className="size-4 shrink-0 text-warning" aria-hidden="true" />
       <span className="min-w-0">
         <strong className="font-extrabold text-warning">SIMULAÇÃO</strong>{' '}

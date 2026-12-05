@@ -65,8 +65,8 @@ export const SensorList: React.FC<Props> = ({ items, selected, filter, onFilter,
               <span className="truncate text-[14px] font-bold leading-5">{r.name}</span>
               {(r.sources?.length || r.monthTag) && (
                 <span className="flex flex-wrap items-center gap-1" data-testid="station-tags">
-                  {r.sources?.map((k) => <SourceTag key={k} kind={k} />)}
-                  {r.monthTag && <span className={cn('inline-flex h-[18px] items-center rounded border px-1.5 text-[10px] font-bold leading-none', r.monthTag.tone === 'destructive' ? 'border-destructive text-destructive' : r.monthTag.tone === 'warning' ? 'border-warning text-warning' : 'border-border text-muted-foreground')}>{r.monthTag.text}</span>}
+                  {r.sources?.map((k) => <SourceTag key={k} kind={k} className="h-5 rounded-full px-2 text-[11px] normal-case tracking-normal" />)}
+                  {r.monthTag && <span className={cn('inline-flex h-5 items-center rounded-full border px-2 text-[11px] font-bold leading-none', r.monthTag.tone === 'destructive' ? 'border-destructive text-destructive' : r.monthTag.tone === 'warning' ? 'border-warning text-warning' : 'border-border text-muted-foreground')}>{r.monthTag.text}</span>}
                 </span>
               )}
               <span className={cn('truncate text-[12px] leading-4', r.off ? 'text-warning' : 'text-muted-foreground')}>{r.sub}</span>
